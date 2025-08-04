@@ -1,6 +1,6 @@
 'use client'
 import { apiConfigs } from '@/configs/apiConfigs'
-import CategoryForm from '../_components/AssignmentsForm'
+import CategoryForm from '../_components/CategoryForm'
 import { fetcher } from '@/@core/utils/clientHelpers'
 import { toast } from 'react-toastify'
 import { useRouter } from 'next/navigation'
@@ -25,7 +25,7 @@ const [loading, setLoading] = useState(false)
       }
     }
   }
-  return <CategoryForm loading={loading} onSubmit={handleCreateAssignment} />
+  return <CategoryForm  onSubmit={handleCreateAssignment} />
 }
 
 export default CreateAssignmentPage
