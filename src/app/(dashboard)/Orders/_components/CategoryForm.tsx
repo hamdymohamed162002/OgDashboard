@@ -4,7 +4,7 @@ import CustomTextField from '@/@core/components/CustomInputs/CustomTextField'
 import CustomFileInput from '@/@core/components/CustomInputs/CustomFileInput'
 import CardContentContainer from '@/@core/components/mui/CardContentContainer'
 import { fetcher } from '@/@core/utils/clientHelpers'
-import { Address } from '@/components/Addresses'
+
 import { apiConfigs } from '@/configs/apiConfigs'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@mui/material'
@@ -89,9 +89,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     if (initialData) {
       setCountryId(initialData.countryId || null)
       setCityId(initialData.cityId || null)
-      if (initialData.countryId) {
-        refetchCities(initialData.countryId)
-      }
+
     }
   }, [initialData])
 
