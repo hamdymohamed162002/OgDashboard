@@ -1,4 +1,3 @@
-import ProviderAddresses from "@/app/(dashboard)/providers/_components/ProviderAddresses"
 
 const baseUrl = process.env.NEXT_PUBLIC_BACKEND_BASEURL
 export const apiConfigs = {
