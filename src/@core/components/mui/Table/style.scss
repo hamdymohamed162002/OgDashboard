@@ -1,0 +1,11 @@
+.row-style {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 0px !important;
+  max-width: 160px;
+}
+
+.with-padding-start {
+  padding-inline-start: 30px !important;
+}
