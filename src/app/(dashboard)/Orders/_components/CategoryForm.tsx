@@ -130,49 +130,14 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       .catch(error => {})
   }
 
-  const refetchArea = async (cityId: any) => {
-    axiosInstance
-      .get(apiConfigs.routes.areas.all(countryId?.toString() || '', cityId?.toString() || ''))
-      .then(response => {
-        setareasResponse(response.data)
-      })
-      .catch(error => {})
-  }
+
 
   const [CategoriesS, setCategories] = useState<any>([])
   const { data: categoriesResponse } = useSWR(apiConfigs.routes.categories.all, fetcher.get)
   const [addresses, setAddresses] = useState<Address[] | undefined>([])
 
 
-  const handleCountryChange = (newValue: any) => {
-    const newCountryId = newValue?.id || null
 
-    setCountryId(newCountryId) // Update state
-    setCityId(null) // Clear city ID
-    reset({
-      ...watch(),
-      country: newValue,
-      city: null
-    })
-
-    // Trigger re-fetch for cities and areas
-    if (newCountryId) {
-      refetchCities(newCountryId)
-    }
-  }
-  const handleCityChange = (newValue: any) => {
-    // const newCityId = newValue?.id || null
-    // setCityId(newCityId) // Update city state
-    // reset({
-    //   ...watch(),
-    //   city: newValue
-    // })
-
-    // if (newCityId) {
-    //   refetchArea(newCityId)
-    // }
-    console.log(newValue)
-  }
 
   const {
     reset,
