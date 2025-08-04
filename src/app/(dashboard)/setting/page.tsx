@@ -72,7 +72,7 @@ const ProvidersForm = () => {
 
   const [CategoriesS, setCategories] = useState<any>([])
   const { data: categoriesResponse } = useSWR(apiConfigs.routes.categories.all, fetcher.get)
-  const [addresses, setAddresses] = useState<Address[] | undefined>([])
+
 
 
   const handleCountryChange = (newValue: any) => {

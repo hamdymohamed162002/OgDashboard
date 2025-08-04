@@ -133,7 +133,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
 
   const [CategoriesS, setCategories] = useState<any>([])
   const { data: categoriesResponse } = useSWR(apiConfigs.routes.categories.all, fetcher.get)
-  const [addresses, setAddresses] = useState<Address[] | undefined>([])
+
 
   const CategoriesId = initialData?.categories.map((category: any) => category.id)
   const SelectedCategories = categoriesResponse?.data.filter((category: any) => CategoriesId?.includes(category.id))
