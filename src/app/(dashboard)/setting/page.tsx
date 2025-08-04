@@ -45,7 +45,7 @@ aboutUs: z.string().optional(),
 
 type formType = z.infer<typeof formSchema>
 
-const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (data: FieldValues) => void }) => {
+const ProvidersForm = () => {
   const router = useRouter()
   const { id } = useParams()
 
@@ -55,15 +55,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
   const [areasResponse, setareasResponse] = useState<any>(null)
   const [locations, setLocations] = useState<any>(null)
   const [locationError, setLocationError] = useState<any>(null)
-  useEffect(() => {
-    if (initialData) {
-      setCountryId(initialData.countryId || null)
-      setCityId(initialData.cityId || null)
-      if (initialData.countryId) {
-        refetchCities(initialData.countryId)
-      }
-    }
-  }, [initialData])
+
 
   const { data: countriesResponse } = useSWR(apiConfigs.routes.countries.all, fetcher.get)
 
@@ -76,21 +68,13 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       .catch(error => {})
   }
 
-  const refetchArea = async (cityId: any) => {
-    axiosInstance
-      .get(apiConfigs.routes.areas.all(countryId?.toString() || '', cityId?.toString() || ''))
-      .then(response => {
-        setareasResponse(response.data)
-      })
-      .catch(error => {})
-  }
+
 
   const [CategoriesS, setCategories] = useState<any>([])
   const { data: categoriesResponse } = useSWR(apiConfigs.routes.categories.all, fetcher.get)
   const [addresses, setAddresses] = useState<Address[] | undefined>([])
 
-  const CategoriesId = initialData?.categories.map((category: any) => category.id)
-  const SelectedCategories = categoriesResponse?.data.filter((category: any) => CategoriesId?.includes(category.id))
+
   const handleCountryChange = (newValue: any) => {
     const newCountryId = newValue?.id || null
 
@@ -142,48 +126,15 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       country: null,
       city: null,
       area: null,
-      phoneExt: countries.find(country => country?.countryCallingCode == initialData?.phoneExt),
+
       phone: '',
       firstName: '',
       lastName: '',
 
-      category: initialData?.categories || []
     }
   })
 
-  useEffect(() => {
-    if (initialData) {
-console.log(initialData?.categories)
-      reset({
-        ...initialData,
 
-        address: initialData.address || '',
-
-        aboutUs: initialData.aboutUs || '',
-        aboutUsForeign: initialData.aboutUsForeign || '',
-        status: initialData.status ? true : false,
-        city: citiesResponse?.data?.find((item: any) => initialData?.cityId == item?.id) || null,
-        country: countriesResponse?.data?.data?.find((item: any) => initialData?.countryId == item?.id) || null,
-        area: initialData.area ?? undefined,
-        isSubscriped: initialData.isSubscriped ?? false,
-        email: initialData.email || '',
-        mobile: initialData.mobile || '',
-        name: initialData.name || '',
-        nameForeign: initialData.nameForeign || '',
-        phoneExt: countries.find(country => country?.countryCallingCode == initialData?.phoneExt),
-        phone: initialData.phone || '',
-        category: initialData?.categories || [],
-        subscriptionEndDate: initialData.subscriptionExpiryDate ? moment(initialData.subscriptionExpiryDate) : null,
-        firstName: initialData.firstName || '',
-        lastName: initialData.lastName || '',
-
-      })
-      setLocations({
-        lat: initialData?.latitude,
-        lng: initialData?.longitude
-      })
-    }
-  }, [initialData, reset, citiesResponse])
 
   const submit = (data: any) => {
 
@@ -205,7 +156,7 @@ console.log(initialData?.categories)
       }
 
       delete formattedData.category
-      onSubmit(formattedData)
+
     } catch (error) {
       console.error('Error formatting dates:', error)
     }
@@ -255,8 +206,7 @@ console.log(initialData?.categories)
                     control={control}
                     label='Category'
                     name='category'
-                    value={watch('category') || []}
-                    defaultValue={watch('category') || []}
+
                     notUniqe
                     multiple
                   />
@@ -376,7 +326,7 @@ console.log(initialData?.categories)
         />
         <CardContentContainer
           title='Company Image'
-          mainContent={<CustomFileInput control={control} name='imageBase64' initialValue={initialData?.imageUrl} />}
+          mainContent={<CustomFileInput control={control} name='imageBase64'  />}
         />
 
       </form>
