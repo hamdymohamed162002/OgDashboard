@@ -41,7 +41,7 @@ import CategoryMultiSelect from '@/@core/components/CustomInputs/CateogryAutoCom
 const formSchema = z.object({
   Name: z.string().min(3, 'Field is required').max(50),
   NameForeign: z.string().min(3, 'Field is required').max(50),
-  CategoryIds: z.array(z.union([z.string(), z.number()])).optional(),
+  CategoryIds: z.any(),
   About: z.string().optional(),
   AboutForeign: z.string().optional()
 })
@@ -210,7 +210,7 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
 <Grid item xs={12}>
   <CategoryMultiSelect
     value={watch('CategoryIds')}
-    onChange={val => setValue('CategoryIds', val)}
+    onChange={(val:any) => setValue('CategoryIds', val)}
   />
 </Grid>
                 <Grid item xs={6}>
