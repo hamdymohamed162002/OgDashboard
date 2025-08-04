@@ -130,14 +130,6 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       .catch(error => {})
   }
 
-  const refetchArea = async (cityId: any) => {
-    axiosInstance
-      .get(apiConfigs.routes.areas.all(countryId?.toString() || '', cityId?.toString() || ''))
-      .then(response => {
-        setareasResponse(response.data)
-      })
-      .catch(error => {})
-  }
 
   const [CategoriesS, setCategories] = useState<any>([])
   const { data: categoriesResponse } = useSWR(apiConfigs.routes.categories.all, fetcher.get)
