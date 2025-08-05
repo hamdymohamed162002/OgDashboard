@@ -96,7 +96,8 @@ const [phoneExt, setPhoneExt] = useState('')
         <Image
           src='/images/main/background.png'
           alt='Background Image'
-          layout='fill'
+width={900}
+height={300}
           objectFit='cover'
           className='z-0'
         />
