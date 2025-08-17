@@ -24,21 +24,21 @@ const handler = NextAuth({
     CredentialsProvider({
       name: 'Credentials',
       credentials: {
-        phone: { label: 'Phone Number', type: 'text' },
-        phoneExt: { label: 'Phone Extension', type: 'text' },
-        password: { label: 'Password', type: 'password' }
+        Username: { label: 'Phone Number', type: 'text' },
+
+        Password: { label: 'Password', type: 'password' }
       },
       async authorize(credentials) {
-        const { phone, phoneExt, password } = credentials as {
-          phone: string
-          phoneExt: string
-          password: string
+        const { Username, Password } = credentials as {
+          Username: string
+
+          Password: string
         }
-        console.log('login', 'https://hawalina-api.enayakw.com/user/login')
+        console.log('login', 'http://38.242.135.27:3040/api/users/login')
         try {
           const response = await axios.post(
-           'https://hawalina-api.enayakw.com/user/login',
-            { phone, phoneExt, password },
+            'http://38.242.135.27:3040/api/users/login',
+            { Username, Password },
             {
               headers: {
                 'Content-Type': 'application/json',
@@ -47,10 +47,11 @@ const handler = NextAuth({
               }
             }
           )
-          console.log('login result', response)
-          const user = response.data
-          if (response.status === 200 && user?.data?.token) {
-            return user.data
+
+          const user = response?.data.Data
+           console.log('login result', user)
+          if (response.status === 200 && user?.Token) {
+            return user
           } else {
             return null
           }

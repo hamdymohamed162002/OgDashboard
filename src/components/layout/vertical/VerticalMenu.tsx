@@ -32,6 +32,7 @@ import useAuthorization from '@/@core/hooks/useAuthorization'
 import { useState, useTransition } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import BackdropLoader from '@/@core/components/mui/BackdropLoader'
+import Link from 'next/link'
 
 type Props = {
   scrollMenu: (container: any, isPerfectScrollbar: boolean) => void
@@ -88,7 +89,37 @@ const VerticalMenu = ({ scrollMenu }: Props) => {
           })
 
           if (!hasVisibleNestedItems) {
-            return null
+
+            return <Link key={index} href={item.href} style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  paddingInline: 10,
+                  paddingBlock: 12
+
+                  ,boxShadow: 'none'
+                  ,borderRadius:' 0px 50px 50px 0px',
+                  gap: '12px',
+                  marginBottom:"10px",
+                   background: currentPath === item.href || currentPath.startsWith(item.href + '/') ? '#0071BA' : '#8A8D9329',
+                   color: currentPath === item.href || currentPath.startsWith(item.href + '/') ? 'white' : theme.palette.mode === 'light' ? 'black' : 'white'
+                }}>   <img
+                          style={{
+                            width:'22px',
+                            height:'22px',
+                            color: currentPath === item.href || currentPath.startsWith(item.href + '/')
+                              ? 'white'
+                              : theme.palette.mode === 'light'
+                              ? 'black'
+                              : 'white',
+                                filter:
+      currentPath === item.href || currentPath.startsWith(item.href + '/')
+        ? 'brightness(0) invert(1)' // makes it white
+        : theme.palette.mode === 'light'
+        ? 'none' // keep original in light mode
+        : 'invert(1)' // invert for dark mode if needed
+                          }}
+                          src={item.icon}
+                        /> {item.label}</Link>
           }
 
           return (
@@ -147,7 +178,13 @@ const VerticalMenu = ({ scrollMenu }: Props) => {
                               ? 'white'
                               : theme.palette.mode === 'light'
                               ? 'black'
-                              : 'white'
+                              : 'white',
+                                 filter:
+     isActive
+        ? 'brightness(0) invert(1)' // makes it white
+        : theme.palette.mode === 'light'
+        ? 'none' // keep original in light mode
+        : 'invert(1)' // invert for dark mode if needed
                           }}
                           src={nestedItem.icon}
                         />

@@ -218,7 +218,7 @@ const CategoriesPage = () => {
                 />
               </Grid>
               <div className='flex items-center gap-2'>
-                <Link href='/Products/create'>
+                <Link href='/customers/create'>
                   <Button
                     variant='contained'
                     color='primary'
@@ -230,7 +230,7 @@ const CategoriesPage = () => {
                       padding: '6px 16px'
                     }}
                   >
-                    Create New Product
+                    Add New Customer
                   </Button>
                 </Link>
                 <Button

@@ -60,9 +60,9 @@ const [phoneExt, setPhoneExt] = useState('')
     setValue
   } = useForm<LoginFormType>({
     defaultValues: {
-      phone: '',
-      phoneExt: '',
-      password: ''
+      Username: '',
+
+      Password: ''
     },
     resolver: zodResolver(loginValidationSchema)
   })
@@ -73,7 +73,7 @@ const [phoneExt, setPhoneExt] = useState('')
   const onLoginSubmit: SubmitHandler<LoginFormType> = async data => {
     setLoading(true)
     console.log('data', data)
-    const response = await signIn('credentials', { ...data, redirect: false })
+    const response = await signIn('credentials', { ...data, Username: `965${data.Username}`, redirect: false })
     if (response?.error) {
       toast.error('Phone or password is incorrect')
       setLoading(false)
@@ -120,19 +120,17 @@ height={300}
               <Grid item xs={12}>
                 <Autocomplete
                   options={countries as any}
-                  onChange={(_, data: any) => {
-                    setPhoneExt(data?.countryCallingCode)
-                    setValue('phoneExt', data?.countryCallingCode)
-                  }}
+                 value={  {
+    name: 'Kuwait',
+    flags: {
+      png: 'https://flagcdn.com/w320/kw.png',
+      svg: 'https://flagcdn.com/kw.svg',
+    },
+    countryCallingCode: '+965',
+  }}
+                  disabled
                   getOptionLabel={(option: any) => `${option.countryCallingCode} - ${option.name}`}
-                  filterOptions={(options, state) => {
-                    // Custom filtering logic
-                    const inputValue = state.inputValue.toLowerCase()
-                    return options.filter(
-                      option =>
-                        option.name.toLowerCase().includes(inputValue) || option.countryCallingCode.includes(inputValue) // Match by countryCallingCode
-                    )
-                  }}
+
                   renderOption={(props, option: any) => (
                     <Box component='li' {...props} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                       <img
@@ -152,18 +150,18 @@ height={300}
                   autoFocus
                   fullWidth
                   label='Phone Number'
-                  {...register('phone')}
+                  {...register('Username')}
                 sx={{ width: '100%' }}
-                  error={!!errors.phone}
+                  error={!!errors.Username}
                 />
               </Grid>
             </Grid>
             <TextField
               size='small'
-              {...register('password')}
+              {...register('Password')}
               fullWidth
               label='Password'
-              error={!!errors.password}
+              error={!!errors.Password}
               type={isPasswordShown ? 'text' : 'password'}
               InputProps={{
                 endAdornment: (
