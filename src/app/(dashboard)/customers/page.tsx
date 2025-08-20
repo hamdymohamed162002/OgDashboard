@@ -282,7 +282,7 @@ const CategoriesPage = () => {
               return
             }}
             autoHeight
-            getRowId={row => row.id}
+            getRowId={row => row.Id}
           />
         }
       />
