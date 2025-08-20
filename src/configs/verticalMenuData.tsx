@@ -31,7 +31,6 @@ const verticalMenuData = (): VerticalMenuItem[] => {
   let permissionsIds = session?.user?.permissions as number[]
   let IsNotAdmin = session?.user?.StoreId as any
 
-  const { count: pendingAssignmentsCount } = usePendingAssignemtsCount()
 
   let verticalMenuData: VerticalMenuItem[] = [
     {

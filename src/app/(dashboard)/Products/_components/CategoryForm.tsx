@@ -187,22 +187,23 @@ useEffect(() => {
                   </TextField>
                 </Grid>
 
-                <Grid item xs={5}>
-                  <TextField
-                    select
-                    fullWidth
-                    label='Variant Value'
-                    value={variant.VariantValueId}
-                    onChange={e => handleVariantChange(index, 'VariantValueId', Number(e.target.value))}
-                  >
-                    <MenuItem value={0}>Select</MenuItem>
-                    {VariantValuesresponse?.Data.map((val: any) => (
-                      <MenuItem key={val.Id} value={val.Id}>
-                        {val.Name}
-                      </MenuItem>
-                    ))}
-                  </TextField>
-                </Grid>
+             <Grid item xs={5}>
+  <TextField
+    select
+    fullWidth
+    label='Variant Value'
+    value={variant.VariantValueId}
+    onChange={e => handleVariantChange(index, 'VariantValueId', Number(e.target.value))}
+    disabled={!VariantsTypesresponse?.Data.find((t: any) => t.Id === variant.VariantId)?.VariantValues?.length}
+  >
+
+    {VariantsTypesresponse?.Data.find((t: any) => t.Id === variant.VariantId)?.VariantValues?.map((val: any) => (
+      <MenuItem key={val.Id} value={val.Id}>
+        {val.Name}
+      </MenuItem>
+    ))}
+  </TextField>
+</Grid>
 
                 <Grid item xs={2}>
                   <Button color='error' variant='text' onClick={() => handleRemoveVariant(index)}>
