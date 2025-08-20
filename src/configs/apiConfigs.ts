@@ -131,6 +131,7 @@ export const apiConfigs = {
       list: new URL('api/Products', baseUrl).toString()
     },
       Stores: {
+        MyProfile: new URL('api/Stores/MyProfile', baseUrl).toString(),
       all: new URL('api/Stores/all', baseUrl).toString(),
       delete: (id: string) => new URL(`api/Stores/${id}`, baseUrl).toString(),
       get: (id: string) => new URL(`api/Stores/${id}`, baseUrl).toString(),

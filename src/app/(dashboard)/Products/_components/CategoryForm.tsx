@@ -14,6 +14,7 @@ import { apiConfigs } from '@/configs/apiConfigs'
 import useSWR from 'swr'
 import { fetcher } from '@/@core/utils/clientHelpers'
 import { useSession } from 'next-auth/react'
+import CustomFileInputWithNoControl from '@/@core/components/CustomInputs/CustomFileInputWithNoControl'
 
 const formSchema = z.object({
   Name: z.string().min(3, 'Field is required').max(50),
@@ -100,6 +101,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
   }
 
   const handleImageChange = (index: number, base64: string) => {
+
     setImageBase64Array(prev => {
       const updated = [...prev]
       updated[index] = base64
@@ -110,7 +112,9 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
   const handleImageRemove = (index: number) => {
     setImageBase64Array(prev => prev.filter((_, i) => i !== index))
   }
-
+useEffect(() => {
+  console.log('Image base64 array changed:', imageBase64Array)
+}, [imageBase64Array])
   return (
     <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
       <Grid container className='flex justify-between pb-2'>
@@ -231,19 +235,22 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
 
       {imageBase64Array.map((img, index) => (
         <CardContentContainer
-          title='Category Images'
+          title='Product Images'
           mainContent={
             <Grid container spacing={3}>
               <Grid item xs={12} key={index}>
-                <CustomFileInput
-                  control={control}
-                  name={`imageBase64_${index}`}
+                <CustomFileInputWithNoControl
+
+                  // name={`imageBase64_${index}`}
                   initialValue={img}
                   label={`Category Image ${index + 1}`}
-                  // Custom onChange via effect below
-                  rules={{
-                    validate: (val: any) => !!val || 'Image is required'
-                  }}
+                onChange={(base64: any) => {
+                  console.log(base64)
+                  handleImageChange(index, base64)
+                }}
+                  // rules={{
+                  //   validate: (val: any) => !!val || 'Image is required'
+                  // }}
                 />
                 <Button
                   color='error'
