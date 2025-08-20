@@ -78,7 +78,7 @@ const CategoriesPage = () => {
           {/* )} */}
           <DeleteConfirmDialog
             isIcon={true}
-            onDelete={async () => await fetcher.delete(apiConfigs.routes.Company.delete(params.row.Id))}
+            onDelete={async () => await fetcher.delete(apiConfigs.routes.VariantsTypes.delete(params.row.Id))}
             mutate={mutate}
           />
         </Stack>
