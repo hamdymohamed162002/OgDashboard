@@ -38,6 +38,7 @@ import {
   InputAdornment
 } from '@mui/material'
 import CategoryMultiSelect from '@/@core/components/CustomInputs/CateogryAutoComplete'
+import { useSession } from 'next-auth/react'
 const formSchema = z.object({
   Name: z.string().min(3, 'Field is required').max(50),
   NameForeign: z.string().min(3, 'Field is required').max(50),
@@ -121,7 +122,7 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     if (text === searchCriteria.Data.searchText) return
     setSearchCriteria(prev => ({ ...prev, Data: { searchText: text }, pageIndex: 0 }))
   }
-
+ const { data: session } = useSession()
   const tableData = useMemo(() => {
     return response?.Data || []
   }, [response])
@@ -163,7 +164,9 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     try {
       const formattedData = {
         ...data,
-        ...(initialData ? null : { ProductsIds: selectedProducts })
+              //  StoreId: session?.user?.StoreId || null ,
+
+        ...(initialData ? null : { ProductsIds: selectedProducts.map(item => item.Id) })
       }
 
       delete formattedData.category

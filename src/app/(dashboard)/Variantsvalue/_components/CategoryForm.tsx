@@ -38,46 +38,20 @@ import {
   InputAdornment
 } from '@mui/material'
 const formSchema = z.object({
-  name: z.string().min(3, 'Field is required').max(50),
-  nameForeign: z.string().min(3, 'Field is required').max(50),
-  email: z.string().optional(),
-  mobile: z.string().min(8, 'Phone must contain at least 8 character(s)'),
-  status: z.boolean().default(false),
-  isSubscriped: z.boolean().default(false),
-  address: z.string().min(3, 'Field is required'),
-  imageBase64: z.string().min(3, 'Field is required'),
-  category: z.array(z.record(z.any())),
-  country: z.record(z.any()),
-  city: z.record(z.any()),
-  aboutUs: z.string().optional(),
-  aboutUsForeign: z.string().optional(),
-  phoneExt: z.record(z.any()),
-  phone: z.string().min(3, 'Field is required').max(50),
-  firstName: z.string().min(3, 'Field is required').max(50),
-  lastName: z.string().min(3, 'Field is required').max(50)
+  Name: z.string().min(3, 'Field is required').max(50),
+  NameForeign: z.string().min(3, 'Field is required').max(50),
+  VariantId: z.any(),
+  Image: z.any(),
+  ShowNoteInApp: z.any().optional(),
+
 })
 
 type formType = z.infer<typeof formSchema>
-const PaymentTypes = [
-  { name: 'Visa / Master', id: 46 },
-  { name: 'Kent', id: 55 }
-]
+
 const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (data: FieldValues) => void }) => {
   const router = useRouter()
   const { id } = useParams()
-  const columns: GridColDef[] = [
-    { field: 'id', headerName: 'Product  id', flex: 1 },
-    {
-      field: 'Product Name (EN)  ',
-      headerName: 'Product Name (EN) ',
-      flex: 1,
-      renderCell: params => `${params.value} `
-    },
 
-    { field: 'createDate', headerName: 'Category', flex: 1, renderCell: params => `- ` },
-    { field: 'sda', headerName: 'STATUS', flex: 1, renderCell: params => `${params.value} ` },
-    { field: 'creadsadteDate', headerName: 'ACTION', flex: 1, renderCell: params => `${params.value} ` }
-  ]
 
 
   const [searchCriteria, setSearchCriteria] = useState({
@@ -91,16 +65,9 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     data: response,
     isLoading,
     mutate
-  } = useSWR(apiConfigs.routes.Company.filter, url => fetcher.post(url, searchCriteria))
+  } = useSWR(apiConfigs.routes.VariantsTypes.all, url => fetcher.get(url))
 
-  const updateSearchText = (text: string) => {
-    if (text === searchCriteria.data.searchText) return
-    setSearchCriteria(prev => ({ ...prev, data: { searchText: text }, pageIndex: 0 }))
-  }
 
-  const tableData = useMemo(() => {
-    return response?.data || []
-  }, [response])
 
   useEffect(() => {
     mutate()
@@ -116,28 +83,17 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     handleSubmit,
     control,
     formState: { errors },
-    watch
+    watch,
+    setValue,
+
   } = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: '',
-      nameForeign: '',
-      email: '',
-      mobile: '',
-      status: false,
-      isSubscriped: false,
-      address: '',
-      imageBase64: '',
-
-      country: null,
-      city: null,
-      area: null,
-      phoneExt: countries.find(country => country?.countryCallingCode == initialData?.phoneExt),
-      phone: '',
-      firstName: '',
-      lastName: '',
-
-      category: initialData?.categories || []
+      Name: '',
+      NameForeign: '',
+      VariantId: '',
+      Image: '',
+      ShowNoteInApp: false
     }
   })
 
@@ -146,25 +102,21 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       console.log(initialData?.categories)
       reset({
         ...initialData,
+      Image: '',
 
-        address: initialData.address || '',
+    })
+  }},[])
 
-        aboutUs: initialData.aboutUs || '',
-        aboutUsForeign: initialData.aboutUsForeign || '',
-        status: initialData.status ? true : false,
 
-        area: initialData.area ?? undefined,
-        isSubscriped: initialData.isSubscriped ?? false,
-        email: initialData.email || '',
-        mobile: initialData.mobile || '',
-        name: initialData.name || '',
-        nameForeign: initialData.nameForeign || '',
-        phoneExt: countries.find(country => country?.countryCallingCode == initialData?.phoneExt),
-        phone: initialData.phone || '',
-        category: initialData?.categories || [],
-        subscriptionEndDate: initialData.subscriptionExpiryDate ? moment(initialData.subscriptionExpiryDate) : null,
-        firstName: initialData.firstName || '',
-        lastName: initialData.lastName || ''
+  useEffect(() => {
+    if (initialData) {
+      console.log(initialData?.categories)
+      reset({
+        ...initialData,
+
+       Image:initialData?.imageUrl || '',
+       Name: initialData?.Name || '',
+       NameForeign:initialData?.NameForeign || ''
       })
 
     }
@@ -228,22 +180,25 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                     fullWidth
                     label='Variants Type'
                     // value={searchCriteria.data.paymentMethodId}
-                    onChange={e => {}}
+                    value={watch('VariantId')}
+                    onChange={e => {
+                      setValue('VariantId',e.target.value)
+                    }}
                   >
-                    <MenuItem value=''>All</MenuItem>
-                    {PaymentTypes.map(type => (
-                      <MenuItem key={type.id} value={type.id}>
-                        {type.name}
+
+                    {response?.Data.map((type:any) => (
+                      <MenuItem key={type.Id} value={type.Id}>
+                        {type.Name}
                       </MenuItem>
                     ))}
                   </TextField>
                 </Grid>
 
                 <Grid item xs={6}>
-                  <CustomTextField control={control} name='nameForeign' label='Variant Value Name (EN)' />
+                  <CustomTextField control={control} name='Name' label='Variant Value Name (EN)' />
                 </Grid>
   <Grid item xs={6}>
-                  <CustomTextField control={control} name='nameForeign' label='Variant Value Name (Ar)' />
+                  <CustomTextField control={control} name='NameForeign' label='Variant Value Name (Ar)' />
                 </Grid>
                     <Grid item xs={12}>
                            <CustomTextField
@@ -266,7 +221,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
 
           <CardContentContainer
                   title='Category Image'
-                  mainContent={<CustomFileInput control={control} name='imageBase64' initialValue={initialData?.imageUrl} />}
+                  mainContent={<CustomFileInput control={control} name='Image' initialValue={initialData?.imageUrl} />}
                 />
       </form>
     </>

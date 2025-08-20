@@ -19,7 +19,7 @@ declare module 'next-auth' {
   interface Session {
     user: {
       permissions: number[]
-      companyId: any
+      StoreId: any
       roles: any[]
     }
   }
@@ -28,7 +28,7 @@ declare module 'next-auth' {
 const verticalMenuData = (): VerticalMenuItem[] => {
   const { data: session } = useSession()
   let permissionsIds = session?.user?.permissions as number[]
-  let IsNotAdmin = session?.user?.companyId as any
+  let IsNotAdmin = session?.user?.StoreId as any
 
   const { count: pendingAssignmentsCount } = usePendingAssignemtsCount()
 

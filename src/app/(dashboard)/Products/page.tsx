@@ -73,7 +73,7 @@ const CategoriesPage = () => {
           {/* )} */}
           <DeleteConfirmDialog
             isIcon={true}
-            onDelete={async () => await fetcher.delete(apiConfigs.routes.Company.delete(params.row.id))}
+            onDelete={async () => await fetcher.delete(apiConfigs.routes.Products.delete(params.row.id))}
             mutate={mutate}
           />
         </Stack>
@@ -314,7 +314,7 @@ const CategoriesPage = () => {
               return
             }}
             autoHeight
-            getRowId={row => row.id}
+            getRowId={row => row.Id}
           />
         }
       />

@@ -1,3 +1,4 @@
+
 export const fetcher = {
   get: async (url: string) => {
     const res = await fetch(url, {

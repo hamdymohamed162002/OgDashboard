@@ -10,12 +10,12 @@ const CreateCategoryPage = () => {
 
   const handleCreateCategory = async (data: any) => {
     try {
-      await fetcher.post(apiConfigs.routes.categories.post, data)
-      toast.success('Category created successfully')
-      router.replace('/categories')
+      await fetcher.post(apiConfigs.routes.Products.post, data)
+      toast.success('Product created successfully')
+      router.replace('/Products')
     } catch (err: any) {
 
-      toast.error(err?.message || 'Error creating category')
+      toast.error(err?.message || 'Error creating product')
     }
   }
   return <CategoryForm onSubmit={handleCreateCategory} />

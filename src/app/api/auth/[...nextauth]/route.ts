@@ -34,11 +34,11 @@ const handler = NextAuth({
 
           Password: string
         }
-        console.log('login', 'http://38.242.135.27:3040/api/users/login')
+
         try {
           const response = await axios.post(
             'http://38.242.135.27:3040/api/users/login',
-            { Username, Password },
+            { Username, Password ,PhoneExt:'965'},
             {
               headers: {
                 'Content-Type': 'application/json',
@@ -49,14 +49,14 @@ const handler = NextAuth({
           )
 
           const user = response?.data.Data
-           console.log('login result', user)
+
           if (response.status === 200 && user?.Token) {
             return user
           } else {
             return null
           }
         } catch (error) {
-          console.log('login error', error)
+
           return null
         }
       }
@@ -69,9 +69,9 @@ const handler = NextAuth({
       return token
     },
     session: async ({ session, token }: { session: any, token: any }) => {
-      console.log('session')
+
       session.user = { ...token, permissions: Array.isArray(token.permissions) ? token.permissions : [],
-        companyId: token.companyId ?? null, // Provide a default value,
+        StoreId: token.StoreId ?? null, // Provide a default value,
         roles: token.roles ?? []
        }
       return session

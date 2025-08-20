@@ -9,13 +9,13 @@ import { toast } from 'react-toastify'
 const EditCategoryPage = () => {
   const { id } = useParams()
   const router = useRouter()
-  const { data: response } = useSWR(apiConfigs.routes.categories.get(id as string), fetcher.get, {
+  const { data: response } = useSWR(apiConfigs.routes.VariantValues.get(id as string), fetcher.get, {
     revalidateOnFocus: false
   })
 
   const handleUpdateCategory = async (data: any) => {
     try {
-      await fetcher.put(apiConfigs.routes.categories.put(id as string), data)
+      await fetcher.put(apiConfigs.routes.VariantValues.put(id as string), data)
       toast.success('Category updated successfully')
       router.replace('/categories')
     } catch (error) {

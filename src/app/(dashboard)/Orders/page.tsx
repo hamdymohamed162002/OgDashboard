@@ -135,7 +135,7 @@ const getStatusColor = (status: number): string => {
 const AssignmentsPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const { data: session } = useSession()
-    let IsNotAdmin = session?.user?.companyId as any
+    let IsNotAdmin = session?.user?.StoreId as any
   const [searchCriteria, setSearchCriteria] = useState({
     data: {
       searchText: '',
