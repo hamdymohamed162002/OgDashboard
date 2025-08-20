@@ -21,6 +21,7 @@ declare module 'next-auth' {
       permissions: number[]
       StoreId: any
       roles: any[]
+      Token: string
     }
   }
 }

@@ -38,9 +38,12 @@ const Layout = ({ children }: ChildrenType) => {
       session.data &&
       'user' in session.data &&
       session.data.user &&
-      'token' in session.data.user
-    )
-      localStorage.setItem('token', session.data?.user?.token as string)
+      'Token' in session.data.user
+    ){
+
+   localStorage.setItem('token', session.data?.user?.Token as string)
+    }
+
   }
   if (session.status === 'unauthenticated') redirect('/login')
   return (
