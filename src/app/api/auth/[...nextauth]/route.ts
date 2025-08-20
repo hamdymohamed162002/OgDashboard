@@ -37,7 +37,7 @@ const handler = NextAuth({
 
         try {
           const response = await axios.post(
-            'http://38.242.135.27:3040/api/users/login',
+            'https://og-mart-api.hawalina.com/api/users/login',
             { Username, Password ,PhoneExt:'965'},
             {
               headers: {
