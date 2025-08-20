@@ -59,7 +59,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
-          <Link href={`/containers/${params.row?.id}`}>
+          <Link href={`/categories/${params.row?.id}`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
