@@ -1,7 +1,7 @@
 // Type Imports
 
 import { SystemPermissions } from '@/@core/hooks/useAuthorization'
-import { usePendingAssignemtsCount } from '@/@core/hooks/usePendingAssignemntsCount'
+
 import { useSession } from 'next-auth/react'
 
 type VerticalMenuItem = {
@@ -31,7 +31,7 @@ const verticalMenuData = (): VerticalMenuItem[] => {
   let permissionsIds = session?.user?.permissions as number[]
   let IsNotAdmin = session?.user?.StoreId as any
 
-  const { count: pendingAssignmentsCount } = usePendingAssignemtsCount()
+
 
   let verticalMenuData: VerticalMenuItem[] = [
     {
