@@ -154,9 +154,9 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         <Grid container className='flex justify-between pb-2'>
           <h3 className='text-2x  l font-semibold'>Create Variant Type</h3>
           <div className='flex gap-2'>
-            <Button 
-              variant='outlined' 
-              color='secondary' 
+            <Button
+              variant='outlined'
+              color='secondary'
               type='button'
               onClick={() => {
                 reset()
@@ -191,7 +191,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                   <CustomTextField control={control} name='NameForeign' label='Variant Name (AR)' />
                 </Grid>
                 <Grid item xs={12}>
-                  <CustomSwitch control={control} label='Variant Activation Status' name='status' />
+                  <CustomSwitch control={control} label='Variant Activation Status' name='Status' />
                 </Grid>
               </Grid>
             </>

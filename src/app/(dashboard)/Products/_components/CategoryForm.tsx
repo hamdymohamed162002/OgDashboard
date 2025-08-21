@@ -15,12 +15,13 @@ import useSWR from 'swr'
 import { fetcher } from '@/@core/utils/clientHelpers'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import CustomFileInputWithNoControl from '@/@core/components/CustomInputs/CustomFileInputWithNoControl'
 
 const formSchema = z.object({
   Name: z.string().min(3, 'Field is required').max(50),
   NameForeign: z.string().min(3, 'Field is required').max(50),
 
-  Status: z.boolean().default(false),
+SellingPrice: z.any(),
   ContainerId: z.any().optional()
 })
 
@@ -50,7 +51,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     defaultValues: {
       Name: '',
       NameForeign: '',
-
+SellingPrice: '',
       Status: false,
       ContainerId: null,
       ImageBase64: ''
@@ -62,8 +63,20 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
   useEffect(() => {
     if (initialData) {
       reset({
-        ...initialData
+        ...initialData,
+        Name:initialData.Name || '',
       })
+    }
+      if (initialData?.ProductVariants?.length) {
+      setProductVariants(
+        initialData.ProductVariants.map((pv: any) => ({
+          VariantId: pv.VariantId,
+          VariantValueId: pv.VariantValueId
+        }))
+      )
+    }
+      if (initialData?.Images?.length) {
+      setImageBase64Array(initialData.Images)
     }
   }, [initialData, reset])
 
@@ -71,7 +84,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     try {
       const formattedData = {
         ...data,
-        Image: imageBase64Array,
+        Images: imageBase64Array,
         ProductVariants: productVariants,
         StoreId: session?.user?.StoreId || null // Use companyId from session
       }
@@ -118,9 +131,9 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       <Grid container className='flex justify-between pb-2'>
         <h3 className='text-2xl font-semibold'>Create New Product</h3>
         <div className='flex gap-2'>
-          <Button 
-            variant='outlined' 
-            color='secondary' 
+          <Button
+            variant='outlined'
+            color='secondary'
             type='button'
             onClick={() => {
               reset()
@@ -163,7 +176,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
             </Grid>
 
             <Grid item xs={6}>
-              <CustomSwitch control={control} label='Product Activation Status' name='status' />
+              <CustomSwitch control={control} label='Product Activation Status' name='Status' />
             </Grid>
           </Grid>
         }
@@ -193,22 +206,23 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                   </TextField>
                 </Grid>
 
-                <Grid item xs={5}>
-                  <TextField
-                    select
-                    fullWidth
-                    label='Variant Value'
-                    value={variant.VariantValueId}
-                    onChange={e => handleVariantChange(index, 'VariantValueId', Number(e.target.value))}
-                  >
-                    <MenuItem value={0}>Select</MenuItem>
-                    {VariantValuesresponse?.Data.map((val: any) => (
-                      <MenuItem key={val.Id} value={val.Id}>
-                        {val.Name}
-                      </MenuItem>
-                    ))}
-                  </TextField>
-                </Grid>
+                        <Grid item xs={5}>
+  <TextField
+    select
+    fullWidth
+    label='Variant Value'
+    value={variant.VariantValueId}
+    onChange={e => handleVariantChange(index, 'VariantValueId', Number(e.target.value))}
+    disabled={!VariantsTypesresponse?.Data.find((t: any) => t.Id === variant.VariantId)?.VariantValues?.length}
+  >
+
+    {VariantsTypesresponse?.Data.find((t: any) => t.Id === variant.VariantId)?.VariantValues?.map((val: any) => (
+      <MenuItem key={val.Id} value={val.Id}>
+        {val.Name}
+      </MenuItem>
+    ))}
+  </TextField>
+</Grid>
 
                 <Grid item xs={2}>
                   <Button color='error' variant='text' onClick={() => handleRemoveVariant(index)}>
@@ -245,15 +259,15 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
           mainContent={
             <Grid container spacing={3}>
               <Grid item xs={12} key={index}>
-                <CustomFileInput
-                  control={control}
-                  name={`imageBase64_${index}`}
+                <CustomFileInputWithNoControl
                   initialValue={img}
                   label={`Category Image ${index + 1}`}
                   // Custom onChange via effect below
-                  rules={{
-                    validate: (val: any) => !!val || 'Image is required'
-                  }}
+
+                onChange={(base64: any) => {
+                  console.log(base64)
+                  handleImageChange(index, base64)
+                }}
                 />
                 <Button
                   color='error'

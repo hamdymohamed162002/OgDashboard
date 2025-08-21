@@ -26,7 +26,7 @@ const EditCategoryPage = () => {
       }
     }
   }
-  return <CategoryForm onSubmit={handleUpdateCategory} initialData={response?.data} />
+  return <CategoryForm onSubmit={handleUpdateCategory} initialData={response?.Data} />
 }
 
 export default EditCategoryPage

@@ -41,26 +41,28 @@ const StatusType = [
 const CategoriesPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
-    { field: 'id', headerName: 'variant Value ID ', flex: 1 },
+    { field: 'Id', headerName: 'variant Value ID ', flex: 1 },
     {
-      field: 'variant Type Value EN)  ',
-      headerName: 'Selling Price',
+      field: 'Name',
+      headerName: 'variant Type Value (EN)  ',
       flex: 1,
       renderCell: params => `${params.value} `
     },
   {
-      field: 'variant Type Value (Ar)  ',
-      headerName: 'Selling Price',
+      field: 'NameForeign',
+      headerName: 'variant Type Value (Ar)  ',
       flex: 1,
       renderCell: params => `${params.value} `
     },
-      {
-      field: 'variant Type   ',
-      headerName: 'Selling Price',
-      flex: 1,
-      renderCell: params => `${params.value} `
-    },
-    { field: 'createDate', headerName: 'STATUS', flex: 1, renderCell: params => formatDate(params.value) },
+    //   {
+    //   field: 'variant Type   ',
+    //   headerName: 'variant Type   ',
+    //   flex: 1,
+    //   renderCell: params => `${params.value} `
+    // },
+      { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
+
+
     {
       field: 'actions',
       headerName: 'ACTIONS',
@@ -111,7 +113,7 @@ const CategoriesPage = () => {
     }))
   }
   const tableData = useMemo(() => {
-    return response?.data || []
+    return response?.Data || []
   }, [response, isAuthorizedTo])
 
   useEffect(() => {
@@ -287,6 +289,7 @@ const CategoriesPage = () => {
               return
             }}
             autoHeight
+            getRowId={row => row.Id}
           />
         }
       />

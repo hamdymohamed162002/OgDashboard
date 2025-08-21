@@ -122,7 +122,7 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     if (text === searchCriteria.Data.searchText) return
     setSearchCriteria(prev => ({ ...prev, Data: { searchText: text }, pageIndex: 0 }))
   }
- const { data: session } = useSession()
+  const { data: session } = useSession()
   const tableData = useMemo(() => {
     return response?.Data || []
   }, [response])
@@ -145,18 +145,18 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       NameForeign: '',
       About: '',
       AboutForeign: '',
-        CategoryIds: []
+      CategoryIds: []
     }
   })
 
   useEffect(() => {
     if (initialData) {
-     reset({
-  ...initialData,
-  About: initialData.About || '',
-  AboutForeign: initialData.AboutForeign || '',
-  CategoryIds: initialData.CategoryIds || []
-})
+      reset({
+        ...initialData,
+        About: initialData.About || '',
+        AboutForeign: initialData.AboutForeign || '',
+        CategoryIds: initialData.CategoryIds || []
+      })
     }
   }, [initialData, reset])
 
@@ -164,7 +164,7 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     try {
       const formattedData = {
         ...data,
-              //  StoreId: session?.user?.StoreId || null ,
+        //  StoreId: session?.user?.StoreId || null ,
 
         ...(initialData ? null : { ProductsIds: selectedProducts.map(item => item.Id) })
       }
@@ -182,9 +182,9 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         <Grid container className='flex justify-between pb-2'>
           <h3 className='text-2x  l font-semibold'>Create New Container</h3>
           <div className='flex gap-2'>
-            <Button 
-              variant='outlined' 
-              color='secondary' 
+            <Button
+              variant='outlined'
+              color='secondary'
               type='button'
               onClick={() => {
                 reset()
@@ -218,14 +218,14 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                 <Grid item xs={6}>
                   <CustomTextField control={control} name='NameForeign' label='Container Name (AR)' />
                 </Grid>
-<Grid item xs={12}>
-  <CategoryMultiSelect
-    value={watch('CategoryIds')}
-    onChange={(val:any) => setValue('CategoryIds', val)}
-  />
-</Grid>
+                <Grid item xs={12}>
+                  <CategoryMultiSelect
+                    value={watch('CategoryIds')}
+                    onChange={(val: any) => setValue('CategoryIds', val)}
+                  />
+                </Grid>
                 <Grid item xs={6}>
-                  <CustomSwitch control={control} label='Container Activation Status' name='status' />
+                  <CustomSwitch control={control} label='Container Activation Status' name='Status' />
                 </Grid>
               </Grid>
             </>

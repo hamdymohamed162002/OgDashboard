@@ -1,6 +1,6 @@
 
-// const baseUrl = process.env.NEXT_PUBLIC_BACKEND_BASEURL
-const baseUrl = 'https://gkrsnbng-55219.euw.devtunnels.ms/'
+const baseUrl = process.env.NEXT_PUBLIC_BACKEND_BASEURL
+// const baseUrl = 'https://gkrsnbng-55219.euw.devtunnels.ms/'
 export const apiConfigs = {
   baseUrl,
   routes: {
