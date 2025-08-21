@@ -4,6 +4,8 @@ import UserForm from '../_components/UserForm'
 import { apiConfigs } from '@/configs/apiConfigs'
 import { toast } from 'react-toastify'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { Grid } from '@mui/material'
 
 const CreateCustomerPage = () => {
   const router = useRouter()
@@ -17,7 +19,22 @@ const CreateCustomerPage = () => {
       toast.error( error?.message || 'Error creating customer')
     }
   }
-  return <UserForm onSubmit={handleCreateCustomer} />
+  return (
+    <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <div className='mb-4'>
+          <div className='text-sm text-gray-600 mb-2'>
+            <Link href='/customers' className='hover:text-blue-600 cursor-pointer'>Customers List</Link>
+            <span className='mx-2'>/</span>
+            <span>Add New Customer</span>
+          </div>
+        </div>
+      </Grid>
+      <Grid item xs={12}>
+        <UserForm onSubmit={handleCreateCustomer} />
+      </Grid>
+    </Grid>
+  )
 }
 
 export default CreateCustomerPage

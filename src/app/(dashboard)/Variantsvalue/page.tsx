@@ -111,7 +111,7 @@ const CategoriesPage = () => {
     }))
   }
   const tableData = useMemo(() => {
-    return response?.Data || []
+    return response?.data || []
   }, [response, isAuthorizedTo])
 
   useEffect(() => {
@@ -287,7 +287,6 @@ const CategoriesPage = () => {
               return
             }}
             autoHeight
-            getRowId={row => row.Id}
           />
         }
       />

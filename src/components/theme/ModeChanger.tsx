@@ -15,18 +15,10 @@ const ModeChanger = () => {
   // Hooks
   const { setMode } = useColorScheme()
   const { settings } = useSettings()
-  const isDark = useMedia('(prefers-color-scheme: dark)', false)
 
   useEffect(() => {
-    if (settings.mode) {
-      if (settings.mode === 'system') {
-        setMode(isDark ? 'dark' : 'light')
-      } else {
-        setMode(settings.mode)
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settings.mode])
+    setMode('light')
+  }, [])
 
   return null
 }

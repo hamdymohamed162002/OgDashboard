@@ -18,7 +18,8 @@ import {
   AccordionDetails,
   Divider,
   MenuItem,
-  InputAdornment
+  InputAdornment,
+  Box 
 } from '@mui/material'
 import { DataGrid, GridColDef } from '@mui/x-data-grid'
 import { useEffect, useMemo, useState } from 'react'
@@ -39,6 +40,7 @@ import ContainerAutoComplete from '@/@core/components/CustomInputs/ContainerAuto
 import AreasAutoComplete from '@/@core/components/CustomInputs/AreasAutoComplete'
 import BlockAutoComplete from '@/@core/components/CustomInputs/BlockAutoComplete'
 import GovernoratesMultiSelect from '@/@core/components/CustomInputs/GovernorateAutoComplete'
+import CustomDatePickerWithNoControll from '@/@core/components/CustomInputs/DatePicker'
 const PaymentTypes = [
   { name: 'Visa / Master', id: 46 },
   { name: 'Kent', id: 55 }
@@ -54,12 +56,51 @@ const CategoriesPage = () => {
       renderCell: params => `${params.value} `
     },
     {
-      field: 'SellingPrice',
+      field: 'PhoneNumber',
       headerName: 'PHONE NUMBER',
       flex: 1,
-      renderCell: params => `${params.value} `
+      renderCell: params => {
+        const phoneExt = params.row?.PhoneExt || '+965'
+        const phone = params.value || 'N/A'
+        return `${phoneExt} ${phone}`
+      }
     },
-   { field: 'Status', headerName: 'Governorate', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
+    {
+      field: 'Governorate',
+      headerName: 'Governorate',
+      flex: 1,
+      renderCell: params => {
+        const value = params.value || params.row?.Governorate
+        return value?.Name || value?.name || 'N/A'
+      }
+    },
+    {
+      field: 'Area',
+      headerName: 'Area',
+      flex: 1,
+      renderCell: params => {
+        const value = params.value || params.row?.Area
+        return value?.Name || value?.name || 'N/A'
+      }
+    },
+    {
+      field: 'Block',
+      headerName: 'Block',
+      flex: 1,
+      renderCell: params => {
+        const value = params.value || params.row?.Block
+        return value?.Name || value?.name || 'N/A'
+      }
+    },
+    {
+      field: 'CreateDate',
+      headerName: 'Joining Date',
+      flex: 1,
+      renderCell: params => {
+        const date = params.value || params.row?.CreateDate
+        return date ? formatDate(date) : 'N/A'
+      }
+    },
 
     {
       field: 'actions',
@@ -67,18 +108,17 @@ const CategoriesPage = () => {
       flex: 1,
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
-          {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
           <Link href={`/customers/${params.row?.Id}`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
           </Link>
           {/* )} */}
-          <DeleteConfirmDialog
+          {/* <DeleteConfirmDialog
             isIcon={true}
-            onDelete={async () => await fetcher.delete(apiConfigs.routes.customers.delete(params.row.id))}
+            onDelete={async () => await fetcher.delete(apiConfigs.routes.customers.delete(params.row.Id))}
             mutate={mutate}
-          />
+          /> */}
         </Stack>
       )
     }
@@ -98,8 +138,25 @@ const CategoriesPage = () => {
   const {
     data: response,
     isLoading,
-    mutate
+    mutate,
+    error
   } = useSWR(apiConfigs.routes.customers.filter, url => fetcher.post(url, searchCriteria))
+
+  useEffect(() => {
+    if (error) {
+      console.error('API Error:', error)
+    }
+  }, [error])
+
+  // useEffect(() => {
+  //   if (response) {
+  //     console.log('Full API Response:', response)
+  //     if (response.Data && response.Data.length > 0) {
+  //       console.log('First customer data:', response.Data[0])
+  //       console.log('Available fields:', Object.keys(response.Data[0]))
+  //     }
+  //   }
+  // }, [response])
 
   const updateSearchText = (text: string) => {
     if (text === searchCriteria.Data.SearchText) return
@@ -110,18 +167,57 @@ const CategoriesPage = () => {
     return response?.Data || []
   }, [response, isAuthorizedTo])
   const updateSearchCriteria = (field: string, value: any) => {
-    setSearchCriteria(prev => ({
-      ...prev,
-      Data: {
-        ...prev.Data,
-        [field]: value
-      },
-      pageIndex: 0
-    }))
+    setSearchCriteria(prev => {
+      const newData = { ...prev.Data, [field]: value }
+      
+      // Clear dependent fields when governorate changes
+      if (field === 'GovernorateId') {
+        newData.AreaId = null
+        newData.BlockId = null
+      }
+      
+      // Clear block when area changes
+      if (field === 'AreaId') {
+        newData.BlockId = null
+      }
+      
+      return {
+        ...prev,
+        Data: newData,
+        pageIndex: 0
+      }
+    })
   }
   useEffect(() => {
     mutate()
   }, [searchCriteria])
+
+  // Clear dependent filters when governorate is cleared
+  useEffect(() => {
+    if (!searchCriteria.Data.GovernorateId) {
+      setSearchCriteria(prev => ({
+        ...prev,
+        Data: {
+          ...prev.Data,
+          AreaId: null,
+          BlockId: null
+        }
+      }))
+    }
+  }, [searchCriteria.Data.GovernorateId])
+
+  // Clear block filter when area is cleared
+  useEffect(() => {
+    if (!searchCriteria.Data.AreaId) {
+      setSearchCriteria(prev => ({
+        ...prev,
+        Data: {
+          ...prev.Data,
+          BlockId: null
+        }
+      }))
+    }
+  }, [searchCriteria.Data.AreaId])
 
   const handleExport = async () => {
     try {
@@ -151,6 +247,13 @@ const CategoriesPage = () => {
 
   return (
     <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <div className='mb-4'>
+          <div className='text-sm text-gray-600 mb-2'>
+            <span>Customers List</span>
+          </div>
+        </div>
+      </Grid>
       <CardContentContainer
         // title={
         //   <Stack direction='row' alignItems='center' justifyContent='space-between'>
@@ -168,38 +271,50 @@ const CategoriesPage = () => {
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <Typography>Filter</Typography>
                 </AccordionSummary>
-                <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                  <Grid container spacing={2}>
-                    {/* ✅ Category MultiSelect */}
-                    <Grid item xs={6}>
-                      <AreasAutoComplete
-                        value={searchCriteria.Data.AreaId ? [searchCriteria.Data.AreaId] : []}
-                        onChange={ids => updateSearchCriteria('AreaId', ids[0] || null)}
-                      />
-                    </Grid>
+                                 <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                   <Grid container spacing={2}>
+                     {/* Joining Date (first) */}
+                     <Grid item xs={6}>
+                       <CustomDatePickerWithNoControll
+                         label='Joining Date'
+                         onChange={val => updateSearchCriteria('JoiningDate', val ? val.toISOString() : null)}
+                       />
+                     </Grid>
 
-                    {/* ✅ Block (placeholder) */}
-                    <Grid item xs={6}>
-                      <BlockAutoComplete
-                        isMultiSelect={false}
-                        value={searchCriteria.Data.BlockId ? [searchCriteria.Data.BlockId] : []}
-                        onChange={ids => updateSearchCriteria('BlockId', ids[0] || null)}
-                      />
-                    </Grid>
-                    {/* ✅ Governorate (placeholder) */}
-                    <Grid item xs={6}>
-                      <GovernoratesMultiSelect
-                        isMultiSelect={false}
-                        value={searchCriteria.Data.GovernorateId ? [searchCriteria.Data.GovernorateId] : []}
-                        onChange={ids => updateSearchCriteria('GovernorateId', ids[0] || null)}
-                      />
-                    </Grid>
+                                          {/* Governorate (second) */}
+                     <Grid item xs={6}>
+                       <GovernoratesMultiSelect
+                         isMultiSelect={false}
+                         value={searchCriteria.Data.GovernorateId ? [searchCriteria.Data.GovernorateId] : []}
+                         onChange={ids => updateSearchCriteria('GovernorateId', ids[0] || null)}
+                       />
+                     </Grid>
 
+                     {/* Area (third) */}
+                     <Grid item xs={6}>
+                       <AreasAutoComplete
+                         value={searchCriteria.Data.AreaId ? [searchCriteria.Data.AreaId] : []}
+                         onChange={ids => updateSearchCriteria('AreaId', ids[0] || null)}
+                         governorateId={searchCriteria.Data.GovernorateId}
+                         isMultiSelect={false}
+                       />
+                     </Grid>
 
-                  </Grid>
-                </AccordionDetails>
-              </Accordion>
-            </div>
+                     {/* Block (fourth) */}
+                     <Grid item xs={6}>
+                       <BlockAutoComplete
+                         isMultiSelect={false}
+                         value={searchCriteria.Data.BlockId ? [searchCriteria.Data.BlockId] : []}
+                         onChange={ids => updateSearchCriteria('BlockId', ids[0] || null)}
+                         areaId={searchCriteria.Data.AreaId}
+                       />
+                     </Grid>
+                   </Grid>
+                                   </AccordionDetails>
+               </Accordion>
+                               <div className='mt-2 text-xs text-gray-500 px-3'>
+                </div>
+             </div>
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
             <div className='flex items-center justify-between w-full  px-3 mt-4'>
               <Grid item xs={4}>
@@ -218,21 +333,6 @@ const CategoriesPage = () => {
                 />
               </Grid>
               <div className='flex items-center gap-2'>
-                <Link href='/customers/create'>
-                  <Button
-                    variant='contained'
-                    color='primary'
-                    size='small'
-                    sx={{
-                      fontSize: '18px',
-                      fontWeight: '400',
-                      borderRadius: '8px',
-                      padding: '6px 16px'
-                    }}
-                  >
-                    Add New Customer
-                  </Button>
-                </Link>
                 <Button
                   variant='outlined'
                   color='warning'
@@ -282,7 +382,7 @@ const CategoriesPage = () => {
               return
             }}
             autoHeight
-            getRowId={row => row.Id}
+            getRowId={row => row.OgUserId || row.Id || row.OgProfileId}
           />
         }
       />

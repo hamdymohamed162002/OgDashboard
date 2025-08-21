@@ -100,9 +100,9 @@ const CustomColumnMenu = ({ hideMenu ,GlobalorderedFields, GlobalsetOrderedField
   }
 
   const setAll = (visible: boolean) => {
-    allColumns.forEach((col, index) => {
-      if (!col.disableColumnMenu && (visible || index !== 0)) {
-        apiRef.current.setColumnVisibility(col.field, visible || index === 0)
+    allColumns.forEach((col) => {
+      if (!col.disableColumnMenu) {
+        apiRef.current.setColumnVisibility(col.field, visible)
       }
     })
   }

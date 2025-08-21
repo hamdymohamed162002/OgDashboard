@@ -5,13 +5,8 @@ import { useParams, useRouter } from 'next/navigation'
 import useSWR from 'swr'
 import UserForm from '../_components/UserForm'
 import { toast } from 'react-toastify'
-import Tabs from '@/components/Tabs'
-import PeopleOutlinedIcon from '@mui/icons-material/PeopleOutlined'
-import ContentPasteOutlinedIcon from '@mui/icons-material/ContentPasteOutlined'
-
-import ListAltOutlinedIcon from '@mui/icons-material/ListAltOutlined'
-
-import BusinessIcon from '@mui/icons-material/Business'
+import Link from 'next/link'
+import { Grid } from '@mui/material'
 
 
 const EditCustomer = () => {
@@ -36,20 +31,20 @@ const EditCustomer = () => {
   }
 
   return (
-    <Tabs
-      tabLabels={[
-        { label: 'Information', Icon: <PeopleOutlinedIcon /> },
-        { label: 'Assignments', Icon: <ContentPasteOutlinedIcon /> },
-        { label: 'Transactions', Icon: <ListAltOutlinedIcon /> },
-        { label: 'Addresses', Icon: <BusinessIcon /> },
-        // { label: 'Points Transactions', Icon: <ListAltOutlinedIcon /> }
-      ]}
-      tabContents={[
-        <UserForm initialData={response?.data} onSubmit={handleUpdateCustomer} />,
-
-        // <UserPointsTransactionsPage />
-      ]}
-    />
+    <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <div className='mb-4'>
+          <div className='text-sm text-gray-600 mb-2'>
+            <Link href='/customers' className='hover:text-blue-600 cursor-pointer'>Customers list</Link>
+            <span className='mx-2'>/</span>
+            <span>{response?.Data?.Name || 'Customer Details'}</span>
+          </div>
+        </div>
+      </Grid>
+      <Grid item xs={12}>
+        <UserForm initialData={response?.Data} onSubmit={handleUpdateCustomer} />
+      </Grid>
+    </Grid>
   )
 }
 

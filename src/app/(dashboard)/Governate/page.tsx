@@ -58,7 +58,7 @@ const CategoriesPage = () => {
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
-          <Link href={`/Governate/${params.row?.Id}`}>
+          <Link href={`/categories/${params.row?.Id}`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>

@@ -57,7 +57,7 @@ const CustomPagination = () => {
               height: 40,
               minWidth: 40,
               border: '1px solid #C9CCCF',
-              borderRadius:1,
+              borderRadius: '8px',
               fontWeight: 500,
               '&.Mui-selected': {
                 backgroundColor: '#0071BA29',
@@ -76,7 +76,7 @@ const CustomPagination = () => {
         sx={{
           width: 50,
           '& .MuiInputBase-root': {
-            borderRadius: 0,
+            borderRadius: '8px',
             height: 40,
             padding: '0 8px'
           }
@@ -95,7 +95,7 @@ const CustomPagination = () => {
           textTransform: 'none',
           height: 40,
           minWidth: 50,
-          borderRadius: 0,
+          borderRadius: '8px',
           backgroundColor: '#0071BA',
           '&:hover': {
             backgroundColor: '#005999'

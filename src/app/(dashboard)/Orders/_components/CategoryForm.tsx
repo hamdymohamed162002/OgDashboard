@@ -41,7 +41,7 @@ const formSchema = z.object({
   name: z.string().min(3, 'Field is required').max(50),
   nameForeign: z.string().min(3, 'Field is required').max(50),
   email: z.string().optional(),
-  mobile: z.string().min(8, 'Phone must contain at least 8 character(s)'),
+  mobile: z.string().min(8, 'Phone must contain at least 8 character(s)').max(20, 'Phone number cannot exceed 20 characters'),
   status: z.boolean().default(false),
   isSubscriped: z.boolean().default(false),
   address: z.string().min(3, 'Field is required'),
@@ -52,7 +52,7 @@ const formSchema = z.object({
   aboutUs: z.string().optional(),
   aboutUsForeign: z.string().optional(),
   phoneExt: z.record(z.any()),
-  phone: z.string().min(3, 'Field is required').max(50),
+  phone: z.string().min(3, 'Field is required').max(20, 'Phone number cannot exceed 20 characters'),
   firstName: z.string().min(3, 'Field is required').max(50),
   lastName: z.string().min(3, 'Field is required').max(50)
 })
@@ -288,7 +288,15 @@ const uiOptions = [
         <Grid container className='flex justify-between pb-2'>
           <h3 className='text-2x  l font-semibold'>Create New Product</h3>
           <div className='flex gap-2'>
-            <Button variant='outlined' color='secondary' type='submit'>
+            <Button 
+              variant='outlined' 
+              color='secondary' 
+              type='button'
+              onClick={() => {
+                reset()
+                router.push('/Orders')
+              }}
+            >
               Discard
             </Button>
             <Button variant='contained' type='submit'>

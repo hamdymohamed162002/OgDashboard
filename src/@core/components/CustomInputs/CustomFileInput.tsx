@@ -76,7 +76,7 @@ const CustomFileInput = ({ name, control, rules, label, initialValue }: FileInpu
               {...getRootProps()}
               sx={{
                 border: '2px dashed',
-                borderColor: fieldState.error ? '#FC4B51' : '#595571',
+                borderColor: fieldState.error ? '#FC4B51' : '#E6E7E9',
                 padding: '20px',
                 textAlign: 'center',
                 position: 'relative',

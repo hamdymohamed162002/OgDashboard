@@ -59,7 +59,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
-          <Link href={`/categories/${params.row?.id}`}>
+          <Link href={`/containers/${params.row?.id}`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
@@ -151,7 +151,15 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         <Grid container className='flex justify-between pb-2'>
           <h3 className='text-2x  l font-semibold'>Create New Category</h3>
           <div className='flex gap-2'>
-            <Button variant='outlined' color='secondary' type='submit'>
+            <Button 
+              variant='outlined' 
+              color='secondary' 
+              type='button'
+              onClick={() => {
+                reset()
+                router.push('/categories')
+              }}
+            >
               Discard
             </Button>
             <Button variant='contained' type='submit'>

@@ -182,7 +182,15 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         <Grid container className='flex justify-between pb-2'>
           <h3 className='text-2x  l font-semibold'>Create New Container</h3>
           <div className='flex gap-2'>
-            <Button variant='outlined' color='secondary' type='submit'>
+            <Button 
+              variant='outlined' 
+              color='secondary' 
+              type='button'
+              onClick={() => {
+                reset()
+                router.push('/Containers')
+              }}
+            >
               Discard
             </Button>
             <Button variant='contained' type='submit'>

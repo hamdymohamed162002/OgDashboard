@@ -19,14 +19,11 @@ const FooterContent = () => {
     <div
       className={classnames(horizontalLayoutClasses.footerContent, 'flex items-center justify-between flex-wrap gap-4')}
     >
-      <p>
-        <span>{`© ${new Date().getFullYear()}, Made with `}</span>
-        <span>{`❤️`}</span>
-        <span>{` by `}</span>
-        <Link href='https://www.dominate.dev/' target='_blank' className='text-primary'>
-          Dominate
-        </Link>
-      </p>
+             <p>
+         <span>{`@${new Date().getFullYear()} `}</span>
+         <span style={{ color: '#00B1AE' }}>Og Money</span>
+         <span>{`, All Rights Reserved`}</span>
+       </p>
     </div>
   )
 }

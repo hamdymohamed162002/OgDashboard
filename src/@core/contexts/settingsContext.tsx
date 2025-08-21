@@ -60,9 +60,8 @@ export const SettingsProvider = (props: Props) => {
   const demoConfigurations = demoName ? demoConfigs[demoName] : {}
 
   // Initial Settings
-  console.log(themeConfig.mode)
   const initialSettings: Settings = {
-    mode: 'system',
+    mode: 'light',
 
     semiDark: themeConfig.semiDark,
 
@@ -116,6 +115,10 @@ export const SettingsProvider = (props: Props) => {
 
     _updateSettingsState(prev => {
       const newSettings = { ...prev, ...settings }
+
+      if (newSettings.mode && newSettings.mode !== 'light') {
+        newSettings.mode = 'light'
+      }
 
       // Update CSS variable for primary color
       if (newSettings.primaryColor) {

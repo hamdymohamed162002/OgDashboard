@@ -15,33 +15,62 @@ type Props = {
   onChange: (selectedIds: (string | number)[]) => void
   label?: string
   isMultiSelect?: boolean
+  governorateId?: string | number | null
 }
 
 export default function AreasMultiSelect({
   value = [],
   onChange,
-  label = 'areas',
-  isMultiSelect = true
+  label = 'Areas',
+  isMultiSelect = true,
+  governorateId
 }: Props) {
-  const { data: categoriesResponse } = useSWR(apiConfigs.routes.areas.all, url => fetcher.get(url))
+  const { data: areasResponse, error } = useSWR(
+    governorateId ? apiConfigs.routes.areas.ByGovernorate(governorateId.toString()) : apiConfigs.routes.areas.all,
+    url => fetcher.get(url)
+  )
 
-  const options = categoriesResponse?.Data || []
-
-  const selectedOptions =
-    value?.map(id => options.find((option: any) => option.Id === id)).filter(Boolean) as areas[] | null
+  const options = areasResponse?.Data || []
+  
+  // Handle both single and multi-select modes
+  let selectedOptions: areas[] | areas | null = null
+  
+  if (isMultiSelect) {
+    // Multi-select: value should be an array of IDs, convert to array of objects
+    selectedOptions = value
+      ?.map(id => options.find((option: any) => option.Id === id))
+      .filter(Boolean) as areas[]
+  } else {
+    // Single-select: value should be a single ID, convert to single object
+    selectedOptions = value && value.length > 0 ? options.find((option: any) => option.Id === value[0]) : null
+  }
 
   return (
     <Autocomplete
       multiple={isMultiSelect}
       options={options}
-      getOptionLabel={(option: areas) => option.Name}
+      getOptionLabel={(option: areas) => option.Name || ''}
       onChange={(_, selected) => {
-        const selectedArr = Array.isArray(selected) ? selected : selected ? [selected] : []
-        onChange(selectedArr.map(option => option.Id))
+        if (isMultiSelect) {
+          const selectedArr = Array.isArray(selected) ? selected : selected ? [selected] : []
+          onChange(selectedArr.map(option => option.Id))
+        } else {
+          const singleSelected = selected as areas | null
+          onChange(singleSelected ? [singleSelected.Id] : [])
+        }
       }}
-      renderInput={params => <TextField {...params} label={label} variant='outlined' fullWidth />}
+      renderInput={params => (
+        <TextField 
+          {...params} 
+          label={label || 'Areas'} 
+          variant='outlined' 
+          fullWidth 
+          placeholder='Select Areas'
+        />
+      )}
       isOptionEqualToValue={(option, value) => option.Id === value.Id}
-      value={selectedOptions || []}
+      value={selectedOptions}
+      noOptionsText='No areas available'
     />
   )
 }

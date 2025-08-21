@@ -1,5 +1,6 @@
 
-const baseUrl = process.env.NEXT_PUBLIC_BACKEND_BASEURL
+// const baseUrl = process.env.NEXT_PUBLIC_BACKEND_BASEURL
+const baseUrl = 'https://gkrsnbng-55219.euw.devtunnels.ms/'
 export const apiConfigs = {
   baseUrl,
   routes: {
@@ -131,7 +132,6 @@ export const apiConfigs = {
       list: new URL('api/Products', baseUrl).toString()
     },
       Stores: {
-        MyProfile: new URL('api/Stores/MyProfile', baseUrl).toString(),
       all: new URL('api/Stores/all', baseUrl).toString(),
       delete: (id: string) => new URL(`api/Stores/${id}`, baseUrl).toString(),
       get: (id: string) => new URL(`api/Stores/${id}`, baseUrl).toString(),
@@ -190,7 +190,7 @@ Governorates: {
       post: new URL('order', baseUrl).toString(),
       updateStatus: (id: string) => new URL(`order/${id}/status`, baseUrl).toString(),
       evaluate: (id: string) => new URL(`order/${id}/evaluate`, baseUrl).toString(),
-      filter: new URL('order/filter', baseUrl).toString(),
+      // filter: new URL('order/filter', baseUrl).toString(),
       list: new URL('order/list', baseUrl).toString(),
       export: new URL('order/export', baseUrl).toString(),
       providers: (id: string) => new URL(`order/${id}/providers`, baseUrl).toString()

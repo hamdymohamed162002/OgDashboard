@@ -27,7 +27,6 @@ import { signOut, useSession } from 'next-auth/react'
 import { Modal, Box, TextField } from '@mui/material'
 import axiosInstance from '@/@core/utils/axiosInstance'
 import { toast } from 'react-toastify'
-import ModeDropdown from './ModeDropdown'
 
 // Styled component for badge content
 const BadgeContentSpan = styled('span')({
@@ -92,7 +91,8 @@ const UserDropdown = () => {
       event.preventDefault()
     }
     console.log(data)
-    axiosInstance.put(`http://141.98.153.90:8091/User/ChangePassword/${data?.user?.id}`,{
+    // Old server: http://141.98.153.90:8091
+    axiosInstance.put(`https://gkrsnbng-55219.euw.devtunnels.ms/User/ChangePassword/${data?.user?.id}`,{
       oldPassword: oldPassword,
       newPassword: newPassword,
 
@@ -138,15 +138,8 @@ handleClear({})
       handleDropdownOpen()
     }
   }
-console.log(    process.env, process.env.NEXT_PUBLIC_ALLOW_DARK_MODE_TOOGLE)
   return (
     <>
-    {
-      process.env.NEXT_PUBLIC_ALLOW_DARK_MODE_TOOGLE=='true'?
-      <ModeDropdown />
-      :null
-    }
-      
       <Badge
         ref={anchorRef}
         overlap='circular'
@@ -184,9 +177,9 @@ console.log(    process.env, process.env.NEXT_PUBLIC_ALLOW_DARK_MODE_TOOGLE)
                     <Avatar alt='Profile Picture' src={data?.user?.profileImageUrl} />
                     <div className='flex items-start flex-col'>
                       <Typography className='font-medium' color='text.primary'>
-                        {data?.user?.fullName}
+                        {data?.user?.FirstName} {data?.user?.LastName}
                       </Typography>
-                      <Typography variant='caption'>{data?.user?.email}</Typography>
+                      <Typography variant='caption'>{data?.user?.Email}</Typography>
                     </div>
                   </div>
                   <Divider className='mlb-1' />

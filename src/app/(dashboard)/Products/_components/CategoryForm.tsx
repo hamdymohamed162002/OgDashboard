@@ -14,7 +14,7 @@ import { apiConfigs } from '@/configs/apiConfigs'
 import useSWR from 'swr'
 import { fetcher } from '@/@core/utils/clientHelpers'
 import { useSession } from 'next-auth/react'
-import CustomFileInputWithNoControl from '@/@core/components/CustomInputs/CustomFileInputWithNoControl'
+import { useRouter } from 'next/navigation'
 
 const formSchema = z.object({
   Name: z.string().min(3, 'Field is required').max(50),
@@ -26,6 +26,7 @@ const formSchema = z.object({
 
 const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (data: FieldValues) => void }) => {
   const { data: session } = useSession()
+  const router = useRouter()
 
   const {
     data: VariantsTypesresponse,
@@ -101,7 +102,6 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
   }
 
   const handleImageChange = (index: number, base64: string) => {
-
     setImageBase64Array(prev => {
       const updated = [...prev]
       updated[index] = base64
@@ -112,15 +112,21 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
   const handleImageRemove = (index: number) => {
     setImageBase64Array(prev => prev.filter((_, i) => i !== index))
   }
-useEffect(() => {
-  console.log('Image base64 array changed:', imageBase64Array)
-}, [imageBase64Array])
+
   return (
     <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
       <Grid container className='flex justify-between pb-2'>
         <h3 className='text-2xl font-semibold'>Create New Product</h3>
         <div className='flex gap-2'>
-          <Button variant='outlined' color='secondary' type='button'>
+          <Button 
+            variant='outlined' 
+            color='secondary' 
+            type='button'
+            onClick={() => {
+              reset()
+              router.push('/Products')
+            }}
+          >
             Discard
           </Button>
           <Button variant='contained' type='submit'>
@@ -187,23 +193,22 @@ useEffect(() => {
                   </TextField>
                 </Grid>
 
-             <Grid item xs={5}>
-  <TextField
-    select
-    fullWidth
-    label='Variant Value'
-    value={variant.VariantValueId}
-    onChange={e => handleVariantChange(index, 'VariantValueId', Number(e.target.value))}
-    disabled={!VariantsTypesresponse?.Data.find((t: any) => t.Id === variant.VariantId)?.VariantValues?.length}
-  >
-
-    {VariantsTypesresponse?.Data.find((t: any) => t.Id === variant.VariantId)?.VariantValues?.map((val: any) => (
-      <MenuItem key={val.Id} value={val.Id}>
-        {val.Name}
-      </MenuItem>
-    ))}
-  </TextField>
-</Grid>
+                <Grid item xs={5}>
+                  <TextField
+                    select
+                    fullWidth
+                    label='Variant Value'
+                    value={variant.VariantValueId}
+                    onChange={e => handleVariantChange(index, 'VariantValueId', Number(e.target.value))}
+                  >
+                    <MenuItem value={0}>Select</MenuItem>
+                    {VariantValuesresponse?.Data.map((val: any) => (
+                      <MenuItem key={val.Id} value={val.Id}>
+                        {val.Name}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                </Grid>
 
                 <Grid item xs={2}>
                   <Button color='error' variant='text' onClick={() => handleRemoveVariant(index)}>
@@ -236,22 +241,19 @@ useEffect(() => {
 
       {imageBase64Array.map((img, index) => (
         <CardContentContainer
-          title='Product Images'
+          title='Category Images'
           mainContent={
             <Grid container spacing={3}>
               <Grid item xs={12} key={index}>
-                <CustomFileInputWithNoControl
-
-                  // name={`imageBase64_${index}`}
+                <CustomFileInput
+                  control={control}
+                  name={`imageBase64_${index}`}
                   initialValue={img}
                   label={`Category Image ${index + 1}`}
-                onChange={(base64: any) => {
-                  console.log(base64)
-                  handleImageChange(index, base64)
-                }}
-                  // rules={{
-                  //   validate: (val: any) => !!val || 'Image is required'
-                  // }}
+                  // Custom onChange via effect below
+                  rules={{
+                    validate: (val: any) => !!val || 'Image is required'
+                  }}
                 />
                 <Button
                   color='error'

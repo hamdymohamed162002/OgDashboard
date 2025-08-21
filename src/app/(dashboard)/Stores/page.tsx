@@ -1,15 +1,10 @@
 'use client'
-import BackdropLoader from '@/@core/components/mui/BackdropLoader'
 import { fetcher } from '@/@core/utils/clientHelpers'
 import { apiConfigs } from '@/configs/apiConfigs'
-import SearchIcon from '@mui/icons-material/Search'
-import CategoryMultiSelect from '@/@core/components/CustomInputs/CateogryAutoComplete'
 import {
   Accordion,
   AccordionSummary,
   Button,
-  Card,
-  CardHeader,
   Grid,
   Stack,
   TextField,
@@ -20,26 +15,25 @@ import {
   MenuItem,
   InputAdornment
 } from '@mui/material'
-import { DataGrid, GridColDef } from '@mui/x-data-grid'
+import { GridColDef } from '@mui/x-data-grid'
 import { useEffect, useMemo, useState } from 'react'
 import useSWR from 'swr'
-import EditIcon from '@mui/icons-material/Edit'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import CardContentContainer from '@/@core/components/mui/CardContentContainer'
 import useAuthorization, { SystemPermissions } from '@/@core/hooks/useAuthorization'
-import { formatDate } from '@/utils/date'
 import DeleteConfirmDialog from '@/@core/components/DeleteConfirmDialog'
-import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import { toast } from 'react-toastify'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import ContainerAutoComplete from '@/@core/components/CustomInputs/ContainerAutoComplete'
-const PaymentTypes = [
-  { name: 'Visa / Master', id: 46 },
-  { name: 'Kent', id: 55 }
+import CustomDatePickerWithNoControll from '@/@core/components/CustomInputs/DatePicker'
+import { formatDate } from '@/utils/date'
+
+const StoreStatuses = [
+  { name: 'Active', id: true },
+  { name: 'Inactive', id: false }
 ]
+
 const CategoriesPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
@@ -51,10 +45,13 @@ const CategoriesPage = () => {
       renderCell: params => `${params.value} `
     },
     {
-      field: 'SellingPrice',
-      headerName: 'Creation Date',
+      field: 'CreateDate',
+      headerName: 'Joining Date',
       flex: 1,
-      renderCell: params => `${params.value} `
+      renderCell: params => {
+        const date = params.value || params.row?.CreateDate
+        return date ? formatDate(date) : 'N/A'
+      }
     },
    { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
 
@@ -71,22 +68,27 @@ const CategoriesPage = () => {
             </Tooltip>
           </Link>
           {/* )} */}
-          <DeleteConfirmDialog
+          {/* <DeleteConfirmDialog
             isIcon={true}
             onDelete={async () => await fetcher.delete(apiConfigs.routes.Stores.delete(params.row.id))}
             mutate={mutate}
-          />
+          /> */}
         </Stack>
       )
     }
   ]
-  const [searchCriteria, setSearchCriteria] = useState({
+  const [searchCriteria, setSearchCriteria] = useState<{
+    Data: {
+      searchText: string
+      CreationDate: string | null
+      Status: boolean | null
+    }
+    pageIndex: number
+    pageSize: number
+  }>({
     Data: {
       searchText: '',
-      CategoryId: null,
-      ContainerId: null,
-      SellingPriceFrom: null,
-      SellingPriceTo: null,
+      CreationDate: null,
       Status: null
     },
     pageIndex: 0,
@@ -111,7 +113,7 @@ const CategoriesPage = () => {
       ...prev,
       Data: {
         ...prev.Data,
-        [field]: value
+        [field]: field === 'Status' && value !== null ? value === 'true' : value
       },
       pageIndex: 0
     }))
@@ -148,6 +150,13 @@ const CategoriesPage = () => {
 
   return (
     <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <div className='mb-4'>
+          <div className='text-sm text-gray-600 mb-2'>
+            <span>Stores List</span>
+          </div>
+        </div>
+      </Grid>
       <CardContentContainer
         // title={
         //   <Stack direction='row' alignItems='center' justifyContent='space-between'>
@@ -163,64 +172,30 @@ const CategoriesPage = () => {
             <div>
               <Accordion sx={{ boxShadow: 'none !important', border: 'none', backgroundColor: 'transparent' }}>
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                  <Typography>Filter</Typography>
+                  <Typography>Filters</Typography>
                 </AccordionSummary>
                 <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <Grid container spacing={2}>
-                    {/* ✅ Category MultiSelect */}
+                    {/* Creation Date (first) */}
                     <Grid item xs={6}>
-                      <CategoryMultiSelect
-                        value={searchCriteria.Data.CategoryId ? [searchCriteria.Data.CategoryId] : []}
-                        onChange={ids => updateSearchCriteria('CategoryId', ids[0] || null)}
+                      <CustomDatePickerWithNoControll
+                        label='Creation Date'
+                        onChange={val => updateSearchCriteria('CreationDate', val ? val.toISOString() : null)}
                       />
                     </Grid>
 
-                    {/* ✅ Container (placeholder) */}
+                    {/* Status (second) */}
                     <Grid item xs={6}>
-                      <ContainerAutoComplete
-                        isMultiSelect={false}
-                        value={searchCriteria.Data.ContainerId ? [searchCriteria.Data.ContainerId] : []}
-                        onChange={ids => updateSearchCriteria('ContainerId', ids[0] || null)}
-                      />
-                    </Grid>
-
-                    {/* ✅ Selling Price Range */}
-                    <Grid item xs={3}>
-                      <TextField
-                        type='number'
-                        label='Selling Price From'
-                        fullWidth
-                        value={searchCriteria.Data.SellingPriceFrom ?? ''}
-                        onChange={e => {
-                          const from = Number(e.target.value)
-                          const to = searchCriteria.Data.SellingPriceTo ?? Infinity
-                          if (from <= to) updateSearchCriteria('SellingPriceFrom', from)
-                          else toast.error('Selling Price From cannot exceed To')
-                        }}
-                      />
-                    </Grid>
-
-                    <Grid item xs={3}>
-                      <TextField
-                        type='number'
-                        label='Selling Price To'
-                        fullWidth
-                        value={searchCriteria.Data.SellingPriceTo ?? ''}
-                        onChange={e => {
-                          const to = Number(e.target.value)
-                          const from = searchCriteria.Data.SellingPriceFrom ?? -Infinity
-                          if (from <= to) updateSearchCriteria('SellingPriceTo', to)
-                          else toast.error('Selling Price To must be greater than From')
-                        }}
-                      />
-                    </Grid>
-
-                    {/* ✅ Status (placeholder) */}
-                    <Grid item xs={6}>
-                      <TextField select fullWidth label='Status' onChange={() => {}}>
+                      <TextField 
+                        select 
+                        fullWidth 
+                        label='Status' 
+                        value={searchCriteria.Data.Status !== null ? searchCriteria.Data.Status.toString() : ''}
+                        onChange={(e) => updateSearchCriteria('Status', e.target.value === '' ? null : e.target.value)}
+                      >
                         <MenuItem value=''>All</MenuItem>
-                        {PaymentTypes.map(type => (
-                          <MenuItem key={type.id} value={type.id}>
+                        {StoreStatuses.map(type => (
+                          <MenuItem key={type.id.toString()} value={type.id.toString()}>
                             {type.name}
                           </MenuItem>
                         ))}
@@ -260,7 +235,7 @@ const CategoriesPage = () => {
                       padding: '6px 16px'
                     }}
                   >
-                    Create New Store
+                    Add New Store
                   </Button>
                 </Link>
                 <Button

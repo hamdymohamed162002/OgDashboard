@@ -54,16 +54,16 @@ export type Config = {
 
 
 const themeConfig: Config = {
-  templateName: 'OGDashboard',
+  templateName: 'OG Dashboard',
   settingsCookieName: 'OGDashboard-mui-next',
-  mode:  'system', // 'system', 'light', 'dark'
+  mode:  'light', // 'system', 'light', 'dark'
   skin: 'default', // 'default', 'bordered'
   semiDark: false, // true, false
   layout: 'vertical', // 'vertical', 'collapsed', 'horizontal'
   layoutPadding: 24, // Common padding for header, content, footer layout components (in px)
   compactContentWidth: 1440, // in px
   navbar: {
-    type: 'fixed', // 'fixed', 'static'
+    type: 'static', // 'fixed', 'static'
     contentWidth: 'compact', // 'compact', 'wide'
     floating: false, //! true, false (This will not work in the Horizontal Layout)
     detached: true, //! true, false (This will not work in the Horizontal Layout or floating navbar is enabled)

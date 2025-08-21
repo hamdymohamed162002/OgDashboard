@@ -154,7 +154,15 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         <Grid container className='flex justify-between pb-2'>
           <h3 className='text-2x  l font-semibold'>Create Variant Type</h3>
           <div className='flex gap-2'>
-            <Button variant='outlined' color='secondary' type='submit'>
+            <Button 
+              variant='outlined' 
+              color='secondary' 
+              type='button'
+              onClick={() => {
+                reset()
+                router.push('/Variantstype')
+              }}
+            >
               Discard
             </Button>
             <Button variant='contained' type='submit'>

@@ -52,15 +52,7 @@ const ThemeProvider = (props: Props) => {
   const { settings } = useSettings()
   const isDark = useMedia('(prefers-color-scheme: dark)', false)
 
-  if (isServer) {
- currentMode = 'light'
-  } else {
-    if (settings.mode === 'system') {
-      currentMode = 'light'
-    } else {
-      currentMode = settings.mode as SystemMode
-    }
-  }
+  currentMode = 'light'
 
   // Merge the primary color scheme override with the core theme
   const theme = useMemo(() => {
