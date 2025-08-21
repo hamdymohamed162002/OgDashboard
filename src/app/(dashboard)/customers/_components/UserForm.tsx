@@ -19,11 +19,11 @@ import { useRouter } from 'next/navigation'
 
 const formSchema = z.object({
   Name: z.string().min(3, 'Field is required').max(50),
-  PhoneNumber: z.string().min(8, 'Phone must contain at least 8 character(s)').max(20, 'Phone number cannot exceed 20 characters'),
-  phoneExt: z
-    .any()
-    .nullable()
-    .transform(val => val || '+965'),
+  PhoneNumber: z
+    .string()
+    .min(8, 'Phone must contain at least 8 character(s)')
+    .max(20, 'Phone number cannot exceed 20 characters'),
+  phoneExt: z.any().default('+965'), // 👈 string only
   Street: z.string().optional(),
   Building: z.string().optional(),
   Floor: z.string().optional(),
@@ -58,7 +58,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       HouseNumber: ''
     }
   })
-  
+
   const [GovernateId, setGovernateId] = useState<number | null>(null)
   const [AreaId, setAreaId] = useState<number | null>(null)
   const [BlockId, setBlockId] = useState<number | null>(null)
@@ -67,147 +67,141 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
   const [areasResponse, setareasResponse] = useState<any>(null)
 
   const refetchArea = async (governorateId: any) => {
-    if (!governorateId) return;
-    
+    if (!governorateId) return
+
     try {
-      const response = await axiosInstance.get(apiConfigs.routes.areas.ByGovernorate(governorateId.toString()));
-      setareasResponse(response.data);
+      const response = await axiosInstance.get(apiConfigs.routes.areas.ByGovernorate(governorateId.toString()))
+      setareasResponse(response.data)
     } catch (error) {
-      console.error('Error fetching areas:', error);
+      console.error('Error fetching areas:', error)
     }
   }
 
   const refetchBlock = async (areaId: any) => {
-    if (!areaId) return;
-    
+    if (!areaId) return
+
     try {
-      const response = await axiosInstance.get(apiConfigs.routes.Blocks.ByArea(areaId.toString()));
-      setBlocksResponse(response.data);
+      const response = await axiosInstance.get(apiConfigs.routes.Blocks.ByArea(areaId.toString()))
+      setBlocksResponse(response.data)
     } catch (error) {
-      console.error('Error fetching blocks:', error);
+      console.error('Error fetching blocks:', error)
     }
   }
 
   // Initialize form with API data
   useEffect(() => {
     if (initialData) {
-      console.log('Initial data received:', initialData);
-      
+      console.log('Initial data received:', initialData)
+
       // Find the country object for phone extension
       const phoneExtCountry = countries.find(
         country => country?.countryCallingCode === `+${initialData?.PhoneExt || '965'}`
-      );
+      )
 
       // Set the state variables first
-      const governorateId = initialData?.GovernorateId || initialData?.Governorate?.Id;
-      const areaId = initialData?.AreaId || initialData?.Area?.Id;
-      const blockId = initialData?.BlockId || initialData?.Block?.Id;
+      const governorateId = initialData?.GovernorateId || initialData?.Governorate?.Id
+      const areaId = initialData?.AreaId || initialData?.Area?.Id
+      const blockId = initialData?.BlockId || initialData?.Block?.Id
 
-      setGovernateId(governorateId);
-      setAreaId(areaId);
-      setBlockId(blockId);
+      setGovernateId(governorateId)
+      setAreaId(areaId)
+      setBlockId(blockId)
 
       // Reset form with proper data structure
       reset({
         Name: initialData?.Name || '',
         PhoneNumber: initialData?.PhoneNumber || '',
-        phoneExt: phoneExtCountry || countries.find(c => c?.countryCallingCode === '+965'), // Default to Kuwait
+        phoneExt: initialData?.PhoneExt || '+965', // 👈 string only
         Governorate: initialData?.Governorate ? [initialData.Governorate.Id] : [],
-        area: initialData?.Area ? {
-          Id: initialData.Area.Id,
-          Name: initialData.Area.Name
-        } : null,
-        BlockId: initialData?.Block ? {
-          Id: initialData.Block.Id,
-          Name: initialData.Block.Name
-        } : null,
+        area: initialData?.Area ? null : null,
+        BlockId: initialData?.Block ? null : null,
         Street: initialData?.Street || '',
         Building: initialData?.Building || '',
         Floor: initialData?.Floor || '',
         HouseNumber: initialData?.HouseNumber || ''
-      });
+      })
 
       // Fetch dependent data
       if (governorateId) {
-        refetchArea(governorateId);
+        refetchArea(governorateId)
       }
       if (areaId) {
-        refetchBlock(areaId);
+        refetchBlock(areaId)
       }
     }
-  }, [initialData, reset]);
+  }, [initialData, reset])
 
   // Reset dependent states when `GovernateId` changes
   useEffect(() => {
     if (!GovernateId) {
-      setValue('area', null);
-      setValue('BlockId', null);
-      setAreaId(null);
-      setBlockId(null);
-      setareasResponse(null);
-      setBlocksResponse(null);
+      setValue('area', null)
+      setValue('BlockId', null)
+      setAreaId(null)
+      setBlockId(null)
+      setareasResponse(null)
+      setBlocksResponse(null)
     }
-  }, [GovernateId, setValue]);
+  }, [GovernateId, setValue])
 
   // Reset dependent states when `AreaId` changes
   useEffect(() => {
     if (!AreaId) {
-      setValue('BlockId', null);
-      setBlockId(null);
-      setBlocksResponse(null);
+      setValue('BlockId', null)
+      setBlockId(null)
+      setBlocksResponse(null)
     }
-  }, [AreaId, setValue]);
+  }, [AreaId, setValue])
 
   // Fetch areas when governorate changes
   useEffect(() => {
     if (GovernateId) {
-      refetchArea(GovernateId);
+      refetchArea(GovernateId)
     }
-  }, [GovernateId]);
+  }, [GovernateId])
 
   // Handle governorate changes
   const handleCountryChange = (newValue: any) => {
-    const newGovernateId = newValue?.[0] || null;
+    const newGovernateId = newValue?.[0] || null
 
-    setGovernateId(newGovernateId);
-    setAreaId(null);
-    setBlockId(null);
-    
-    setValue('Governorate', newValue);
-    setValue('area', null);
-    setValue('BlockId', null);
+    setGovernateId(newGovernateId)
+    setAreaId(null)
+    setBlockId(null)
+
+    setValue('Governorate', newValue)
+    setValue('area', null)
+    setValue('BlockId', null)
 
     // Clear dependent data
-    setareasResponse(null);
-    setBlocksResponse(null);
+    setareasResponse(null)
+    setBlocksResponse(null)
 
     // Fetch new areas
     if (newGovernateId) {
-      refetchArea(newGovernateId);
+      refetchArea(newGovernateId)
     }
   }
 
   // Handle area changes
   const handleAreaChange = (newValue: any) => {
-    const newAreaId = newValue?.Id || null;
-    
-    setAreaId(newAreaId);
-    setBlockId(null);
-    
-    setValue('area', newValue);
-    setValue('BlockId', null);
+    const newAreaId = newValue?.Id || null
+
+    setAreaId(newAreaId)
+    setBlockId(null)
+
+    setValue('area', newValue)
+    setValue('BlockId', null)
 
     // Clear blocks
-    setBlocksResponse(null);
+    setBlocksResponse(null)
 
     // Fetch new blocks
     if (newAreaId) {
-      refetchBlock(newAreaId);
+      refetchBlock(newAreaId)
     }
   }
 
   const submit = (data: any) => {
-    console.log('Form data:', data);
+    console.log('Form data:', data)
     try {
       const formattedData = {
         ...data,
@@ -220,16 +214,16 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
   }
 
   const router = useRouter()
-  
+
   return (
     <form onSubmit={handleSubmit(submit)} className='space-y-6' autoComplete='off'>
       <Grid container className='flex justify-between items-center pb-6'>
         <h3 className='text-2xl font-semibold text-[#303336]'>Customer ID #{initialData?.Id || ''}</h3>
         <div className='flex gap-3'>
-          <Button 
-            variant='outlined' 
-            color='secondary' 
-            type='button' 
+          <Button
+            variant='outlined'
+            color='secondary'
+            type='button'
             size='large'
             onClick={() => {
               reset()
@@ -254,8 +248,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
             </Grid>
             <Grid item xs={3}>
               <CustomCountrySelect
-                defaultValue={watch('phoneExt') || null}
-                value={watch('phoneExt') || null}
+                value={watch('phoneExt') || '+965'}
                 options={countries as any}
                 control={control}
                 label='Country code'
@@ -268,7 +261,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
           </Grid>
         </div>
       </div>
-      
+
       <div className='bg-white border border-gray-200 rounded-lg p-6'>
         <div className='mb-6'>
           <h3 className='text-lg font-medium text-[#303336] mb-4'>Location</h3>
@@ -285,7 +278,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
 
             {/* Left Column */}
             <Grid item xs={6}>
-              <Grid container spacing={4} direction="column">
+              <Grid container spacing={4} direction='column'>
                 <Grid item>
                   <CustomTextField control={control} name='Street' label='Street' />
                 </Grid>
@@ -311,7 +304,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
 
             {/* Right Column */}
             <Grid item xs={6}>
-              <Grid container spacing={4} direction="column">
+              <Grid container spacing={4} direction='column'>
                 <Grid item>
                   <Autocomplete
                     options={areasResponse?.Data || []}
