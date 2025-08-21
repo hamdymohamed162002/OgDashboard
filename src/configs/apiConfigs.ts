@@ -47,6 +47,20 @@ export const apiConfigs = {
       delete: (id: string) => new URL(`advs/${id}`, baseUrl).toString(),
       updateStatus: (id: string) => new URL(`advs/${id}/status`, baseUrl).toString()
     },
+       assignments: {
+      all: new URL('order/all', baseUrl).toString(),
+      delete: (id: string) => new URL(`order/${id}`, baseUrl).toString(),
+      get: (id: string) => new URL(`order/${id}`, baseUrl).toString(),
+      put: (id: string) => new URL(`order/${id}`, baseUrl).toString(),
+      post: new URL('order', baseUrl).toString(),
+      updateStatus: (id: string) => new URL(`order/${id}/status`, baseUrl).toString(),
+      evaluate: (id: string) => new URL(`order/${id}/evaluate`, baseUrl).toString(),
+      filter: new URL('order/filter', baseUrl).toString(),
+      Smartfilter: new URL('order/smart/filter', baseUrl).toString(),
+      list: new URL('order/list', baseUrl).toString(),
+      export: new URL('order/export', baseUrl).toString(),
+      providers: (id: string) => new URL(`order/${id}/providers`, baseUrl).toString()
+    },
     notifications: {
       filter: new URL('notifications/filter', baseUrl).toString(),
       list: new URL('notifications/list', baseUrl).toString(),

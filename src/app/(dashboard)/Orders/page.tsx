@@ -153,7 +153,7 @@ const AssignmentsPage = () => {
     data: response,
     isLoading,
     mutate
-  } = useSWR(apiConfigs.routes.assignments.filter, url => fetcher.post(url, searchCriteria))
+  } = useSWR(apiConfigs.routes.assignments.all, url => fetcher.post(url, searchCriteria))
 
   const updateSearchText = (text: string) => {
     if (text === searchCriteria.data.searchText) return
