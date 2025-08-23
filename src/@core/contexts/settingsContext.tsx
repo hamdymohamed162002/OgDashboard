@@ -62,7 +62,7 @@ export const SettingsProvider = (props: Props) => {
   // Initial Settings
   const initialSettings: Settings = {
     mode: 'light',
-
+    layout: themeConfig.layout,
     semiDark: themeConfig.semiDark,
 
     navbarContentWidth: themeConfig.navbar.contentWidth,

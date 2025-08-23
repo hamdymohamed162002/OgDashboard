@@ -20,9 +20,9 @@ import CustomFileInputWithNoControl from '@/@core/components/CustomInputs/Custom
 const formSchema = z.object({
   Name: z.string().min(3, 'Field is required').max(50),
   NameForeign: z.string().min(3, 'Field is required').max(50),
-
-SellingPrice: z.any(),
-  ContainerId: z.any().optional()
+  SellingPrice: z.any(),
+  ContainerId: z.any().optional(),
+  ImageAssignAsContainer: z.array(z.boolean()).optional()
 })
 
 const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (data: FieldValues) => void }) => {
@@ -51,23 +51,25 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     defaultValues: {
       Name: '',
       NameForeign: '',
-SellingPrice: '',
+      SellingPrice: '',
       Status: false,
       ContainerId: null,
-      ImageBase64: ''
+      ImageBase64: '',
+      ImageAssignAsContainer: []
     }
   })
   const [imageBase64Array, setImageBase64Array] = useState<string[]>([])
+  const [imageAssignAsContainer, setImageAssignAsContainer] = useState<boolean[]>([])
 
   console.log(errors)
   useEffect(() => {
     if (initialData) {
       reset({
         ...initialData,
-        Name:initialData.Name || '',
+        Name: initialData.Name || '',
       })
     }
-      if (initialData?.ProductVariants?.length) {
+    if (initialData?.ProductVariants?.length) {
       setProductVariants(
         initialData.ProductVariants.map((pv: any) => ({
           VariantId: pv.VariantId,
@@ -75,8 +77,10 @@ SellingPrice: '',
         }))
       )
     }
-      if (initialData?.Images?.length) {
+    if (initialData?.Images?.length) {
       setImageBase64Array(initialData.Images)
+      // Initialize checkbox states for each image
+      setImageAssignAsContainer(new Array(initialData.Images.length).fill(false))
     }
   }, [initialData, reset])
 
@@ -85,6 +89,7 @@ SellingPrice: '',
       const formattedData = {
         ...data,
         Images: imageBase64Array,
+        ImageAssignAsContainer: imageAssignAsContainer,
         ProductVariants: productVariants,
         StoreId: session?.user?.StoreId || null // Use companyId from session
       }
@@ -112,6 +117,7 @@ SellingPrice: '',
 
   const handleAddImage = () => {
     setImageBase64Array(prev => [...prev, ''])
+    setImageAssignAsContainer(prev => [...prev, false])
   }
 
   const handleImageChange = (index: number, base64: string) => {
@@ -124,12 +130,13 @@ SellingPrice: '',
 
   const handleImageRemove = (index: number) => {
     setImageBase64Array(prev => prev.filter((_, i) => i !== index))
+    setImageAssignAsContainer(prev => prev.filter((_, i) => i !== index))
   }
 
   return (
     <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
       <Grid container className='flex justify-between pb-2'>
-        <h3 className='text-2xl font-semibold'>Create New Product</h3>
+        <h3 className='text-2xl font-semibold'>{initialData ? `Product ID #${initialData?.Id || ''}` : 'Create New Product'}</h3>
         <div className='flex gap-2'>
           <Button
             variant='outlined'
@@ -143,7 +150,7 @@ SellingPrice: '',
             Discard
           </Button>
           <Button variant='contained' type='submit'>
-            Create
+            {initialData ? 'Save' : 'Create'}
           </Button>
         </div>
       </Grid>
@@ -176,7 +183,7 @@ SellingPrice: '',
             </Grid>
 
             <Grid item xs={6}>
-              <CustomSwitch control={control} label='Product Activation Status' name='Status' />
+                              <CustomSwitch control={control} label='Product Activation Status' name='Status' color="success" />
             </Grid>
           </Grid>
         }
@@ -255,13 +262,13 @@ SellingPrice: '',
 
       {imageBase64Array.map((img, index) => (
         <CardContentContainer
-          title='Category Images'
+          title='Product Images'
           mainContent={
             <Grid container spacing={3}>
               <Grid item xs={12} key={index}>
                 <CustomFileInputWithNoControl
                   initialValue={img}
-                  label={`Category Image ${index + 1}`}
+                  label={`Product Image ${index + 1}`}
                   // Custom onChange via effect below
 
                 onChange={(base64: any) => {
@@ -269,15 +276,37 @@ SellingPrice: '',
                   handleImageChange(index, base64)
                 }}
                 />
-                <Button
-                  color='error'
-                  variant='text'
-                  size='small'
-                  onClick={() => handleImageRemove(index)}
-                  style={{ marginTop: '8px' }}
-                >
-                  Remove Image
-                </Button>
+                <Grid container spacing={2} sx={{ mt: 1 }}>
+                  <Grid item xs={12}>
+                    <CustomSwitch 
+                      control={control} 
+                      label='Assign As Container Photo' 
+                      name={`ImageAssignAsContainer_${index}`}
+                      checked={imageAssignAsContainer[index] || false}
+                      onChange={(checked: boolean) => {
+                        const newArray = [...imageAssignAsContainer]
+                        newArray[index] = checked
+                        setImageAssignAsContainer(newArray)
+                      }}
+                    />
+                  </Grid>
+                  <Grid item xs={12}>
+                    <Button
+                      color='error'
+                      variant='text'
+                      size='small'
+                      onClick={() => handleImageRemove(index)}
+                      sx={{ 
+                        fontSize: '14px',
+                        fontWeight: '400',
+                        borderRadius: '6px',
+                        padding: '6px 12px'
+                      }}
+                    >
+                      Remove Image
+                    </Button>
+                  </Grid>
+                </Grid>
               </Grid>
             </Grid>
           }
@@ -285,8 +314,17 @@ SellingPrice: '',
       ))}
 
       <Grid item xs={12}>
-        <Button variant='contained' onClick={handleAddImage}>
-          Add Category Image
+        <Button 
+          variant='contained' 
+          onClick={handleAddImage}
+          sx={{ 
+            fontSize: '14px',
+            fontWeight: '400',
+            borderRadius: '8px',
+            padding: '8px 16px'
+          }}
+        >
+          Add Product Image
         </Button>
       </Grid>
     </form>

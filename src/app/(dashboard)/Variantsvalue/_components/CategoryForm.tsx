@@ -8,70 +8,32 @@ import { fetcher } from '@/@core/utils/clientHelpers'
 import { apiConfigs } from '@/configs/apiConfigs'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button } from '@mui/material'
-import { useParams, useRouter } from 'next/navigation'
-import { useEffect, useMemo, useState } from 'react'
-import { FieldValues, set, useForm } from 'react-hook-form'
+import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
+import { FieldValues, useForm } from 'react-hook-form'
 import useSWR from 'swr'
 import { z } from 'zod'
-import moment from 'moment'
-import { countries } from '@core/components/CustomInputs/jsonData'
-import Link from 'next/link'
-import axiosInstance from '@/@core/utils/axiosInstance'
-
 import CustomSwitch from '@/@core/components/CustomInputs/CustomSwitch'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
-import { GridColDef } from '@mui/x-data-grid'
-import {
-  Accordion,
-  AccordionSummary,
-  Card,
-  CardHeader,
-  Grid,
-  Stack,
-  TextField,
-  Tooltip,
-  Typography,
-  AccordionDetails,
-  Divider,
-  MenuItem,
-  InputAdornment
-} from '@mui/material'
+import { Grid, TextField, MenuItem } from '@mui/material'
 const formSchema = z.object({
   Name: z.string().min(3, 'Field is required').max(50),
   NameForeign: z.string().min(3, 'Field is required').max(50),
   VariantId: z.any(),
   Image: z.any(),
-  ShowNoteInApp: z.any().optional(),
-
+  ShowNoteInApp: z.boolean().optional(),
+  Status: z.boolean().optional(),
+  descriptionForeign: z.string().optional()
 })
 
 type formType = z.infer<typeof formSchema>
 
 const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (data: FieldValues) => void }) => {
   const router = useRouter()
-  const { id } = useParams()
 
-
-
-  const [searchCriteria, setSearchCriteria] = useState({
-    data: {
-      searchText: ''
-    },
-    pageIndex: 0,
-    pageSize: 10
-  })
   const {
     data: response,
-    isLoading,
-    mutate
+    isLoading
   } = useSWR(apiConfigs.routes.VariantsTypes.all, url => fetcher.get(url))
-
-
-
-  useEffect(() => {
-    mutate()
-  }, [searchCriteria])
 
 
 
@@ -93,80 +55,69 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       NameForeign: '',
       VariantId: '',
       Image: '',
-      ShowNoteInApp: false
+      ShowNoteInApp: false,
+      Status: true,
+      descriptionForeign: ''
     }
   })
 
-  useEffect(() => {
-    if (initialData) {
-      console.log(initialData?.categories)
-      reset({
-        ...initialData,
-      Image: '',
-
-    })
-  }},[])
+  
 
 
   useEffect(() => {
     if (initialData) {
-      console.log(initialData?.categories)
+      console.log('Initial data for form:', initialData)
       reset({
-        ...initialData,
-
-       Image:initialData?.imageUrl || '',
-       Name: initialData?.Name || '',
-       NameForeign:initialData?.NameForeign || ''
+        Name: initialData?.Name || '',
+        NameForeign: initialData?.NameForeign || '',
+        VariantId: initialData?.VariantId || '',
+        Image: initialData?.Image || '',
+        ShowNoteInApp: initialData?.ShowNoteInApp || false,
+        Status: initialData?.Status === 1,
+        descriptionForeign: initialData?.Notes || ''
       })
-
     }
-  }, [initialData, reset,])
+  }, [initialData, reset])
 
   const submit = (data: any) => {
     try {
       const formattedData = {
-        ...data,
-        role: 3,
-        categories: data?.category?.map((item: any) => item.id),
-
-        countryId: data.country?.id,
-        cityId: data.city?.id,
-        isCompany: true,
-        isSubscriped: data.isSubscriped,
-        subscriptionExpiryDate: data.isSubscriped ? moment(data.subscriptionEndDate).toISOString() : null,
-        phoneExt: data.phoneExt?.countryCallingCode,
-        username: `${data.firstName} ${data.lastName}`
+        Name: data.Name,
+        NameForeign: data.NameForeign,
+        VariantId: data.VariantId,
+        Image: data.Image,
+        ShowNoteInApp: data.ShowNoteInApp || false,
+        Status: data.Status ? 1 : 0,
+        Notes: data.descriptionForeign || ''
       }
-
-      delete formattedData.category
       onSubmit(formattedData)
     } catch (error) {
-      console.error('Error formatting dates:', error)
+      console.error('Error formatting data:', error)
     }
   }
 
   return (
     <>
       <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
-        <Grid container className='flex justify-between pb-2'>
-          <h3 className='text-2x  l font-semibold'>Add New Value</h3>
-          <div className='flex gap-2'>
-            <Button 
-              variant='outlined' 
-              color='secondary' 
-              type='button'
-              onClick={() => {
-                reset()
-                router.push('/Variantsvalue')
-              }}
-            >
-              Discard
-            </Button>
-            <Button variant='contained' type='submit'>
-              Create
-            </Button>
-          </div>
-        </Grid>
+                 <Grid container className='flex justify-between pb-2'>
+           <h3 className='text-2x  l font-semibold'>{initialData ? `Variant Value ID #${initialData?.Id || ''}` : 'Create New Variant Value'}</h3>
+           <div className='flex gap-2'>
+             <Button 
+               variant='outlined' 
+               color='secondary' 
+               type='button'
+               onClick={() => {
+                 reset()
+                 router.push('/Variantsvalue')
+               }}
+             >
+               Discard
+             </Button>
+             <Button variant='contained' type='submit'>
+               {initialData ? 'Save' : 'Create'}
+             </Button>
+           </div>
+         </Grid>
         <CardContentContainer
           title='Company Information'
           headerContent={
@@ -194,11 +145,26 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                     }}
                   >
 
-                    {response?.Data.map((type:any) => (
-                      <MenuItem key={type.Id} value={type.Id}>
-                        {type.Name}
-                      </MenuItem>
-                    ))}
+                                         <MenuItem value=''>Select Variant Type</MenuItem>
+                     {response?.Data?.map((type: any) => {
+                       // Map the Type enum to readable names
+                       let typeDisplayName = type.Name;
+                       if (type.Type) {
+                         switch (type.Type) {
+                           case 1: typeDisplayName = `${type.Name} (Radio Buttons)`; break;
+                           case 2: typeDisplayName = `${type.Name} (Button With Icon)`; break;
+                           case 3: typeDisplayName = `${type.Name} (Button)`; break;
+                           case 4: typeDisplayName = `${type.Name} (Dropdown List)`; break;
+                           case 5: typeDisplayName = `${type.Name} (Color Swatch)`; break;
+                           default: typeDisplayName = `${type.Name} (Type ${type.Type})`;
+                         }
+                       }
+                       return (
+                         <MenuItem key={type.Id} value={type.Id}>
+                           {typeDisplayName}
+                         </MenuItem>
+                       );
+                     })}
                   </TextField>
                 </Grid>
 
@@ -217,9 +183,12 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                                   rows={5}
                                 />
                                 </Grid>
-                <Grid item xs={12}>
-                  <CustomSwitch control={control} label='Variant Activation Status' name='status' />
-                </Grid>
+                                 <Grid item xs={6}>
+                   <CustomSwitch control={control} label='Show Note In App' name='ShowNoteInApp' color="success" />
+                 </Grid>
+                 <Grid item xs={6}>
+                   <CustomSwitch control={control} label='Status' name='Status' color="success" />
+                 </Grid>
               </Grid>
             </>
           }
@@ -227,10 +196,10 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
 
 
 
-          <CardContentContainer
-                  title='Category Image'
-                  mainContent={<CustomFileInput control={control} name='Image' initialValue={initialData?.imageUrl} />}
-                />
+                     <CardContentContainer
+                   title='Variant Value Image'
+                   mainContent={<CustomFileInput control={control} name='Image' initialValue={initialData?.Image} />}
+                 />
       </form>
     </>
   )

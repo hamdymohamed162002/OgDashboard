@@ -122,9 +122,28 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       title: 'Dropdown List',
       description: 'Compact dropdown menu for selection',
       content: (
-        <select className='mt-2 border px-3 py-1 rounded w-full'>
-          <option>Value</option>
-        </select>
+        <div className='mt-2'>
+          <div className='relative'>
+            <div className='bg-[#F3F4F6] border border-[#0071BA] rounded-xl px-6 py-4 w-[251px] h-[54px] flex items-center justify-between'>
+              <span className='text-[#111827] text-base font-normal'>Value</span>
+              <svg 
+                className='w-6 h-6 text-[#303336] transform rotate-90' 
+                fill='none' 
+                stroke='currentColor' 
+                viewBox='0 0 24 24'
+                style={{ transform: 'rotate(90deg)' }}
+              >
+                <path 
+                  strokeLinecap='round' 
+                  strokeLinejoin='round' 
+                  strokeWidth={2} 
+                  d='M9 5l7 7-7 7'
+                  style={{ border: '2px solid #303336' }}
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
       ),
       type: 4
     },
@@ -152,7 +171,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     <>
       <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
         <Grid container className='flex justify-between pb-2'>
-          <h3 className='text-2x  l font-semibold'>Create Variant Type</h3>
+          <h3 className='text-2x  l font-semibold'>{initialData ? `Variant Type ID #${initialData?.Id || ''}` : 'Create New Variant Type'}</h3>
           <div className='flex gap-2'>
             <Button
               variant='outlined'
@@ -191,7 +210,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                   <CustomTextField control={control} name='NameForeign' label='Variant Name (AR)' />
                 </Grid>
                 <Grid item xs={12}>
-                  <CustomSwitch control={control} label='Variant Activation Status' name='Status' />
+                  <CustomSwitch control={control} label='Variant Activation Status' name='Status' color="success" />
                 </Grid>
               </Grid>
             </>
@@ -203,7 +222,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
           mainContent={
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4   mt-6'>
               {uiOptions.map(option => (
-                <label
+                <div
                   key={option.id}
                   className={`relative border rounded-md p-4 cursor-pointer transition-all  ${
                     selectedId === option.type ? 'border-[#0071BA]' : 'border-[#C9CCCF]'
@@ -211,20 +230,20 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                   onClick={() => setSelectedId(option.type)}
                 >
                   <div className='flex items-start'>
-                    <input
-                      type='radio'
-                      name='uiOption'
-                      checked={selectedId === option.type}
-                      onChange={() => setSelectedId(option.type)}
-                      className='mt-3 mr-3 w-6 h-6 accent-[#0071BA]'
-                    />
+                                         <div className='mt-3 mr-3 w-9 h-9 flex items-center justify-center'>
+                       <div className='w-6 h-6 rounded-full border-2 border-[rgba(46,38,61,0.7)] flex items-center justify-center'>
+                         {selectedId === option.type && (
+                           <div className='w-3 h-3 rounded-full bg-[#0071BA]'></div>
+                         )}
+                       </div>
+                     </div>
                     <div>
                       <div className='font-medium text-base text-[#303336]'>{option.title}</div>
                       <div className='text-sm text-[#60656C]'>{option.description}</div>
                       {option.content}
                     </div>
                   </div>
-                </label>
+                                 </div>
               ))}
             </div>
           }

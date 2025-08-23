@@ -33,6 +33,7 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import { toast } from 'react-toastify'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
+import CustomSearchBar from '@/@core/components/CustomInputs/CustomSearchBar'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 const PaymentTypes = [
   { name: 'inActive', id: 0 },
@@ -168,18 +169,12 @@ const CategoriesPage = () => {
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
             <div className='flex items-center justify-between w-full  px-3 mt-4'>
               <Grid item xs={4}>
-                <TextField
-                  size='small'
+                <CustomSearchBar
+                  placeholder="Search"
+                  value={searchCriteria.Data.searchText}
+                  onChange={updateSearchText}
                   fullWidth
-                  label='Search'
-                  onChange={e => updateSearchText(e.target.value)}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position='start'>
-                  <i className="ri-search-line"></i>
-                      </InputAdornment>
-                    )
-                  }}
+                  size="small"
                 />
               </Grid>
               <div className='flex items-center gap-2'>

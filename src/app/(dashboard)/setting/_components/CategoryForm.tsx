@@ -327,7 +327,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                 </Grid>
 
                 <Grid item xs={6}>
-                  <CustomSwitch control={control} label='Product Activation Status' name='status' />
+                  <CustomSwitch control={control} label='Product Activation Status' name='status' color="success" />
                 </Grid>
               </Grid>
             </>

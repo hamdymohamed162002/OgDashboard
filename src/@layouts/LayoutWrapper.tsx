@@ -25,10 +25,13 @@ const LayoutWrapper = (props: LayoutWrapperProps) => {
 
   useLayoutInit(systemMode)
 
-  // Return the layout based on the layout context
+  // Check if user prefers horizontal layout
+  const isHorizontalLayout = settings.layout === 'horizontal'
+
+  // Return the layout based on the user's preference
   return (
     <div className='flex flex-col flex-auto' data-skin={settings.skin}>
-      {verticalLayout}
+      {isHorizontalLayout ? horizontalLayout : verticalLayout}
     </div>
   )
 }

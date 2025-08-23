@@ -62,6 +62,19 @@ const verticalMenuData = (): VerticalMenuItem[] => {
     },
 
     {
+      label: 'Orders ',
+      nestedItems: [
+        {
+          id: 3004,
+          label: 'Orders List',
+          href: '/Orders',
+          icon: '/images/icons/fluent-mdl2_product.png',
+          active: ['/Orders', '/Orders/*']
+        }
+      ]
+    },
+
+    {
       label: 'Variants ',
       nestedItems: [
         {
@@ -101,11 +114,17 @@ const verticalMenuData = (): VerticalMenuItem[] => {
       active: ['/customers', '/customers/*'],
               icon: '/images/icons/user-3-line.png',
     },
- {
+    {
       label: 'Stores List ',
       href: '/Stores',
       active: ['/Stores', '/Stores/*'],
               icon: '/images/icons/hugeicons_store-01.png',
+    },
+    {
+      label: 'Orders List ',
+      href: '/Orders',
+      active: ['/Orders', '/Orders/*'],
+      icon: '/images/icons/fluent-mdl2_product.png',
     },
 
   ]

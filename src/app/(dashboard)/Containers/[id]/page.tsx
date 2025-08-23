@@ -1,11 +1,12 @@
 'use client'
 import { useParams, useRouter } from 'next/navigation'
-
 import { fetcher } from '@/@core/utils/clientHelpers'
 import { apiConfigs } from '@/configs/apiConfigs'
 import useSWR from 'swr'
 import { toast } from 'react-toastify'
 import ContainerForm from '../_components/ContainerForm'
+import Link from 'next/link'
+import { Grid } from '@mui/material'
 
 const EditCategoryPage = () => {
   const { id } = useParams()
@@ -27,7 +28,22 @@ const EditCategoryPage = () => {
       }
     }
   }
-  return <ContainerForm onSubmit={handleUpdateCategory} initialData={response?.Data} />
+  return (
+    <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <div className='mb-4'>
+          <div className='text-sm text-gray-600 mb-2'>
+            <Link href='/Containers' className='hover:text-blue-600 cursor-pointer'>Containers List</Link>
+            <span className='mx-2'>/</span>
+            <span>{response?.Data?.Name || 'Edit Container'}</span>
+          </div>
+        </div>
+      </Grid>
+      <Grid item xs={12}>
+        <ContainerForm onSubmit={handleUpdateCategory} initialData={response?.Data} />
+      </Grid>
+    </Grid>
+  )
 }
 
 export default EditCategoryPage

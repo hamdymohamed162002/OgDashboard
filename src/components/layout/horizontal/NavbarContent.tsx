@@ -7,6 +7,7 @@ import classnames from 'classnames'
 import NavToggle from './NavToggle'
 import Logo from '@components/layout/shared/Logo'
 import UserDropdown from '@components/layout/shared/UserDropdown'
+import UpdateStatus from './UpdateStatus'
 
 // Hook Imports
 import useHorizontalNav from '@menu/hooks/useHorizontalNav'
@@ -27,9 +28,9 @@ const NavbarContent = () => {
         {/* Hide Logo on Smaller screens */}
         {!isBreakpointReached && <Logo />}
       </div>
-      <div className='flex items-center'>
-      
-  
+      <div className='flex items-center gap-4'>
+        {/* Update Status Component */}
+        <UpdateStatus />
         <UserDropdown />
       </div>
     </div>

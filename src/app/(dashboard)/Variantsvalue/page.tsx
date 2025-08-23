@@ -33,6 +33,7 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import { toast } from 'react-toastify'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
+import CustomSearchBar from '@/@core/components/CustomInputs/CustomSearchBar'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 const StatusType = [
   { name: 'inActive', id: 0 },
@@ -41,46 +42,64 @@ const StatusType = [
 const CategoriesPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
-    { field: 'Id', headerName: 'variant Value ID ', flex: 1 },
+    { 
+      field: 'Id', 
+      headerName: 'VARIANT VALUE ID', 
+      flex: 1,
+      filterable: true
+    },
     {
       field: 'Name',
-      headerName: 'variant Type Value (EN)  ',
+      headerName: 'VARIANT TYPE VALUE (EN)',
       flex: 1,
-      renderCell: params => `${params.value} `
+      renderCell: params => params.value || 'N/A',
+      filterable: true
     },
-  {
+    {
       field: 'NameForeign',
-      headerName: 'variant Type Value (Ar)  ',
+      headerName: 'VARIANT TYPE VALUE (AR)',
       flex: 1,
-      renderCell: params => `${params.value} `
+      renderCell: params => params.value || 'N/A',
+      filterable: true
     },
-    //   {
-    //   field: 'variant Type   ',
-    //   headerName: 'variant Type   ',
-    //   flex: 1,
-    //   renderCell: params => `${params.value} `
-    // },
-      { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
-
-
+    {
+      field: 'VariantType',
+      headerName: 'VARIANT TYPE',
+      flex: 1,
+      renderCell: params => {
+        const variantType = params.row.Variant?.Type;
+        if (!variantType) return 'N/A';
+        
+        switch (variantType) {
+          case 1: return 'Radio Buttons';
+          case 2: return 'Button With Icon';
+          case 3: return 'Button';
+          case 4: return 'Dropdown List';
+          case 5: return 'Color Swatch';
+          default: return `Unknown (${variantType})`;
+        }
+      },
+      filterable: true
+    },
+    { 
+      field: 'Status', 
+      headerName: 'STATUS', 
+      flex: 1, 
+      renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div>,
+      filterable: true
+    },
     {
       field: 'actions',
-      headerName: 'ACTIONS',
+      headerName: 'ACTION',
       flex: 1,
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
-          <Link href={`/Variantsvalue/${params.row?.id}`}>
+          <Link href={`/Variantsvalue/${params.row?.Id}`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
           </Link>
-          {/* )} */}
-          <DeleteConfirmDialog
-            isIcon={true}
-            onDelete={async () => await fetcher.delete(apiConfigs.routes.VariantValues.delete(params.row.id))}
-            mutate={mutate}
-          />
         </Stack>
       )
     }
@@ -148,6 +167,13 @@ const CategoriesPage = () => {
 
   return (
     <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <div className='mb-4'>
+          <div className='text-sm text-gray-600 mb-2'>
+            <span>Variant Values List</span>
+          </div>
+        </div>
+      </Grid>
       <CardContentContainer
         // title={
         //   <Stack direction='row' alignItems='center' justifyContent='space-between'>
@@ -210,18 +236,12 @@ const CategoriesPage = () => {
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
             <div className='flex items-center justify-between w-full  px-3 mt-4'>
               <Grid item xs={4}>
-                <TextField
-                  size='small'
+                <CustomSearchBar
+                  placeholder="Search"
+                  value={searchCriteria.Data.searchText}
+                  onChange={updateSearchText}
                   fullWidth
-                  label='Search'
-                  onChange={e => updateSearchText(e.target.value)}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position='start'>
-                  <i className="ri-search-line"></i>
-                      </InputAdornment>
-                    )
-                  }}
+                  size="small"
                 />
               </Grid>
               <div className='flex items-center gap-2'>
@@ -279,9 +299,7 @@ const CategoriesPage = () => {
             loading={isLoading}
             disableRowSelectionOnClick
             paginationMode='server'
-            filterMode='server'
-            disableColumnFilter
-            disableColumnSelector
+            filterMode='client'
             rowCount={response?.fullCount}
             onCellClick={(param, event) => {
               event.stopPropagation()

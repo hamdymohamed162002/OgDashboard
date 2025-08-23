@@ -33,6 +33,7 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import { toast } from 'react-toastify'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
+import CustomSearchBar from '@/@core/components/CustomInputs/CustomSearchBar'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 const StatusType = [
   { name: 'inActive', id: 0 },
@@ -41,16 +42,27 @@ const StatusType = [
 const CategoriesPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
-    { field: 'Id', headerName: 'Category ID ', flex: 1 },
+    { field: 'Id', headerName: 'CATEGORY ID', flex: 1 },
     {
       field: 'Name',
-      headerName: 'Category',
+      headerName: 'CATEGORY NAME (EN)',
       flex: 1,
-      renderCell: params => `${params.value} `
+      renderCell: params => `${params.value || ''}`
     },
-
-    { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
-
+    {
+      field: 'NameForeign',
+      headerName: 'CATEGORY NAME (AR)',
+      flex: 1,
+      renderCell: params => `${params.value || ''}`
+    },
+    { 
+      field: 'Status', 
+      headerName: 'STATUS', 
+      flex: 1, 
+      renderCell: params => params.value ? 
+        <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00]'>Active</div> : 
+        <div>Inactive</div> 
+    },
     {
       field: 'actions',
       headerName: 'ACTIONS',
@@ -63,12 +75,6 @@ const CategoriesPage = () => {
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
           </Link>
-          {/* )} */}
-          <DeleteConfirmDialog
-            isIcon={true}
-            onDelete={async () => await fetcher.delete(apiConfigs.routes.categories.delete(params.row.id))}
-            mutate={mutate}
-          />
         </Stack>
       )
     }
@@ -137,6 +143,13 @@ const CategoriesPage = () => {
 
   return (
     <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <div className='mb-4'>
+          <div className='text-sm text-gray-600 mb-2'>
+            <span>Categories List</span>
+          </div>
+        </div>
+      </Grid>
       <CardContentContainer
         // title={
         //   <Stack direction='row' alignItems='center' justifyContent='space-between'>
@@ -179,18 +192,12 @@ const CategoriesPage = () => {
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
             <div className='flex items-center justify-between w-full  px-3 mt-4'>
               <Grid item xs={4}>
-                <TextField
-                  size='small'
+                <CustomSearchBar
+                  placeholder="Search"
+                  value={searchCriteria.Data.searchText}
+                  onChange={updateSearchText}
                   fullWidth
-                  label='Search'
-                  onChange={e => updateSearchText(e.target.value)}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position='start'>
-                  <i className="ri-search-line"></i>
-                      </InputAdornment>
-                    )
-                  }}
+                  size="small"
                 />
               </Grid>
               <div className='flex items-center gap-2'>
@@ -248,9 +255,7 @@ const CategoriesPage = () => {
             loading={isLoading}
             disableRowSelectionOnClick
             paginationMode='server'
-            filterMode='server'
-            disableColumnFilter
-            disableColumnSelector
+            filterMode='client'
             rowCount={response?.fullCount}
             onCellClick={(param, event) => {
               event.stopPropagation()
@@ -258,7 +263,7 @@ const CategoriesPage = () => {
               return
             }}
             autoHeight
-              getRowId={(row) => row.Id}
+            getRowId={(row) => row.Id}
           />
         }
       />

@@ -251,7 +251,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
               <CustomTextField control={control} name='StoreLink' label='Store Link' />
             </Grid>
             <Grid item xs={6}>
-              <CustomSwitch control={control} label='Store Status' name='Status' />
+              <CustomSwitch control={control} label='Store Status' name='Status' color="success" />
             </Grid>
           </Grid>
         </div>

@@ -8,6 +8,7 @@ interface CustomSwitchProps {
   label: string
   defaultValue?: boolean
   helperText?: string
+  color?: 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning'
 }
 
 const CustomSwitch: React.FC<CustomSwitchProps> = ({
@@ -15,7 +16,8 @@ const CustomSwitch: React.FC<CustomSwitchProps> = ({
   control,
   label,
   defaultValue = false,
-  helperText
+  helperText,
+  color = 'primary'
 }) => {
   return (
     <Controller
@@ -30,6 +32,7 @@ const CustomSwitch: React.FC<CustomSwitchProps> = ({
                 {...field}
                 checked={!!field.value}
                 onChange={e => field.onChange(e.target.checked)}
+                color={color}
               />
             }
             label={label}

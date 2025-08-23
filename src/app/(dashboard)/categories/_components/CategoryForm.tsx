@@ -20,6 +20,7 @@ import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import CustomSwitch from '@/@core/components/CustomInputs/CustomSwitch'
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
+import CustomSearchBar from '@/@core/components/CustomInputs/CustomSearchBar'
 import { GridColDef } from '@mui/x-data-grid'
 import {
 
@@ -32,7 +33,8 @@ import {
 } from '@mui/material'
 const formSchema = z.object({
   Name: z.string().min(3, 'Field is required').max(50),
-  NameForeign: z.string().min(3, 'Field is required').max(50)
+  NameForeign: z.string().min(3, 'Field is required').max(50),
+  Status: z.boolean().optional()
 })
 
 type formType = z.infer<typeof formSchema>
@@ -42,19 +44,33 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
   const { id } = useParams()
 
   const columns: GridColDef[] = [
-    { field: 'Id', headerName: 'Container id', flex: 1 },
+    { field: 'Id', headerName: 'CONTAINER ID', flex: 1 },
     {
       field: 'Name',
-      headerName: 'Container Name (EN)',
+      headerName: 'CONTAINER NAME (EN)',
       flex: 1,
       renderCell: params => `${params.value} `
     },
-
-    // { field: 'createDate', headerName: 'Category', flex: 1, renderCell: params => `- ` },
+    {
+      field: 'CategoryIds',
+      headerName: 'CATEGORY',
+      flex: 1,
+      renderCell: params => {
+        // Since this is inside a category page, show the current category name
+        if (initialData?.Name) {
+          return (
+            <div className='flex items-center gap-2'>
+              <span>{initialData.Name}</span>
+            </div>
+          )
+        }
+        return '-'
+      }
+    },
     { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
-  {
+    {
       field: 'actions',
-      headerName: 'ACTIONS',
+      headerName: 'ACTION',
       flex: 1,
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
@@ -115,16 +131,15 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     defaultValues: {
       Name: '',
       NameForeign: '',
-
-
+      Status: true
     }
   })
 console.log(errors)
   useEffect(() => {
     if (initialData) {
-
       reset({
-        ...initialData
+        ...initialData,
+        Status: initialData.Status === 1 ? true : false
       })
     }
   }, [initialData, reset])
@@ -135,13 +150,13 @@ console.log(errors)
       const selectedContainersIds = selectedContainers.map(container => container.Id)
       const formattedData = {
         ...data,
+        Status: data.Status ? 1 : 0,
         ...(initialData ? null : { ContainersIds: selectedContainersIds })
       }
 
-
       onSubmit(formattedData)
     } catch (error) {
-      console.error('Error formatting dates:', error)
+      console.error('Error formatting data:', error)
     }
   }
 
@@ -149,7 +164,7 @@ console.log(errors)
     <>
       <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
         <Grid container className='flex justify-between pb-2'>
-          <h3 className='text-2x  l font-semibold'>Create New Category</h3>
+          <h3 className='text-2x  l font-semibold'>{initialData ? `Category ID #${initialData?.Id || ''}` : 'Create New Category'}</h3>
           <div className='flex gap-2'>
             <Button
               variant='outlined'
@@ -163,7 +178,7 @@ console.log(errors)
               Discard
             </Button>
             <Button variant='contained' type='submit'>
-              Create
+              {initialData ? 'Save' : 'Create'}
             </Button>
           </div>
         </Grid>
@@ -182,14 +197,14 @@ console.log(errors)
             <>
               <Grid container spacing={3}>
                 <Grid item xs={6}>
-                  <CustomTextField control={control} name='Name' label='Name En' />
+                  <CustomTextField control={control} name='Name' label='Category Name (EN)' />
                 </Grid>
                 <Grid item xs={6}>
-                  <CustomTextField control={control} name='NameForeign' label='Name Ar' />
+                  <CustomTextField control={control} name='NameForeign' label='Category Name (AR)' />
                 </Grid>
 
                 <Grid item xs={6}>
-                  <CustomSwitch control={control} label='Category Activation Status' name='Status' />
+                  <CustomSwitch control={control} label='Category Activation Status' name='Status' color="success" />
                 </Grid>
               </Grid>
             </>
@@ -206,37 +221,31 @@ console.log(errors)
 
               <div className='flex items-center justify-between w-full  px-3 mt-4'>
                 <Grid item xs={4}>
-                  <TextField
-                    size='small'
+                  <CustomSearchBar
+                    placeholder="Search"
+                    value={searchCriteria.Data.searchText}
+                    onChange={updateSearchText}
                     fullWidth
-                    label='Search'
-                    onChange={e => updateSearchText(e.target.value)}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position='start'>
-                          <i className='ri-search-line'></i>
-                        </InputAdornment>
-                      )
-                    }}
+                    size="small"
                   />
                 </Grid>
                 <div className='flex items-center gap-2'>
                   {
                     initialData?(
-                      <Button
-                        variant='contained'
-                        color='primary'
-                        size='small'
-                        onClick={() => router.push('/containers/create')}
-                        sx={{
-                          fontSize: '18px',
-                          fontWeight: '400',
-                          borderRadius: '8px',
-                          padding: '6px 12px'
-                        }}
-                      >
-                        Add Container
-                      </Button>
+                                             <Button
+                         variant='contained'
+                         color='primary'
+                         size='small'
+                         onClick={() => router.push('/Containers/create')}
+                         sx={{
+                           fontSize: '18px',
+                           fontWeight: '400',
+                           borderRadius: '8px',
+                           padding: '6px 12px'
+                         }}
+                       >
+                         Add Container
+                       </Button>
                     ) : null
                   }
 
@@ -296,9 +305,7 @@ console.log(errors)
               loading={isLoading}
               disableRowSelectionOnClick
               paginationMode='server'
-              filterMode='server'
-              disableColumnFilter
-              disableColumnSelector
+              filterMode='client'
               rowCount={response?.fullCount}
               onCellClick={(param, event) => {
                 event.stopPropagation()
@@ -306,7 +313,7 @@ console.log(errors)
                 return
               }}
               autoHeight
-                   getRowId={(row) => row.Id}
+              getRowId={(row) => row.Id}
             />
           }
         />

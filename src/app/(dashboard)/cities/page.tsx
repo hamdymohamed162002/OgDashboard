@@ -6,7 +6,8 @@ import { fetcher } from '@/@core/utils/clientHelpers'
 import { apiConfigs } from '@/configs/apiConfigs'
 import AddIcon from '@mui/icons-material/Add'
 import EditIcon from '@mui/icons-material/Edit'
-import { Button, Grid, Stack, TextField, Tooltip } from '@mui/material'
+import { Button, Grid, Stack, Tooltip } from '@mui/material'
+import CustomSearchBar from '@/@core/components/CustomInputs/CustomSearchBar'
 import { DataGrid, GridColDef } from '@mui/x-data-grid'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
@@ -115,7 +116,12 @@ const CitiesPage = () => {
         title='Cities'
         headerContent={
           <Stack direction={'row'} spacing={3} alignItems={'center'}>
-            <TextField size='small' fullWidth label='Search' onChange={e => updateSearchText(e.target.value)} />
+            <CustomSearchBar
+              placeholder="Search"
+              value={searchCriteria.data.searchText}
+              onChange={updateSearchText}
+              size="small"
+            />
 
             {/* {isAuthorizedTo(SystemPermissions.FAQCreate) && ( */}
             <Link href='/cities/create'>

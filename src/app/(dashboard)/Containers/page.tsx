@@ -34,6 +34,7 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import { toast } from 'react-toastify'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
+import CustomSearchBar from '@/@core/components/CustomInputs/CustomSearchBar'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import CustomAutocomplete from '@/@core/components/CustomInputs/CustomAutoCompleteMulti'
 const StatusType = [
@@ -43,19 +44,33 @@ const StatusType = [
 const CategoriesPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
-    { field: 'Id', headerName: 'Container id', flex: 1 },
+    { field: 'Id', headerName: 'CONTAINER ID', flex: 1 },
     {
       field: 'Name',
-      headerName: 'Category',
+      headerName: 'CONTAINER NAME (EN)',
       flex: 1,
-      renderCell: params => `${params.value} `
+      renderCell: params => `${params.value || 'N/A'}`
     },
-
-    { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
-
+    {
+      field: 'Categories',
+      headerName: 'CATEGORY',
+      flex: 1,
+      renderCell: params => {
+        if (params.value && params.value.length > 0) {
+          return params.value[0]?.Name || 'N/A'
+        }
+        return 'N/A'
+      }
+    },
+    { 
+      field: 'Status', 
+      headerName: 'STATUS', 
+      flex: 1, 
+      renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> 
+    },
     {
       field: 'actions',
-      headerName: 'ACTIONS',
+      headerName: 'ACTION',
       flex: 1,
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
@@ -65,12 +80,6 @@ const CategoriesPage = () => {
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
           </Link>
-          {/* )} */}
-          <DeleteConfirmDialog
-            isIcon={true}
-            onDelete={async () => await fetcher.delete(apiConfigs.routes.Containers.delete(params.row.id))}
-            mutate={mutate}
-          />
         </Stack>
       )
     }
@@ -141,6 +150,13 @@ const CategoriesPage = () => {
 
   return (
     <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <div className='mb-4'>
+          <div className='text-sm text-gray-600 mb-2'>
+            <span>Containers List</span>
+          </div>
+        </div>
+      </Grid>
       <CardContentContainer
         // title={
         //   <Stack direction='row' alignItems='center' justifyContent='space-between'>
@@ -158,65 +174,60 @@ const CategoriesPage = () => {
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <Typography>Filter</Typography>
                 </AccordionSummary>
-                <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-             <Grid container spacing={2}>
-                   <Grid item xs={6}>
-                    <Autocomplete
-                      multiple
-                      options={categoriesResponse?.Data || []}
-                      getOptionLabel={option => option.Name}
-                      onChange={(event, value) =>
-                        updateSearchCriteria(
-                          'CategoryIds',
-                          value.map(item => item.Id)
-                        )
-                      }
-                      renderInput={params => <TextField {...params} label='Category' variant='outlined' fullWidth />}
-                      isOptionEqualToValue={(option, value) => option.Id === value.Id}
-                      value={
-                        searchCriteria.Data.CategoryIds.map(
-                          id => categoriesResponse?.Data.find((item: any) => item.Id === id)
-                        ) || []
-                      }
-                    />
-                  </Grid>
-                  <Grid item xs={6}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Status'
-                      // value={searchCriteria.data.paymentMethodId}
-                  onChange={(event) => {
-      updateSearchCriteria('Status', event.target.value)
-    }}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {StatusType.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  </Grid>
-             </Grid>
-                </AccordionDetails>
+                                 <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                   <Grid container spacing={2}>
+                     <Grid item xs={6}>
+                       <Autocomplete
+                         multiple
+                         options={categoriesResponse?.Data || []}
+                         getOptionLabel={option => option.Name}
+                         onChange={(event, value) =>
+                           updateSearchCriteria(
+                             'CategoryIds',
+                             value.map(item => item.Id)
+                           )
+                         }
+                         renderInput={params => <TextField {...params} label='Category' variant='outlined' fullWidth />}
+                         isOptionEqualToValue={(option, value) => option.Id === value.Id}
+                         value={
+                           searchCriteria.Data.CategoryIds.map(
+                             id => categoriesResponse?.Data.find((item: any) => item.Id === id)
+                           ) || []
+                         }
+                       />
+                     </Grid>
+                   </Grid>
+                   <Grid container spacing={2}>
+                     <Grid item xs={6}>
+                       <TextField
+                         select
+                         fullWidth
+                         label='Status'
+                         onChange={(event) => {
+                           updateSearchCriteria('Status', event.target.value)
+                         }}
+                       >
+                         <MenuItem value=''>All</MenuItem>
+                         {StatusType.map(type => (
+                           <MenuItem key={type.id} value={type.id}>
+                             {type.name}
+                           </MenuItem>
+                         ))}
+                       </TextField>
+                     </Grid>
+                   </Grid>
+                 </AccordionDetails>
               </Accordion>
             </div>
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
             <div className='flex items-center justify-between w-full  px-3 mt-4'>
               <Grid item xs={4}>
-                <TextField
-                  size='small'
+                <CustomSearchBar
+                  placeholder="Search"
+                  value={searchCriteria.Data.searchText}
+                  onChange={updateSearchText}
                   fullWidth
-                  label='Search'
-                  onChange={e => updateSearchText(e.target.value)}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position='start'>
-                        <i className='ri-search-line'></i>
-                      </InputAdornment>
-                    )
-                  }}
+                  size="small"
                 />
               </Grid>
               <div className='flex items-center gap-2'>
@@ -274,9 +285,7 @@ const CategoriesPage = () => {
             loading={isLoading}
             disableRowSelectionOnClick
             paginationMode='server'
-            filterMode='server'
-            disableColumnFilter
-            disableColumnSelector
+            filterMode='client'
             rowCount={response?.fullCount}
             onCellClick={(param, event) => {
               event.stopPropagation()

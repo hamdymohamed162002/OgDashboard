@@ -20,6 +20,7 @@ import { NextPage } from 'next'
 import CustomDatePickerWithNoControll from '@/@core/components/CustomInputs/DatePicker'
 import { useSession } from 'next-auth/react'
 import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
+import CustomSearchBar from '@/@core/components/CustomInputs/CustomSearchBar'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 enum OrderStatus {
   New = 1,
@@ -213,7 +214,7 @@ const AssignmentsPage = () => {
     mutate();
   }, [searchCriteria]);
   const columns = [
-    { field: 'id', headerName: 'ID', flex: 1 },
+    { field: 'id', headerName: 'ORDER ID', flex: 1 },
     // {
     //   field: 'CustomerName',
     //   headerName: 'CUSTOMER NAME',
@@ -245,7 +246,7 @@ const AssignmentsPage = () => {
     },
     {
       field: 'actions',
-      headerName: 'ACTIONS',
+      headerName: 'ACTION',
       flex: 1,
       renderCell: (params: any) => (
         <Stack direction={'row'} gap={2}>
@@ -426,18 +427,12 @@ const AssignmentsPage = () => {
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
             <div className='flex items-center justify-between w-full  px-3 mt-4'>
               <Grid item xs={4}>
-                <TextField
-                  size='small'
+                <CustomSearchBar
+                  placeholder="Search"
+                  value={searchCriteria.data.searchText}
+                  onChange={updateSearchText}
                   fullWidth
-                  label='Search'
-                  onChange={e => updateSearchText(e.target.value)}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position='start'>
-                  <i className="ri-search-line"></i>
-                      </InputAdornment>
-                    )
-                  }}
+                  size="small"
                 />
               </Grid>
               <div className='flex items-center gap-2'>
@@ -466,34 +461,32 @@ const AssignmentsPage = () => {
         mainContent={
           <>
 
-            <CustomDataGrid
-            className='border-transparent'
-            rows={response?.data || []}
-            columns={columns}
-            checkboxSelection={false}
-            pagination={true}
-            onPaginationModelChange={pagination => {
-              setSearchCriteria(prev => ({ ...prev, pageIndex: pagination.page, pageSize: pagination.pageSize }))
-            }}
-            pageSizeOptions={[10, 20, 50]}
-            paginationModel={{
-              page: searchCriteria.pageIndex,
-              pageSize: searchCriteria.pageSize
-            }}
-            loading={isLoading}
-            disableRowSelectionOnClick
-            paginationMode='server'
-            filterMode='server'
-            disableColumnFilter
-            disableColumnSelector
-            rowCount={response?.fullCount}
-            onCellClick={(param, event) => {
-              event.stopPropagation()
-              event.defaultMuiPrevented = true
-              return
-            }}
-            autoHeight
-          />
+                         <CustomDataGrid
+             className='border-transparent'
+             rows={response?.data || []}
+             columns={columns}
+             checkboxSelection={false}
+             pagination={true}
+             onPaginationModelChange={pagination => {
+               setSearchCriteria(prev => ({ ...prev, pageIndex: pagination.page, pageSize: pagination.pageSize }))
+             }}
+             pageSizeOptions={[10, 20, 50]}
+             paginationModel={{
+               page: searchCriteria.pageIndex,
+               pageSize: searchCriteria.pageSize
+             }}
+             loading={isLoading}
+             disableRowSelectionOnClick
+             paginationMode='server'
+             filterMode='client'
+             rowCount={response?.fullCount}
+             onCellClick={(param, event) => {
+               event.stopPropagation()
+               event.defaultMuiPrevented = true
+               return
+             }}
+             autoHeight
+           />
           </>
 
         }

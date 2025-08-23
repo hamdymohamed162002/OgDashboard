@@ -286,7 +286,7 @@ const ProvidersForm = () => {
                   <CustomTextField control={control} name='notesForeign' label='notes AR' multiline rows={4} />
                 </Grid> */}
                 <Grid item xs={6}>
-                  <CustomSwitch control={control} label='Is Subscribed?' name='isSubscriped' />
+                  <CustomSwitch control={control} label='Is Subscribed?' name='isSubscriped' color="success" />
                 </Grid>
 
                 <Grid item xs={6}>
@@ -295,7 +295,7 @@ const ProvidersForm = () => {
                   )}
                 </Grid>
                 <Grid item xs={6}>
-                  <CustomSwitch control={control} label='Is Active?' name='status' />
+                  <CustomSwitch control={control} label='Is Active?' name='status' color="success" />
                 </Grid>
               </Grid>
             </>

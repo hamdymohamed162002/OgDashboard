@@ -6,6 +6,7 @@ import classnames from 'classnames'
 // Component Imports
 import UserDropdown from '@components/layout/shared/UserDropdown'
 import NavToggle from './NavToggle'
+import UpdateStatus from '../horizontal/UpdateStatus'
 import useSignalR from '@/@core/hooks/useSignalR'
 // Util Imports
 import { signOut } from 'next-auth/react'
@@ -36,7 +37,8 @@ const NavbarContent = () => {
       <div className='flex items-center gap-4'>
         <NavToggle />
       </div>
-      <div className='flex items-center'>
+      <div className='flex items-center gap-4'>
+        <UpdateStatus />
         <UserDropdown />
       </div>
     </div>

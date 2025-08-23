@@ -34,6 +34,7 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import { toast } from 'react-toastify'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
+import CustomSearchBar from '@/@core/components/CustomInputs/CustomSearchBar'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import ContainerAutoComplete from '@/@core/components/CustomInputs/ContainerAutoComplete'
 const StatusType = [
@@ -43,24 +44,50 @@ const StatusType = [
 const CategoriesPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
-    { field: 'Id', headerName: 'Product id', flex: 1 },
+    { 
+      field: 'Id', 
+      headerName: 'PRODUCT ID', 
+      flex: 1,
+      filterable: true
+    },
     {
       field: 'Name',
-      headerName: 'Product Name (EN) ',
+      headerName: 'PRODUCT NAME (EN)',
       flex: 1,
-      renderCell: params => `${params.value} `
+      renderCell: params => `${params.value} `,
+      filterable: true
+    },
+    {
+      field: 'NameForeign',
+      headerName: 'PRODUCT NAME (AR)',
+      flex: 1,
+      renderCell: params => `${params.value || 'N/A'} `,
+      filterable: true
+    },
+    {
+      field: 'Container',
+      headerName: 'CONTAINER',
+      flex: 1,
+      renderCell: params => `${params.value?.Name || 'N/A'} `,
+      filterable: true
     },
     {
       field: 'SellingPrice',
-      headerName: 'Selling Price',
+      headerName: 'SELLING PRICE',
       flex: 1,
-      renderCell: params => `${params.value} `
+      renderCell: params => `${params.value} `,
+      filterable: true
     },
-   { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
-
+    { 
+      field: 'Status', 
+      headerName: 'STATUS', 
+      flex: 1, 
+      renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div>,
+      filterable: true
+    },
     {
       field: 'actions',
-      headerName: 'ACTIONS',
+      headerName: 'ACTION',
       flex: 1,
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
@@ -73,7 +100,7 @@ const CategoriesPage = () => {
           {/* )} */}
           <DeleteConfirmDialog
             isIcon={true}
-            onDelete={async () => await fetcher.delete(apiConfigs.routes.Products.delete(params.row.id))}
+            onDelete={async () => await fetcher.delete(apiConfigs.routes.Products.delete(params.row.Id))}
             mutate={mutate}
           />
         </Stack>
@@ -148,6 +175,13 @@ const CategoriesPage = () => {
 
   return (
     <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <div className='mb-4'>
+          <div className='text-sm text-gray-600 mb-2'>
+            <span>Products List</span>
+          </div>
+        </div>
+      </Grid>
       <CardContentContainer
         // title={
         //   <Stack direction='row' alignItems='center' justifyContent='space-between'>
@@ -235,18 +269,12 @@ const CategoriesPage = () => {
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
             <div className='flex items-center justify-between w-full  px-3 mt-4'>
               <Grid item xs={4}>
-                <TextField
-                  size='small'
+                <CustomSearchBar
+                  placeholder="Search"
+                  value={searchCriteria.Data.searchText}
+                  onChange={updateSearchText}
                   fullWidth
-                  label='Search'
-                  onChange={e => updateSearchText(e.target.value)}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position='start'>
-                        <i className='ri-search-line'></i>
-                      </InputAdornment>
-                    )
-                  }}
+                  size="small"
                 />
               </Grid>
               <div className='flex items-center gap-2'>
@@ -287,7 +315,7 @@ const CategoriesPage = () => {
           </div>
         }
         mainContent={
-          <CustomDataGrid
+                    <CustomDataGrid
             className='border-transparent'
             rows={tableData}
             columns={columns}
@@ -304,9 +332,7 @@ const CategoriesPage = () => {
             loading={isLoading}
             disableRowSelectionOnClick
             paginationMode='server'
-            filterMode='server'
-            disableColumnFilter
-            disableColumnSelector
+            filterMode='client'
             rowCount={response?.fullCount}
             onCellClick={(param, event) => {
               event.stopPropagation()

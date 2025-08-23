@@ -328,7 +328,7 @@ const uiOptions = [
                   <CustomTextField control={control} name='nameForeign' label='Variant Name (AR)' />
                 </Grid>
                 <Grid item xs={12}>
-                  <CustomSwitch control={control} label='Variant Activation Status' name='status' />
+                  <CustomSwitch control={control} label='Variant Activation Status' name='status' color="success" />
                 </Grid>
               </Grid>
             </>

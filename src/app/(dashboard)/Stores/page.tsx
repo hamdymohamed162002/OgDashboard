@@ -25,6 +25,7 @@ import DeleteConfirmDialog from '@/@core/components/DeleteConfirmDialog'
 import { toast } from 'react-toastify'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
+import CustomSearchBar from '@/@core/components/CustomInputs/CustomSearchBar'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import CustomDatePickerWithNoControll from '@/@core/components/CustomInputs/DatePicker'
 import { formatDate } from '@/utils/date'
@@ -37,16 +38,16 @@ const StoreStatuses = [
 const CategoriesPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
-    { field: 'Id', headerName: 'Store id', flex: 1 },
+    { field: 'Id', headerName: 'STORE ID', flex: 1 },
     {
       field: 'Name',
-      headerName: 'Store Name  ',
+      headerName: 'STORE NAME',
       flex: 1,
       renderCell: params => `${params.value} `
     },
     {
       field: 'CreateDate',
-      headerName: 'Joining Date',
+      headerName: 'JOINING DATE',
       flex: 1,
       renderCell: params => {
         const date = params.value || params.row?.CreateDate
@@ -57,7 +58,7 @@ const CategoriesPage = () => {
 
     {
       field: 'actions',
-      headerName: 'ACTIONS',
+      headerName: 'ACTION',
       flex: 1,
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
@@ -208,18 +209,12 @@ const CategoriesPage = () => {
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
             <div className='flex items-center justify-between w-full  px-3 mt-4'>
               <Grid item xs={4}>
-                <TextField
-                  size='small'
+                <CustomSearchBar
+                  placeholder="Search"
+                  value={searchCriteria.Data.searchText}
+                  onChange={updateSearchText}
                   fullWidth
-                  label='Search'
-                  onChange={e => updateSearchText(e.target.value)}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position='start'>
-                        <i className='ri-search-line'></i>
-                      </InputAdornment>
-                    )
-                  }}
+                  size="small"
                 />
               </Grid>
               <div className='flex items-center gap-2'>
@@ -260,35 +255,33 @@ const CategoriesPage = () => {
           </div>
         }
         mainContent={
-          <CustomDataGrid
-            className='border-transparent'
-            rows={tableData}
-            columns={columns}
-            checkboxSelection={false}
-            pagination={true}
-            onPaginationModelChange={pagination => {
-              setSearchCriteria(prev => ({ ...prev, pageIndex: pagination.page, pageSize: pagination.pageSize }))
-            }}
-            pageSizeOptions={[10, 20, 50]}
-            paginationModel={{
-              page: searchCriteria.pageIndex,
-              pageSize: searchCriteria.pageSize
-            }}
-            loading={isLoading}
-            disableRowSelectionOnClick
-            paginationMode='server'
-            filterMode='server'
-            disableColumnFilter
-            disableColumnSelector
-            rowCount={response?.fullCount}
-            onCellClick={(param, event) => {
-              event.stopPropagation()
-              event.defaultMuiPrevented = true
-              return
-            }}
-            autoHeight
-            getRowId={row => row.Id}
-          />
+                     <CustomDataGrid
+             className='border-transparent'
+             rows={tableData}
+             columns={columns}
+             checkboxSelection={false}
+             pagination={true}
+             onPaginationModelChange={pagination => {
+               setSearchCriteria(prev => ({ ...prev, pageIndex: pagination.page, pageSize: pagination.pageSize }))
+             }}
+             pageSizeOptions={[10, 20, 50]}
+             paginationModel={{
+               page: searchCriteria.pageIndex,
+               pageSize: searchCriteria.pageSize
+             }}
+             loading={isLoading}
+             disableRowSelectionOnClick
+             paginationMode='server'
+             filterMode='client'
+             rowCount={response?.fullCount}
+             onCellClick={(param, event) => {
+               event.stopPropagation()
+               event.defaultMuiPrevented = true
+               return
+             }}
+             autoHeight
+             getRowId={row => row.Id}
+           />
         }
       />
     </Grid>

@@ -5,19 +5,21 @@ import { fetcher } from '@/@core/utils/clientHelpers'
 import { apiConfigs } from '@/configs/apiConfigs'
 import useSWR from 'swr'
 import { toast } from 'react-toastify'
+import Link from 'next/link'
+import { Grid } from '@mui/material'
 
-const EditCategoryPage = () => {
+const EditVariantValuePage = () => {
   const { id } = useParams()
   const router = useRouter()
   const { data: response } = useSWR(apiConfigs.routes.VariantValues.get(id as string), fetcher.get, {
     revalidateOnFocus: false
   })
 
-  const handleUpdateCategory = async (data: any) => {
+  const handleUpdateVariantValue = async (data: any) => {
     try {
       await fetcher.put(apiConfigs.routes.VariantValues.put(id as string), data)
-      toast.success('Category updated successfully')
-      router.replace('/categories')
+      toast.success('Variant value updated successfully')
+      router.replace('/Variantsvalue')
     } catch (error) {
       if (error instanceof Error) {
         toast.error(error.message)
@@ -26,7 +28,22 @@ const EditCategoryPage = () => {
       }
     }
   }
-  return <CategoryForm onSubmit={handleUpdateCategory} initialData={response?.data} />
+  return (
+    <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <div className='mb-4'>
+          <div className='text-sm text-gray-600 mb-2'>
+            <Link href='/Variantsvalue' className='hover:text-blue-600 cursor-pointer'>Variant Values List</Link>
+            <span className='mx-2'>/</span>
+            <span>{response?.Data?.Name || 'Edit Variant Value'}</span>
+          </div>
+        </div>
+      </Grid>
+      <Grid item xs={12}>
+        <CategoryForm onSubmit={handleUpdateVariantValue} initialData={response?.Data} />
+      </Grid>
+    </Grid>
+  )
 }
 
-export default EditCategoryPage
+export default EditVariantValuePage

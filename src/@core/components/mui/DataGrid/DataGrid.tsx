@@ -13,7 +13,6 @@ const CustomDataGrid: React.FC<CustomDataGridProps> = ({ columns, ...props }) =>
   // Initialize the column order
   useEffect(() => {
     if (columns) {
-
       setOrderedFields([...columns])
     }
   }, [columns])
@@ -33,10 +32,22 @@ const CustomDataGrid: React.FC<CustomDataGridProps> = ({ columns, ...props }) =>
           <CustomColumnMenu
             {...menuProps}
             GlobalorderedFields={orderedFields}
-             GlobalsetOrderedFields={handleColumnOrderChange}
+            GlobalsetOrderedFields={handleColumnOrderChange}
           />
         ),
       }}
+      // Enable column filtering
+      filterMode="client"
+      // Enable column menu
+      disableColumnMenu={false}
+      // Enable column reordering
+      disableColumnReorder={false}
+      // Enable column resizing
+      disableColumnResize={false}
+      // Enable column selection
+      disableColumnSelector={false}
+      // Enable column filtering
+      disableColumnFilter={false}
     />
   )
 }

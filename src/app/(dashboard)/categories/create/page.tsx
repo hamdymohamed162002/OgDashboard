@@ -4,6 +4,8 @@ import CategoryForm from '../_components/CategoryForm'
 import { fetcher } from '@/@core/utils/clientHelpers'
 import { toast } from 'react-toastify'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { Grid } from '@mui/material'
 
 const CreateCategoryPage = () => {
   const router = useRouter()
@@ -18,7 +20,22 @@ const CreateCategoryPage = () => {
       toast.error(err?.message || 'Error creating category')
     }
   }
-  return <CategoryForm onSubmit={handleCreateCategory} />
+  return (
+    <Grid container spacing={2}>
+      <Grid item xs={12}>
+        <div className='mb-4'>
+          <div className='text-sm text-gray-600 mb-2'>
+            <Link href='/categories' className='hover:text-blue-600 cursor-pointer'>Categories List</Link>
+            <span className='mx-2'>/</span>
+            <span>Add New Category</span>
+          </div>
+        </div>
+      </Grid>
+      <Grid item xs={12}>
+        <CategoryForm onSubmit={handleCreateCategory} />
+      </Grid>
+    </Grid>
+  )
 }
 
 export default CreateCategoryPage
