@@ -98,10 +98,10 @@ const UserForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (dat
         country => country?.countryCallingCode === `+${initialData?.PhoneExt || '965'}`
       )
 
-      reset({
+        reset({
         Name: initialData?.Name || '',
         PhoneNumber: initialData?.PhoneNumber || '',
-        phoneExt: phoneExtCountry || countries.find(country => country?.countryCallingCode === '+965'),
+        phoneExt: initialData?.PhoneExt || '+965', // 👈 string only
         Governorate: initialData?.Governorate ? [initialData.Governorate.Id] : [],
         area: initialData?.Area ? null : null,
         BlockId: initialData?.Block ? null : null,
@@ -110,7 +110,6 @@ const UserForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (dat
         Floor: initialData?.Floor || '',
         HouseNumber: initialData?.HouseNumber || ''
       })
-
       // Set governorate ID for API calls
       if (initialData?.Governorate?.Id) {
         setGovernateId(initialData.Governorate.Id)
