@@ -183,17 +183,17 @@ Governorates: {
       ByArea: (areaId: string) => new URL(`api/Blocks/ByArea/${areaId}`, baseUrl).toString(),
     },
     assignments: {
-      all: new URL('order/all', baseUrl).toString(),
-      delete: (id: string) => new URL(`order/${id}`, baseUrl).toString(),
-      get: (id: string) => new URL(`order/${id}`, baseUrl).toString(),
-      put: (id: string) => new URL(`order/${id}`, baseUrl).toString(),
-      post: new URL('order', baseUrl).toString(),
-      updateStatus: (id: string) => new URL(`order/${id}/status`, baseUrl).toString(),
-      evaluate: (id: string) => new URL(`order/${id}/evaluate`, baseUrl).toString(),
-      // filter: new URL('order/filter', baseUrl).toString(),
-      list: new URL('order/list', baseUrl).toString(),
-      export: new URL('order/export', baseUrl).toString(),
-      providers: (id: string) => new URL(`order/${id}/providers`, baseUrl).toString()
+      all: new URL('api/orders/all', baseUrl).toString(),
+      delete: (id: string) => new URL(`api/orders/${id}`, baseUrl).toString(),
+      get: (id: string) => new URL(`api/orders/${id}`, baseUrl).toString(),
+      put: (id: string) => new URL(`api/orders/${id}`, baseUrl).toString(),
+      post: new URL('api/orders', baseUrl).toString(),
+      updateStatus: (id: string) => new URL(`api/orders/${id}/status`, baseUrl).toString(),
+      evaluate: (id: string) => new URL(`api/orders/${id}/evaluate`, baseUrl).toString(),
+      filter: new URL('api/orders/filter', baseUrl).toString(),
+      list: new URL('api/orders/list', baseUrl).toString(),
+      export: new URL('api/orders/export', baseUrl).toString(),
+      providers: (id: string) => new URL(`api/orders/${id}/providers`, baseUrl).toString()
     },
     paymentMethods: {
       all: new URL('PaymentMethods/all', baseUrl).toString(),

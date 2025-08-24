@@ -144,7 +144,7 @@ const AssignmentsPage = () => {
       toDate: null,
       paymentMethodId: null,
 
-      status:[1,2,3,4,5,6,7,8,20,30] ,
+      // status:[1,2,3,4,5,6,7,8,20,30] ,
     },
     pageIndex: 0,
     pageSize: 10
@@ -154,7 +154,7 @@ const AssignmentsPage = () => {
     data: response,
     isLoading,
     mutate
-  } = useSWR(apiConfigs.routes.assignments.all, url => fetcher.post(url, searchCriteria))
+  } = useSWR(apiConfigs.routes.assignments.filter, url => fetcher.post(url, searchCriteria))
 
   const updateSearchText = (text: string) => {
     if (text === searchCriteria.data.searchText) return
@@ -214,7 +214,7 @@ const AssignmentsPage = () => {
     mutate();
   }, [searchCriteria]);
   const columns = [
-    { field: 'id', headerName: 'ORDER ID', flex: 1 },
+    { field: 'Id', headerName: 'ORDER ID', flex: 1 },
     // {
     //   field: 'CustomerName',
     //   headerName: 'CUSTOMER NAME',
@@ -225,15 +225,15 @@ const AssignmentsPage = () => {
     //   }
     // },
     {
-      field: 'customer',
+      field: 'Customer',
       headerName: 'CUSTOMER PHONE',
       flex: 1,
-      renderCell: (params: any) => `${params.value.phoneExt} ${params.value.phone}`
+      renderCell: (params: any) => `${params.value?.PhoneExt} ${params.value?.PhoneNumber}`
     },
-    { field: 'service', headerName: 'SERVICE', flex: 1, renderCell: (params: any) => params.value.name },
-    { field: 'createDate', headerName: 'CREATE DATE', flex: 1, renderCell: (params: any) => formatDate(params.value) },
+    // { field: 'service', headerName: 'SERVICE', flex: 1, renderCell: (params: any) => params.value.name },
+    { field: 'CreateDate', headerName: 'CREATE DATE', flex: 1, renderCell: (params: any) => formatDate(params.value) },
     {
-      field: 'status',
+      field: 'Status',
       headerName: 'STATUS',
       flex: 1,
       renderCell: (params: any) => (
@@ -244,28 +244,28 @@ const AssignmentsPage = () => {
         />
       )
     },
-    {
-      field: 'actions',
-      headerName: 'ACTION',
-      flex: 1,
-      renderCell: (params: any) => (
-        <Stack direction={'row'} gap={2}>
-          {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
+    // {
+    //   field: 'actions',
+    //   headerName: 'ACTION',
+    //   flex: 1,
+    //   renderCell: (params: any) => (
+    //     <Stack direction={'row'} gap={2}>
+    //       {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
 
-          {/* )} */}
-          <Link href={`/Orders/${params.row?.id}/show`}>
-            <Tooltip title='Show'>
-              <VisibilityOutlinedIcon color='info' className='cursor-pointer' />
-            </Tooltip>
-          </Link>
-          <Link href={`/Orders/${params.row?.id}`}>
-            <Tooltip title='Edit'>
-              <EditIcon className='cursor-pointer' color='warning' />
-            </Tooltip>
-          </Link>
-        </Stack>
-      )
-    }
+    //       {/* )} */}
+    //       <Link href={`/Orders/${params.row?.id}/show`}>
+    //         <Tooltip title='Show'>
+    //           <VisibilityOutlinedIcon color='info' className='cursor-pointer' />
+    //         </Tooltip>
+    //       </Link>
+    //       <Link href={`/Orders/${params.row?.id}`}>
+    //         <Tooltip title='Edit'>
+    //           <EditIcon className='cursor-pointer' color='warning' />
+    //         </Tooltip>
+    //       </Link>
+    //     </Stack>
+    //   )
+    // }
   ]
 
   const handleExport = async () => {
@@ -305,10 +305,10 @@ const AssignmentsPage = () => {
                   <Typography>Filter</Typography>
                 </AccordionSummary>
                 <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <Grid container spacing={2}>
+            {/* <Grid container spacing={2}>
 
 
-                       <Grid item xs={4}>
+                        <Grid item xs={4}>
                     <TextField
                       select
                       fullWidth
@@ -324,7 +324,7 @@ const AssignmentsPage = () => {
                       ))}
                     </TextField>
                   </Grid>
-                    <Grid item xs={4}>
+                     <Grid item xs={4}>
                     <TextField
                       select
                       fullWidth
@@ -340,7 +340,7 @@ const AssignmentsPage = () => {
                       ))}
                     </TextField>
                   </Grid>
-                         <Grid item xs={4}>
+                          <Grid item xs={4}>
                     <TextField
                       select
                       fullWidth
@@ -356,7 +356,7 @@ const AssignmentsPage = () => {
                       ))}
                     </TextField>
                   </Grid>
-                    <Grid item xs={4}>
+                     <Grid item xs={4}>
                     <TextField
                       select
                       fullWidth
@@ -420,7 +420,7 @@ const AssignmentsPage = () => {
                       ))}
                     </TextField>
                   </Grid>
-            </Grid>
+            </Grid> */}
                 </AccordionDetails>
               </Accordion>
             </div>
@@ -463,7 +463,7 @@ const AssignmentsPage = () => {
 
                          <CustomDataGrid
              className='border-transparent'
-             rows={response?.data || []}
+             rows={response?.Data || []}
              columns={columns}
              checkboxSelection={false}
              pagination={true}
@@ -486,6 +486,7 @@ const AssignmentsPage = () => {
                return
              }}
              autoHeight
+             getRowId={(row) => row.Id}
            />
           </>
 
