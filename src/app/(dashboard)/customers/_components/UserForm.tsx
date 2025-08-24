@@ -23,7 +23,7 @@ const formSchema = z.object({
     .string()
     .min(8, 'Phone must contain at least 8 character(s)')
     .max(20, 'Phone number cannot exceed 20 characters'),
-  phoneExt: z.any().default('+965'), // 👈 string only
+  phoneExt: z.any().default(null), // Accept country object from CustomCountrySelect
   Street: z.string().optional(),
   Building: z.string().optional(),
   Floor: z.string().optional(),
@@ -35,7 +35,7 @@ const PaymentTypes = [
   { name: 'Kent', id: 55 }
 ]
 
-const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (data: FieldValues) => void }) => {
+const UserForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (data: FieldValues) => void }) => {
   const {
     reset,
     handleSubmit,
@@ -48,7 +48,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     defaultValues: {
       Name: '',
       PhoneNumber: '',
-      phoneExt: '+965',
+      phoneExt: null,
       BlockId: null,
       Governorate: [],
       area: null,
@@ -98,20 +98,10 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         country => country?.countryCallingCode === `+${initialData?.PhoneExt || '965'}`
       )
 
-      // Set the state variables first
-      const governorateId = initialData?.GovernorateId || initialData?.Governorate?.Id
-      const areaId = initialData?.AreaId || initialData?.Area?.Id
-      const blockId = initialData?.BlockId || initialData?.Block?.Id
-
-      setGovernateId(governorateId)
-      setAreaId(areaId)
-      setBlockId(blockId)
-
-      // Reset form with proper data structure
       reset({
         Name: initialData?.Name || '',
         PhoneNumber: initialData?.PhoneNumber || '',
-        phoneExt: initialData?.PhoneExt || '+965', // 👈 string only
+        phoneExt: phoneExtCountry || countries.find(country => country?.countryCallingCode === '+965'),
         Governorate: initialData?.Governorate ? [initialData.Governorate.Id] : [],
         area: initialData?.Area ? null : null,
         BlockId: initialData?.Block ? null : null,
@@ -121,15 +111,24 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         HouseNumber: initialData?.HouseNumber || ''
       })
 
-      // Fetch dependent data
-      if (governorateId) {
-        refetchArea(governorateId)
+      // Set governorate ID for API calls
+      if (initialData?.Governorate?.Id) {
+        setGovernateId(initialData.Governorate.Id)
+        refetchArea(initialData.Governorate.Id)
       }
-      if (areaId) {
-        refetchBlock(areaId)
+
+      // Set area ID for API calls
+      if (initialData?.Area?.Id) {
+        setAreaId(initialData.Area.Id)
+        refetchBlock(initialData.Area.Id)
+      }
+
+      // Set block ID for API calls
+      if (initialData?.Block?.Id) {
+        setBlockId(initialData.Block.Id)
       }
     }
-  }, [initialData, reset])
+  }, [initialData, reset, setValue])
 
   // Reset dependent states when `GovernateId` changes
   useEffect(() => {
@@ -205,7 +204,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     try {
       const formattedData = {
         ...data,
-        phoneExt: data?.phoneExt?.countryCallingCode || data?.phoneExt
+        phoneExt: data?.phoneExt?.countryCallingCode || data?.phoneExt || '965'
       }
       onSubmit(formattedData)
     } catch (error) {
@@ -232,9 +231,9 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
           >
             Discard
           </Button>
-          {/* <Button variant='contained' type='submit' size='large'>
+          <Button variant='contained' type='submit' size='large'>
             Save
-          </Button> */}
+          </Button>
         </div>
       </Grid>
 
@@ -248,7 +247,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
             </Grid>
             <Grid item xs={3}>
               <CustomCountrySelect
-                value={watch('phoneExt') || '+965'}
+                value={watch('phoneExt') || null}
                 options={countries as any}
                 control={control}
                 label='Country code'
@@ -279,33 +278,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
             {/* Left Column */}
             <Grid item xs={6}>
               <Grid container spacing={4} direction='column'>
-                <Grid item>
-                  <CustomTextField control={control} name='Street' label='Street' />
-                </Grid>
-                <Grid item>
-                  <CustomTextField control={control} name='Floor' label='Floor (Optional)' />
-                </Grid>
-                <Grid item>
-                  <Autocomplete
-                    options={BlocksResponse?.Data || []}
-                    disabled={!BlocksResponse?.Data || BlocksResponse?.Data?.length === 0}
-                    getOptionLabel={(option: any) => option?.Name || ''}
-                    isOptionEqualToValue={(option, value) => option?.Id === value?.Id}
-                    renderInput={params => <TextField {...params} variant='outlined' label='Block' />}
-                    value={watch('BlockId') || null}
-                    onChange={(_, selected) => {
-                      setValue('BlockId', selected)
-                      setBlockId(selected?.Id || null)
-                    }}
-                  />
-                </Grid>
-              </Grid>
-            </Grid>
-
-            {/* Right Column */}
-            <Grid item xs={6}>
-              <Grid container spacing={4} direction='column'>
-                <Grid item>
+              <Grid item>
                   <Autocomplete
                     options={areasResponse?.Data || []}
                     disabled={!areasResponse?.Data || areasResponse?.Data?.length === 0}
@@ -316,6 +289,33 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                     onChange={(_, selected) => {
                       setValue('area', selected)
                       handleAreaChange(selected)
+                    }}
+                  />
+                </Grid>
+                <Grid item>
+                  <CustomTextField control={control} name='Street' label='Street' />
+                </Grid>
+                <Grid item>
+                  <CustomTextField control={control} name='Floor' label='Floor (Optional)' />
+                </Grid>
+
+              </Grid>
+            </Grid>
+
+            {/* Right Column */}
+            <Grid item xs={6}>
+              <Grid container spacing={4} direction='column'>
+              <Grid item>
+                  <Autocomplete
+                    options={BlocksResponse?.Data || []}
+                    disabled={!BlocksResponse?.Data || BlocksResponse?.Data?.length === 0}
+                    getOptionLabel={(option: any) => option?.Name || ''}
+                    isOptionEqualToValue={(option, value) => option?.Id === value?.Id}
+                    renderInput={params => <TextField {...params} variant='outlined' label='Block' />}
+                    value={watch('BlockId') || null}
+                    onChange={(_, selected) => {
+                      setValue('BlockId', selected)
+                      setBlockId(selected?.Id || null)
                     }}
                   />
                 </Grid>
@@ -334,4 +334,4 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
   )
 }
 
-export default ProvidersForm
+export default UserForm

@@ -39,7 +39,7 @@ const formSchema = z.object({
 
 type formType = z.infer<typeof formSchema>
 
-const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (data: FieldValues) => void }) => {
+const CategoryForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (data: FieldValues) => void }) => {
   const router = useRouter()
   const { id } = useParams()
 
@@ -67,7 +67,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         return '-'
       }
     },
-    { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
+    { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-full text-[#56CA00] '>Active</div> : <div className='bg-[#E0E0E0] py-1 px-3 rounded-full text-[#8a8d93]'>Inactive</div> },
     {
       field: 'actions',
       headerName: 'ACTION',
@@ -75,7 +75,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
-          <Link href={`/Containers/${params.row?.Id}`}>
+          <Link href={`/containers/${params.row?.Id}`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
@@ -236,7 +236,7 @@ console.log(errors)
                          variant='contained'
                          color='primary'
                          size='small'
-                         onClick={() => router.push('/Containers/create')}
+                         onClick={() => router.push('/containers/create')}
                          sx={{
                            fontSize: '18px',
                            fontWeight: '400',
@@ -322,4 +322,4 @@ console.log(errors)
   )
 }
 
-export default ProvidersForm
+export default CategoryForm

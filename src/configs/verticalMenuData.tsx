@@ -47,16 +47,16 @@ const verticalMenuData = (): VerticalMenuItem[] => {
         {
           id: 104,
           label: 'Containers List',
-          href: '/Containers',
+          href: '/containers',
           icon: '/images/icons/fluent-mdl2_product-variant.png',
-          active: ['/Containers', '/Containers/*']
+          active: ['/containers', '/containers/*']
         },
         {
           id: 204,
           label: 'Products List',
-          href: '/Products',
+          href: '/products',
           icon: '/images/icons/fluent-mdl2_product.png',
-          active: ['/Products', '/Products/*']
+          active: ['/products', '/products/*']
         }
       ]
     },
@@ -67,9 +67,9 @@ const verticalMenuData = (): VerticalMenuItem[] => {
         {
           id: 3004,
           label: 'Orders List',
-          href: '/Orders',
+          href: '/orders',
           icon: '/images/icons/fluent-mdl2_product.png',
-          active: ['/Orders', '/Orders/*']
+          active: ['/orders', '/orders/*']
         }
       ]
     },
@@ -80,16 +80,16 @@ const verticalMenuData = (): VerticalMenuItem[] => {
         {
           id: 1004,
           label: 'Variants type',
-          href: '/Variantstype',
+          href: '/variant-types',
           icon: '/images/icons/iwwa_option.png',
-          active: ['/Variantstype', '/Variantstype/*']
+          active: ['/variant-types', '/variant-types/*']
         },
         {
           id: 2704,
           label: 'Variants value',
-          href: '/Variantsvalue',
+          href: '/variant-values',
           icon: '/images/icons/grommet-icons_checkbox-selected.png',
-          active: ['/Variantsvalue', '/Variantsvalue/*']
+          active: ['/variant-values', '/variant-values/*']
         }
       ]
     },
@@ -100,9 +100,9 @@ const verticalMenuData = (): VerticalMenuItem[] => {
         {
           id: 2004,
           label: 'Settings',
-          href: '/setting',
+          href: '/settings',
           icon: '/images/icons/settings-2-line.png',
-          active: ['/setting', '/setting/*']
+          active: ['/settings', '/settings/*']
         }
       ]
     }
@@ -116,14 +116,14 @@ const verticalMenuData = (): VerticalMenuItem[] => {
     },
     {
       label: 'Stores List ',
-      href: '/Stores',
-      active: ['/Stores', '/Stores/*'],
+      href: '/stores',
+      active: ['/stores', '/stores/*'],
               icon: '/images/icons/hugeicons_store-01.png',
     },
     {
       label: 'Orders List ',
-      href: '/Orders',
-      active: ['/Orders', '/Orders/*'],
+      href: '/orders',
+      active: ['/orders', '/orders/*'],
       icon: '/images/icons/fluent-mdl2_product.png',
     },
 

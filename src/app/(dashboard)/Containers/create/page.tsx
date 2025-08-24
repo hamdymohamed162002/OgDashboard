@@ -14,7 +14,7 @@ const CreateContainerPage = () => {
     try {
       await fetcher.post(apiConfigs.routes.Containers.post, data)
       toast.success('Container created successfully')
-      router.replace('/Containers')
+      router.replace('/containers')
     } catch (err: any) {
 
       toast.error(err?.message || 'Error creating Container')
@@ -25,7 +25,7 @@ const CreateContainerPage = () => {
       <Grid item xs={12}>
         <div className='mb-4'>
           <div className='text-sm text-gray-600 mb-2'>
-            <Link href='/Containers' className='hover:text-blue-600 cursor-pointer'>Containers List</Link>
+            <Link href='/containers' className='hover:text-blue-600 cursor-pointer'>Containers List</Link>
             <span className='mx-2'>/</span>
             <span>Add New Container</span>
           </div>

@@ -133,7 +133,7 @@ const getStatusColor = (status: number): string => {
   }
 }
 
-const AssignmentsPage = () => {
+const OrdersPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const { data: session } = useSession()
     let IsNotAdmin = session?.user?.StoreId as any
@@ -253,12 +253,12 @@ const AssignmentsPage = () => {
           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
 
           {/* )} */}
-          <Link href={`/Orders/${params.row?.id}/show`}>
+          <Link href={`/orders/${params.row?.id}/show`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon color='info' className='cursor-pointer' />
             </Tooltip>
           </Link>
-          <Link href={`/Orders/${params.row?.id}`}>
+          <Link href={`/orders/${params.row?.id}`}>
             <Tooltip title='Edit'>
               <EditIcon className='cursor-pointer' color='warning' />
             </Tooltip>
@@ -495,4 +495,4 @@ const AssignmentsPage = () => {
   )
 }
 
-export default AssignmentsPage
+export default OrdersPage

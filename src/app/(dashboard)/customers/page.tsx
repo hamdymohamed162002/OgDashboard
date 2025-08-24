@@ -46,7 +46,7 @@ const PaymentTypes = [
   { name: 'Visa / Master', id: 46 },
   { name: 'Kent', id: 55 }
 ]
-const CategoriesPage = () => {
+const CustomersPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
     { field: 'Id', headerName: 'CUSTOMER ID', flex: 1 },
@@ -298,6 +298,7 @@ const CategoriesPage = () => {
                          onChange={ids => updateSearchCriteria('AreaId', ids[0] || null)}
                          governorateId={searchCriteria.Data.GovernorateId}
                          isMultiSelect={false}
+                         disabled={!searchCriteria.Data.GovernorateId}
                        />
                      </Grid>
 
@@ -383,4 +384,4 @@ const CategoriesPage = () => {
   )
 }
 
-export default CategoriesPage
+export default CustomersPage
