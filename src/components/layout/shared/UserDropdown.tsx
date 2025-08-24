@@ -220,14 +220,14 @@ handleClear({})
         aria-describedby='modal-modal-description'
       >
         <Box
-          className='absolute top-1/2 left-1/2 bg-[#302C4B] transform -translate-x-1/2 -translate-y-1/2 w-1/5
-                      px-10 py-5 rounded-lg'
+          className='absolute top-1/2 left-1/2 bg-white transform -translate-x-1/2 -translate-y-1/2 w-96
+                      px-8 py-6 rounded-xl shadow-2xl border border-gray-200'
         >
           <Box>
-            <Typography className='text-2xl mb-2' id='modal-modal-title' variant='h6' component='h2'>
+            <Typography className='text-2xl mb-3 font-semibold text-gray-800' id='modal-modal-title' variant='h6' component='h2'>
               Reset Password 🔒
             </Typography>
-            <Typography className='mbs-1 mb-5'>
+            <Typography className='mb-6 text-gray-600 text-sm leading-relaxed'>
               Your new password must be different from previously used passwords
             </Typography>
             <form onSubmit={e=>handleOtpSend(e)}>
@@ -237,7 +237,8 @@ handleClear({})
                 value={oldPassword}
                 onChange={e => setOldPassword(e.target.value)}
                 fullWidth
-                className='mb-3'
+                className='mb-4'
+                variant='outlined'
               />
               <TextField
                 placeholder='New Password'
@@ -245,7 +246,8 @@ handleClear({})
                 value={newPassword}
                 onChange={e => setNewPassword(e.target.value)}
                 fullWidth
-                className='mb-3'
+                className='mb-4'
+                variant='outlined'
               />
               <TextField
                 placeholder='Repeat New Password'
@@ -253,11 +255,12 @@ handleClear({})
                 value={confirmPassword}
                 onChange={e => setConfirmPassword(e.target.value)}
                 fullWidth
-                className='mb-3'
+                className='mb-6'
+                variant='outlined'
               />
               <Button
                 type='submit'
-                className='w-full mt-3'
+                className='w-full mb-3'
                 variant='contained'
                 color='primary'
                 disabled={!oldPassword || !newPassword || !confirmPassword}
@@ -266,10 +269,10 @@ handleClear({})
               </Button>
               <Button
                 type='button'
-                variant='text'
-                className='w-full mt-3'
+                variant='outlined'
+                className='w-full'
                 color='error'
-                onClick={(e) => handleChangePassword(e)}
+                onClick={() => handleClear({})}
               >
                 Cancel
               </Button>

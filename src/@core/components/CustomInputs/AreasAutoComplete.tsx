@@ -11,11 +11,12 @@ type areas = {
 }
 
 type Props = {
-  value?: (string | number)[] | null
+  value?: (string | number)[]
   onChange: (selectedIds: (string | number)[]) => void
   label?: string
   isMultiSelect?: boolean
   governorateId?: string | number | null
+  disabled?: boolean
 }
 
 export default function AreasMultiSelect({
@@ -23,7 +24,8 @@ export default function AreasMultiSelect({
   onChange,
   label = 'Areas',
   isMultiSelect = true,
-  governorateId
+  governorateId,
+  disabled = false
 }: Props) {
   const { data: areasResponse, error } = useSWR(
     governorateId ? apiConfigs.routes.areas.ByGovernorate(governorateId.toString()) : apiConfigs.routes.areas.all,
@@ -66,11 +68,13 @@ export default function AreasMultiSelect({
           variant='outlined' 
           fullWidth 
           placeholder='Select Areas'
+          disabled={disabled}
         />
       )}
       isOptionEqualToValue={(option, value) => option.Id === value.Id}
       value={selectedOptions}
       noOptionsText='No areas available'
+      disabled={disabled}
     />
   )
 }

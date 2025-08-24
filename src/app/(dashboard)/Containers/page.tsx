@@ -41,7 +41,7 @@ const StatusType = [
   { name: 'inActive', id: 0 },
   { name: 'Active', id: 1 }
 ]
-const CategoriesPage = () => {
+const ContainersPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
     { field: 'Id', headerName: 'CONTAINER ID', flex: 1 },
@@ -66,7 +66,7 @@ const CategoriesPage = () => {
       field: 'Status', 
       headerName: 'STATUS', 
       flex: 1, 
-      renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> 
+      renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-full text-[#56CA00] '>Active</div> : <div className='bg-[#E0E0E0] py-1 px-3 rounded-full text-[#8a8d93]'>Inactive</div> 
     },
     {
       field: 'actions',
@@ -75,7 +75,7 @@ const CategoriesPage = () => {
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
-          <Link href={`/Containers/${params.row?.Id}`}>
+          <Link href={`/containers/${params.row?.Id}`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
@@ -231,7 +231,7 @@ const CategoriesPage = () => {
                 />
               </Grid>
               <div className='flex items-center gap-2'>
-                <Link href='/Containers/create'>
+                <Link href='/containers/create'>
                   <Button
                     variant='contained'
                     color='primary'
@@ -301,4 +301,4 @@ const CategoriesPage = () => {
   )
 }
 
-export default CategoriesPage
+export default ContainersPage

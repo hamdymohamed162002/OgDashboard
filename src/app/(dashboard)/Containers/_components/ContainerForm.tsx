@@ -105,9 +105,9 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       flex: 1,
       renderCell: params =>
         params.value ? (
-          <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div>
+          <div className='bg-[#56CA0029] py-1 px-3 rounded-full text-[#56CA00] '>Active</div>
         ) : (
-          <div>Inactive</div>
+          <div className='bg-[#E0E0E0] py-1 px-3 rounded-full text-[#8a8d93]'>Inactive</div>
         )
     },
     {
@@ -117,7 +117,7 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
-          <Link href={`/Products/${params.row?.Id}`}>
+          <Link href={`/products/${params.row?.Id}`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
@@ -127,16 +127,6 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       )
     }
   ]
-  const [selectedProducts, setSelectedProducts] = useState<any[]>([])
-
-  useEffect(() => {
-    if (initialData) {
-      reset({
-        ...initialData
-      })
-    }
-  }, [initialData])
-
   const [searchCriteria, setSearchCriteria] = useState({
     Data: {
       searchText: '',
@@ -201,8 +191,6 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         ...data,
         Status: data.Status ? 1 : 0,
         //  StoreId: session?.user?.StoreId || null ,
-
-        ...(initialData ? null : { ProductsIds: selectedProducts.map(item => item.Id) })
       }
 
       delete formattedData.category
@@ -224,7 +212,7 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
               type='button'
               onClick={() => {
                 reset()
-                router.push('/Containers')
+                router.push('/containers')
               }}
             >
               Discard
@@ -348,20 +336,35 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                     size="small"
                   />
                 </Grid>
-                <div className='flex items-center gap-2'>
-                  <Button
-                    variant='outlined'
-                    color='warning'
-                    size='small'
-                    sx={{
-                      fontSize: '18px',
-                      fontWeight: '400',
-                      borderRadius: '8px',
-                      padding: '6px 12px'
-                    }}
-                  >
-                    Export
-                  </Button>
+                                 <div className='flex items-center gap-2'>
+                   <Link href='/products/create'>
+                     <Button
+                       variant='contained'
+                       color='primary'
+                       size='small'
+                       sx={{
+                         fontSize: '18px',
+                         fontWeight: '400',
+                         borderRadius: '8px',
+                         padding: '6px 16px'
+                       }}
+                     >
+                       Add Product
+                     </Button>
+                   </Link>
+                   <Button
+                     variant='outlined'
+                     color='warning'
+                     size='small'
+                     sx={{
+                       fontSize: '18px',
+                       fontWeight: '400',
+                       borderRadius: '8px',
+                       padding: '6px 12px'
+                     }}
+                   >
+                     Export
+                   </Button>
 
                   {/* {isAuthorizedTo(SystemPermissions.UsersCreate) && ( */}
                 </div>
@@ -374,25 +377,7 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                className='border-transparent'
                rows={tableData}
                columns={columns}
-               checkboxSelection={true}
                pagination={true}
-               keepNonExistentRowsSelected={true} // ✅ This keeps selected rows across pages
-               rowSelectionModel={selectedProducts.map(product => product.Id)}
-               onRowSelectionModelChange={rowSelectionModel => {
-                 console.log('Row selection model changed:', rowSelectionModel)
-                 const selected = tableData.filter((item: any) => rowSelectionModel.includes(item.Id))
-
-                 const newSelected = selected.filter((item: any) => !selectedProducts.some(u => u.Id === item.Id))
-
-                 const deselectedIds = selectedProducts
-                   .filter(product => !rowSelectionModel.includes(product.Id))
-                   .map(product => product.Id)
-
-                 setSelectedProducts(prev => [
-                   ...prev.filter(product => !deselectedIds.includes(product.Id)),
-                   ...newSelected
-                 ])
-               }}
                onPaginationModelChange={pagination => {
                  setSearchCriteria(prev => ({ ...prev, pageIndex: pagination.page, pageSize: pagination.pageSize }))
                }}

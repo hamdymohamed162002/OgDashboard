@@ -35,7 +35,7 @@ const StoreStatuses = [
   { name: 'Inactive', id: false }
 ]
 
-const CategoriesPage = () => {
+const StoresPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
     { field: 'Id', headerName: 'STORE ID', flex: 1 },
@@ -47,14 +47,14 @@ const CategoriesPage = () => {
     },
     {
       field: 'CreateDate',
-      headerName: 'JOINING DATE',
+      headerName: 'CREATION DATE',
       flex: 1,
       renderCell: params => {
         const date = params.value || params.row?.CreateDate
         return date ? formatDate(date) : 'N/A'
       }
     },
-   { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
+   { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-full text-[#56CA00] '>Active</div> : <div className='bg-[#E0E0E0] py-1 px-3 rounded-full text-[#8a8d93]'>Inactive</div> },
 
     {
       field: 'actions',
@@ -63,7 +63,7 @@ const CategoriesPage = () => {
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
-          <Link href={`/Stores/${params.row?.Id}`}>
+          <Link href={`/stores/${params.row?.Id}`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
@@ -218,7 +218,7 @@ const CategoriesPage = () => {
                 />
               </Grid>
               <div className='flex items-center gap-2'>
-                <Link href='/Stores/create'>
+                <Link href='/stores/create'>
                   <Button
                     variant='contained'
                     color='primary'
@@ -288,4 +288,4 @@ const CategoriesPage = () => {
   )
 }
 
-export default CategoriesPage
+export default StoresPage

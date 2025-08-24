@@ -40,10 +40,10 @@ const CustomDataGrid: React.FC<CustomDataGridProps> = ({ columns, ...props }) =>
       filterMode="client"
       // Enable column menu
       disableColumnMenu={false}
-// Enable column reordering
-// (No prop needed; DataGrid allows column reordering by default)
-// Enable column resizing
-// columnResizeMode is not supported in this DataGrid version
+      // Enable column reordering
+      disableColumnReorder={false}
+      // Enable column resizing
+      disableColumnResize={false}
       // Enable column selection
       disableColumnSelector={false}
       // Enable column filtering

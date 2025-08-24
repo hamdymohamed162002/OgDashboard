@@ -106,17 +106,9 @@ const VerticalMenu = ({ scrollMenu }: Props) => {
                           style={{
                             width:'22px',
                             height:'22px',
-                            color: currentPath === item.href || currentPath.startsWith(item.href + '/')
-                              ? 'white'
-                              : theme.palette.mode === 'light'
-                              ? 'black'
-                              : 'white',
-                                filter:
-      currentPath === item.href || currentPath.startsWith(item.href + '/')
-        ? 'brightness(0) invert(1)' // makes it white
-        : theme.palette.mode === 'light'
-        ? 'none' // keep original in light mode
-        : 'invert(1)' // invert for dark mode if needed
+                            filter: currentPath === item.href || currentPath.startsWith(item.href + '/')
+                              ? 'brightness(0) invert(1)' // Active: white
+                              : 'brightness(0) saturate(100%) invert(45%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0.6)' // Inactive: consistent gray
                           }}
                           src={item.icon}
                         /> {item.label}</Link>
@@ -174,17 +166,11 @@ const VerticalMenu = ({ scrollMenu }: Props) => {
                       <Stack direction={'row'} spacing={8} alignItems={'center'} width={'100%'}>
                         <img
                           style={{
-                            color: isActive
-                              ? 'white'
-                              : theme.palette.mode === 'light'
-                              ? 'black'
-                              : 'white',
-                                 filter:
-     isActive
-        ? 'brightness(0) invert(1)' // makes it white
-        : theme.palette.mode === 'light'
-        ? 'none' // keep original in light mode
-        : 'invert(1)' // invert for dark mode if needed
+                            width: '22px',
+                            height: '22px',
+                            filter: isActive
+                              ? 'brightness(0) invert(1)' // Active: white
+                              : 'brightness(0) saturate(100%) invert(45%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0.6)' // Inactive: consistent gray
                           }}
                           src={nestedItem.icon}
                         />

@@ -133,7 +133,7 @@ const getStatusColor = (status: number): string => {
   }
 }
 
-const AssignmentsPage = () => {
+const OrdersPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const { data: session } = useSession()
     let IsNotAdmin = session?.user?.StoreId as any
@@ -496,4 +496,4 @@ const AssignmentsPage = () => {
   )
 }
 
-export default AssignmentsPage
+export default OrdersPage
