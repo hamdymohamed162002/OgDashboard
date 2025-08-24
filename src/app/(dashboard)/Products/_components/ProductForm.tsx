@@ -52,7 +52,7 @@ const ProductForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (
       NameForeign: '',
       SellingPrice: '',
       Status: false,
-      ContainerId: null,
+      ContainerId: null as string | number | null,
       ImageBase64: '',
       ImageAssignAsContainer: []
     }
@@ -162,7 +162,7 @@ const ProductForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (
             <Grid item xs={6}>
               <ContainerAutoComplete
                 value={watch('ContainerId') ? [watch('ContainerId')].filter(Boolean) : []}
-                onChange={(selectedIds) => setValue('ContainerId', selectedIds[0] || null)}
+                onChange={(selectedIds) => setValue('ContainerId', selectedIds[0] ?? null)}
                 label="Container"
                 isMultiSelect={false}
               />
@@ -270,11 +270,11 @@ const ProductForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (
                 />
                 <Grid container spacing={2} sx={{ mt: 1 }}>
                   <Grid item xs={12}>
-                    <CustomSwitch 
-                      control={control} 
-                      label='Assign As Container Photo' 
+                    <CustomSwitch
+                      control={control}
+                      label='Assign As Container Photo'
                       name={`ImageAssignAsContainer_${index}`}
-                      checked={imageAssignAsContainer[index] || false}
+                      // checked={imageAssignAsContainer[index] || false}
                       onChange={(checked: boolean) => {
                         const newArray = [...imageAssignAsContainer]
                         newArray[index] = checked
@@ -288,7 +288,7 @@ const ProductForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (
                       variant='text'
                       size='small'
                       onClick={() => handleImageRemove(index)}
-                      sx={{ 
+                      sx={{
                         fontSize: '14px',
                         fontWeight: '400',
                         borderRadius: '6px',
@@ -306,10 +306,10 @@ const ProductForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (
       ))}
 
       <Grid item xs={12}>
-        <Button 
-          variant='contained' 
+        <Button
+          variant='contained'
           onClick={handleAddImage}
-          sx={{ 
+          sx={{
             fontSize: '14px',
             fontWeight: '400',
             borderRadius: '8px',

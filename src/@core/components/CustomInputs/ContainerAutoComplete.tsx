@@ -11,7 +11,7 @@ type OptionType = {
 }
 
 type Props = {
-  value?: (string | number)[]
+  value?: any
   onChange: (selectedIds: (string | number)[]) => void
   label?: string
   isMultiSelect?: boolean
@@ -30,7 +30,7 @@ export default function ContainerAutoComplete({
 
   if (isMultiSelect) {
     selectedOptions = value
-      .map(id => options.find(option => option.Id === id))
+      .map((id:any) => options.find(option => option.Id === id))
       .filter(Boolean) as OptionType[]
   } else if (value.length > 0) {
     const found = options.find(option => option.Id === value[0]) || null
