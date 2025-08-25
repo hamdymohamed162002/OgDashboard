@@ -47,16 +47,16 @@ const verticalMenuData = (): VerticalMenuItem[] => {
         {
           id: 104,
           label: 'Containers List',
-          href: '/containers',
+          href: '/Containers',
           icon: '/images/icons/fluent-mdl2_product-variant.png',
-          active: ['/containers', '/containers/*']
+          active: ['/Containers', '/Containers/*']
         },
         {
           id: 204,
           label: 'Products List',
-          href: '/products',
+          href: '/Products',
           icon: '/images/icons/fluent-mdl2_product.png',
-          active: ['/products', '/products/*']
+          active: ['/Products', '/Products/*']
         }
       ]
     },
@@ -67,9 +67,9 @@ const verticalMenuData = (): VerticalMenuItem[] => {
         {
           id: 3004,
           label: 'Orders List',
-          href: '/orders',
+          href: '/Orders',
           icon: '/images/icons/fluent-mdl2_product.png',
-          active: ['/orders', '/orders/*']
+          active: ['/Orders', '/Orders/*']
         }
       ]
     },
@@ -116,14 +116,14 @@ const verticalMenuData = (): VerticalMenuItem[] => {
     },
     {
       label: 'Stores List ',
-      href: '/stores',
-      active: ['/stores', '/stores/*'],
+      href: '/Stores',
+      active: ['/Stores', '/Stores/*'],
               icon: '/images/icons/hugeicons_store-01.png',
     },
     {
       label: 'Orders List ',
-      href: '/orders',
-      active: ['/orders', '/orders/*'],
+      href: '/Orders',
+      active: ['/Orders', '/Orders/*'],
       icon: '/images/icons/fluent-mdl2_product.png',
     },
 

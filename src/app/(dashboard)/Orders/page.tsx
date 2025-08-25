@@ -253,7 +253,7 @@ const OrdersPage = () => {
            {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
 
            {/* )} */}
-           <Link href={`/orders/${params.row?.Id}`}>
+           <Link href={`/Orders/${params.row?.Id}`}>
              <Tooltip title='Show'>
                <VisibilityOutlinedIcon color='info' className='cursor-pointer' />
              </Tooltip>
