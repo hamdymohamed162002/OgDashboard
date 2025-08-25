@@ -202,10 +202,25 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
 
   return (
     <>
+      <style jsx>{`
+        @media (max-width: 768px) {
+          .mobile-search-bar :global(.MuiInputBase-root) {
+            height: 32px !important;
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputLabel-root) {
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputBase-input) {
+            font-size: 0.75rem !important;
+            padding: 6px 8px !important;
+          }
+        }
+      `}</style>
       <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
-        <Grid container className='flex justify-between pb-2'>
-          <h3 className='text-2x  l font-semibold'>{initialData ? `Container ID #${initialData?.Id || ''}` : 'Create New Container'}</h3>
-          <div className='flex gap-2'>
+        <Grid container className='flex flex-col md:flex-row justify-between pb-2 gap-3'>
+          <h3 className='text-xl md:text-2xl font-semibold'>{initialData ? `Container ID #${initialData?.Id || ''}` : 'Create New Container'}</h3>
+          <div className='flex gap-2 flex-wrap'>
             <Button
               variant='outlined'
               color='secondary'
@@ -214,10 +229,35 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                 reset()
                 router.push('/containers')
               }}
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
             >
               Discard
             </Button>
-            <Button variant='contained' type='submit'>
+            <Button 
+              variant='contained' 
+              type='submit'
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
+            >
               {initialData ? 'Save' : 'Create'}
             </Button>
           </div>
@@ -225,8 +265,8 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         <CardContentContainer
           title='Company Information'
           headerContent={
-            <div className=' w-full  '>
-              <div className='flex items-center justify-between w-full  px-3 text-[#303336] text-lg font-medium'>
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
                 Container information
               </div>
             </div>
@@ -236,10 +276,10 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
           mainContent={
             <>
               <Grid container spacing={3}>
-                <Grid item xs={6}>
+                <Grid item xs={12} md={6}>
                   <CustomTextField control={control} name='Name' label='Container Name (EN)' />
                 </Grid>
-                <Grid item xs={6}>
+                <Grid item xs={12} md={6}>
                   <CustomTextField control={control} name='NameForeign' label='Container Name (AR)' />
                 </Grid>
                 <Grid item xs={12}>
@@ -248,7 +288,7 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                     onChange={(val: any) => setValue('CategoryIds', val)}
                   />
                 </Grid>
-                <Grid item xs={6}>
+                <Grid item xs={12} md={6}>
                   <CustomSwitch control={control} label='Container Activation Status' name='Status' color="success" />
                 </Grid>
               </Grid>
@@ -258,8 +298,8 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         <CardContentContainer
           title='Company Information'
           headerContent={
-            <div className=' w-full  '>
-              <div className='flex items-center justify-between w-full  px-3 text-[#303336] text-lg font-medium'>
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
                 About
               </div>
             </div>
@@ -269,10 +309,10 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
           mainContent={
             <>
               <Grid container spacing={3}>
-                <Grid item xs={6}>
+                <Grid item xs={12} md={6}>
                   <CustomTextField control={control} label='EN Description' name='About' multiline rows={5} />
                 </Grid>
-                <Grid item xs={6}>
+                <Grid item xs={12} md={6}>
                   <CustomTextField control={control} label='AR Description' name='AboutForeign' multiline rows={5} />
                 </Grid>
               </Grid>
@@ -283,122 +323,136 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         <CardContentContainer
           title='Company Image'
           headerContent={
-            <div className=' w-full  '>
+            <div className='w-full'>
               <div>
                 <Accordion sx={{ boxShadow: 'none !important', border: 'none', backgroundColor: 'transparent' }}>
                   <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                     <Typography>Filter</Typography>
                   </AccordionSummary>
-                  <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    <Grid item xs={6}>
-                      <TextField
-                        select
-                        fullWidth
-                        label='Category'
-                        // value={searchCriteria.data.paymentMethodId}
-                        onChange={e => {}}
-                      >
-                        <MenuItem value=''>All</MenuItem>
-                        {PaymentTypes.map(type => (
-                          <MenuItem key={type.id} value={type.id}>
-                            {type.name}
-                          </MenuItem>
-                        ))}
-                      </TextField>
-                    </Grid>
-                    <Grid item xs={6}>
-                      <TextField
-                        select
-                        fullWidth
-                        label='Container'
-                        // value={searchCriteria.data.paymentMethodId}
-                        onChange={e => {}}
-                      >
-                        <MenuItem value=''>All</MenuItem>
-                        {PaymentTypes.map(type => (
-                          <MenuItem key={type.id} value={type.id}>
-                            {type.name}
-                          </MenuItem>
-                        ))}
-                      </TextField>
+                  <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <Grid container spacing={1}>
+                      <Grid item xs={12} sm={6}>
+                        <TextField
+                          select
+                          fullWidth
+                          label='Category'
+                          // value={searchCriteria.data.paymentMethodId}
+                          onChange={e => {}}
+                        >
+                          <MenuItem value=''>All</MenuItem>
+                          {PaymentTypes.map(type => (
+                            <MenuItem key={type.id} value={type.id}>
+                              {type.name}
+                            </MenuItem>
+                          ))}
+                        </TextField>
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <TextField
+                          select
+                          fullWidth
+                          label='Container'
+                          // value={searchCriteria.data.paymentMethodId}
+                          onChange={e => {}}
+                        >
+                          <MenuItem value=''>All</MenuItem>
+                          {PaymentTypes.map(type => (
+                            <MenuItem key={type.id} value={type.id}>
+                              {type.name}
+                            </MenuItem>
+                          ))}
+                        </TextField>
+                      </Grid>
                     </Grid>
                   </AccordionDetails>
                 </Accordion>
               </div>
               <Divider sx={{ my: 2, background: '#0071BA14' }} />
-              <div className='flex items-center justify-between w-full  px-3 mt-4'>
-                <Grid item xs={4}>
+              <div className='flex flex-col md:flex-row items-start md:items-center justify-between w-full pl-6 mt-4 gap-3'>
+                <Grid item xs={12} md={6} sx={{ width: 'auto', minWidth: '200px' }}>
                   <CustomSearchBar
                     placeholder="Search"
                     value={searchCriteria.Data.searchText}
                     onChange={updateSearchText}
-                    fullWidth
                     size="small"
+                    className="mobile-search-bar"
                   />
                 </Grid>
-                                 <div className='flex items-center gap-2'>
-                   <Link href='/products/create'>
-                     <Button
-                       variant='contained'
-                       color='primary'
-                       size='small'
-                       sx={{
-                         fontSize: '18px',
-                         fontWeight: '400',
-                         borderRadius: '8px',
-                         padding: '6px 16px'
-                       }}
-                     >
-                       Add Product
-                     </Button>
-                   </Link>
-                   <Button
-                     variant='outlined'
-                     color='warning'
-                     size='small'
-                     sx={{
-                       fontSize: '18px',
-                       fontWeight: '400',
-                       borderRadius: '8px',
-                       padding: '6px 12px'
-                     }}
-                   >
-                     Export
-                   </Button>
-
-                  {/* {isAuthorizedTo(SystemPermissions.UsersCreate) && ( */}
+                <div className='flex items-center gap-2 flex-wrap w-full md:w-auto justify-start md:justify-end'>
+                  <Link href='/products/create'>
+                    <Button
+                      variant='contained'
+                      color='primary'
+                      size='small'
+                      onClick={() => router.push('/products/create')}
+                      sx={{
+                        fontSize: '0.875rem',
+                        fontWeight: '500',
+                        borderRadius: '6px',
+                        padding: '4px 12px',
+                        height: '32px',
+                        minWidth: 'auto',
+                        '@media (max-width: 768px)': {
+                          fontSize: '0.75rem',
+                          padding: '2px 8px',
+                          height: '28px'
+                        }
+                      }}
+                    >
+                      Add Product
+                    </Button>
+                  </Link>
+                  <Button
+                    variant='outlined'
+                    color='warning'
+                    size='small'
+                    sx={{
+                      fontSize: '0.875rem',
+                      fontWeight: '500',
+                      borderRadius: '6px',
+                      padding: '4px 12px',
+                      height: '32px',
+                      minWidth: 'auto',
+                      '@media (max-width: 768px)': {
+                        fontSize: '0.75rem',
+                        padding: '2px 8px',
+                        height: '28px'
+                      }
+                    }}
+                  >
+                    Export
+                  </Button>
                 </div>
-                {/* )} */}
               </div>
             </div>
           }
           mainContent={
-                         <CustomDataGrid
-               className='border-transparent'
-               rows={tableData}
-               columns={columns}
-               pagination={true}
-               onPaginationModelChange={pagination => {
-                 setSearchCriteria(prev => ({ ...prev, pageIndex: pagination.page, pageSize: pagination.pageSize }))
-               }}
-               pageSizeOptions={[10, 20, 50]}
-               paginationModel={{
-                 page: searchCriteria.pageIndex,
-                 pageSize: searchCriteria.pageSize
-               }}
-               loading={isLoading}
-               disableRowSelectionOnClick
-               paginationMode='server'
-               filterMode='client'
-               rowCount={response?.fullCount}
-               onCellClick={(param, event) => {
-                 event.stopPropagation()
-                 event.defaultMuiPrevented = true
-                 return
-               }}
-               autoHeight
-               getRowId={row => row.Id}
-             />
+            <CustomDataGrid
+              className='border-transparent'
+              rows={tableData}
+              columns={columns}
+              pagination={true}
+              onPaginationModelChange={pagination => {
+                setSearchCriteria(prev => ({ ...prev, pageIndex: pagination.page, pageSize: pagination.pageSize }))
+              }}
+              pageSizeOptions={[10, 20, 50]}
+              paginationModel={{
+                page: searchCriteria.pageIndex,
+                pageSize: searchCriteria.pageSize
+              }}
+              loading={isLoading}
+              disableRowSelectionOnClick
+              paginationMode='server'
+              filterMode='client'
+              rowCount={response?.fullCount}
+              onCellClick={(param, event) => {
+                event.stopPropagation()
+                event.defaultMuiPrevented = true
+                return
+              }}
+              autoHeight
+              getRowId={row => row.Id}
+            />
           }
         />
       </form>

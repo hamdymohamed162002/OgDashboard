@@ -24,10 +24,10 @@ const CreateContainerPage = () => {
     <Grid container spacing={2}>
       <Grid item xs={12}>
         <div className='mb-4'>
-          <div className='text-sm text-gray-600 mb-2'>
+          <div className='text-sm text-gray-600 mb-2 flex flex-wrap items-center gap-1'>
             <Link href='/containers' className='hover:text-blue-600 cursor-pointer'>Containers List</Link>
-            <span className='mx-2'>/</span>
-            <span>Add New Container</span>
+            <span className='mx-1 md:mx-2'>/</span>
+            <span className='break-words'>Add New Container</span>
           </div>
         </div>
       </Grid>

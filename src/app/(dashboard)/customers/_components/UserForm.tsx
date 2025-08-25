@@ -215,122 +215,178 @@ const UserForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (dat
   const router = useRouter()
 
   return (
-    <form onSubmit={handleSubmit(submit)} className='space-y-6' autoComplete='off'>
-      <Grid container className='flex justify-between items-center pb-6'>
-        <h3 className='text-2xl font-semibold text-[#303336]'>Customer ID #{initialData?.Id || ''}</h3>
-        <div className='flex gap-3'>
-          <Button
-            variant='outlined'
-            color='secondary'
-            type='button'
-            size='large'
-            onClick={() => {
-              reset()
-              router.push('/customers')
-            }}
-          >
-            Discard
-          </Button>
-          <Button variant='contained' type='submit' size='large'>
-            Save
-          </Button>
-        </div>
-      </Grid>
+    <>
+      <style jsx>{`
+        @media (max-width: 768px) {
+          .mobile-search-bar :global(.MuiInputBase-root) {
+            height: 32px !important;
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputLabel-root) {
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputBase-input) {
+            font-size: 0.75rem !important;
+            padding: 6px 8px !important;
+          }
+        }
+      `}</style>
+      <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
+        <Grid container className='flex flex-col md:flex-row justify-between items-start md:items-center pb-6 gap-3'>
+          <h3 className='text-xl md:text-2xl font-semibold text-[#303336]'>
+            {initialData ? `Customer ID #${initialData?.Id || ''}` : 'Create New Customer'}
+          </h3>
+          <div className='flex gap-3 flex-wrap'>
+            <Button
+              variant='outlined'
+              color='secondary'
+              type='button'
+              size='small'
+              onClick={() => {
+                reset()
+                router.push('/customers')
+              }}
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
+            >
+              Discard
+            </Button>
+            <Button 
+              variant='contained' 
+              type='submit' 
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
+            >
+              {initialData ? 'Save' : 'Create'}
+            </Button>
+          </div>
+        </Grid>
 
-      <div className='bg-white border border-gray-200 rounded-lg p-6'>
-        <div className='mb-6'>
-          <h3 className='text-lg font-medium text-[#303336] mb-4'>Customer Information</h3>
-          <Grid container spacing={4}>
-            {/* All fields in one row with exact Figma proportions */}
-            <Grid item xs={6}>
-              <CustomTextField control={control} name='Name' label='Customer Name' />
-            </Grid>
-            <Grid item xs={3}>
-              <CustomCountrySelect
-                value={watch('phoneExt') || null}
-                options={countries as any}
-                control={control}
-                label='Country code'
-                name='phoneExt'
-              />
-            </Grid>
-            <Grid item xs={3}>
-              <CustomTextField control={control} name='PhoneNumber' label='Phone Number' />
-            </Grid>
-          </Grid>
-        </div>
-      </div>
-
-      <div className='bg-white border border-gray-200 rounded-lg p-6'>
-        <div className='mb-6'>
-          <h3 className='text-lg font-medium text-[#303336] mb-4'>Location</h3>
-          <Grid container spacing={4}>
-            {/* Governorate - Full width */}
-            <Grid item xs={12}>
-              <GovernoratesMultiSelect
-                onChange={handleCountryChange}
-                value={watch('Governorate') || null}
-                isMultiSelect={false}
-                label='Governorate'
-              />
-            </Grid>
-
-            {/* Left Column */}
-            <Grid item xs={6}>
-              <Grid container spacing={4} direction='column'>
-              <Grid item>
-                  <Autocomplete
-                    options={areasResponse?.Data || []}
-                    disabled={!areasResponse?.Data || areasResponse?.Data?.length === 0}
-                    getOptionLabel={(option: any) => option?.Name || ''}
-                    isOptionEqualToValue={(option, value) => option?.Id === value?.Id}
-                    renderInput={params => <TextField {...params} variant='outlined' label='Area' />}
-                    value={watch('area') || null}
-                    onChange={(_, selected) => {
-                      setValue('area', selected)
-                      handleAreaChange(selected)
-                    }}
-                  />
-                </Grid>
-                <Grid item>
-                  <CustomTextField control={control} name='Street' label='Street' />
-                </Grid>
-                <Grid item>
-                  <CustomTextField control={control} name='Floor' label='Floor (Optional)' />
-                </Grid>
-
+        <CardContentContainer
+          title='Customer Information'
+          headerContent={
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Customer Information
+              </div>
+            </div>
+          }
+          mainContent={
+            <Grid container spacing={4}>
+              {/* All fields in one row with exact Figma proportions */}
+              <Grid item xs={12} md={6}>
+                <CustomTextField control={control} name='Name' label='Customer Name' />
+              </Grid>
+              <Grid item xs={12} md={3}>
+                <CustomCountrySelect
+                  value={watch('phoneExt') || null}
+                  options={countries as any}
+                  control={control}
+                  label='Country code'
+                  name='phoneExt'
+                />
+              </Grid>
+              <Grid item xs={12} md={3}>
+                <CustomTextField control={control} name='PhoneNumber' label='Phone Number' />
               </Grid>
             </Grid>
+          }
+        />
 
-            {/* Right Column */}
-            <Grid item xs={6}>
-              <Grid container spacing={4} direction='column'>
-              <Grid item>
-                  <Autocomplete
-                    options={BlocksResponse?.Data || []}
-                    disabled={!BlocksResponse?.Data || BlocksResponse?.Data?.length === 0}
-                    getOptionLabel={(option: any) => option?.Name || ''}
-                    isOptionEqualToValue={(option, value) => option?.Id === value?.Id}
-                    renderInput={params => <TextField {...params} variant='outlined' label='Block' />}
-                    value={watch('BlockId') || null}
-                    onChange={(_, selected) => {
-                      setValue('BlockId', selected)
-                      setBlockId(selected?.Id || null)
-                    }}
-                  />
+        <CardContentContainer
+          title='Location Information'
+          headerContent={
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Location Information
+              </div>
+            </div>
+          }
+          mainContent={
+            <Grid container spacing={4}>
+              {/* Governorate - Full width */}
+              <Grid item xs={12}>
+                <GovernoratesMultiSelect
+                  onChange={handleCountryChange}
+                  value={watch('Governorate') || null}
+                  isMultiSelect={false}
+                  label='Governorate'
+                />
+              </Grid>
+
+              {/* Left Column */}
+              <Grid item xs={12} md={6}>
+                <Grid container spacing={4} direction='column'>
+                  <Grid item>
+                    <Autocomplete
+                      options={areasResponse?.Data || []}
+                      disabled={!areasResponse?.Data || areasResponse?.Data?.length === 0}
+                      getOptionLabel={(option: any) => option?.Name || ''}
+                      isOptionEqualToValue={(option, value) => option?.Id === value?.Id}
+                      renderInput={params => <TextField {...params} variant='outlined' label='Area' />}
+                      value={watch('area') || null}
+                      onChange={(_, selected) => {
+                        setValue('area', selected)
+                        handleAreaChange(selected)
+                      }}
+                    />
+                  </Grid>
+                  <Grid item>
+                    <CustomTextField control={control} name='Street' label='Street' />
+                  </Grid>
+                  <Grid item>
+                    <CustomTextField control={control} name='Floor' label='Floor (Optional)' />
+                  </Grid>
                 </Grid>
-                <Grid item>
-                  <CustomTextField control={control} name='Building' label='Building' />
-                </Grid>
-                <Grid item>
-                  <CustomTextField control={control} name='HouseNumber' label='House Number' />
+              </Grid>
+
+              {/* Right Column */}
+              <Grid item xs={12} md={6}>
+                <Grid container spacing={4} direction='column'>
+                  <Grid item>
+                    <Autocomplete
+                      options={BlocksResponse?.Data || []}
+                      disabled={!BlocksResponse?.Data || BlocksResponse?.Data?.length === 0}
+                      getOptionLabel={(option: any) => option?.Name || ''}
+                      isOptionEqualToValue={(option, value) => option?.Id === value?.Id}
+                      renderInput={params => <TextField {...params} variant='outlined' label='Block' />}
+                      value={watch('BlockId') || null}
+                      onChange={(_, selected) => {
+                        setValue('BlockId', selected)
+                        setBlockId(selected?.Id || null)
+                      }}
+                    />
+                  </Grid>
+                  <Grid item>
+                    <CustomTextField control={control} name='Building' label='Building' />
+                  </Grid>
+                  <Grid item>
+                    <CustomTextField control={control} name='HouseNumber' label='House Number' />
+                  </Grid>
                 </Grid>
               </Grid>
             </Grid>
-          </Grid>
-        </div>
-      </div>
-    </form>
+          }
+        />
+      </form>
+    </>
   )
 }
 

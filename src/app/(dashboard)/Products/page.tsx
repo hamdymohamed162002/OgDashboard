@@ -201,10 +201,10 @@ const ProductsPage = () => {
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <Typography>Filter</Typography>
                 </AccordionSummary>
-                <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                  <Grid container spacing={2}>
+                <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <Grid container spacing={1.5}>
                     {/* ✅ Category MultiSelect */}
-                    <Grid item xs={6}>
+                    <Grid item xs={12} sm={6}>
                       <CategoryMultiSelect
                         value={searchCriteria.Data.CategoryId ? [searchCriteria.Data.CategoryId] : []}
                         onChange={ids => updateSearchCriteria('CategoryId', ids[0] || null)}
@@ -212,7 +212,7 @@ const ProductsPage = () => {
                     </Grid>
 
                     {/* ✅ Container (placeholder) */}
-                    <Grid item xs={6}>
+                    <Grid item xs={12} sm={6}>
                       <ContainerAutoComplete
                         isMultiSelect={false}
                         value={searchCriteria.Data.ContainerId ? [searchCriteria.Data.ContainerId] : []}
@@ -221,7 +221,7 @@ const ProductsPage = () => {
                     </Grid>
 
                     {/* ✅ Selling Price Range */}
-                    <Grid item xs={3}>
+                    <Grid item xs={12} sm={3}>
                       <TextField
                         type='number'
                         label='Selling Price From'
@@ -236,7 +236,7 @@ const ProductsPage = () => {
                       />
                     </Grid>
 
-                    <Grid item xs={3}>
+                    <Grid item xs={12} sm={3}>
                       <TextField
                         type='number'
                         label='Selling Price To'
@@ -252,10 +252,16 @@ const ProductsPage = () => {
                     </Grid>
 
                     {/* ✅ Status (placeholder) */}
-                    <Grid item xs={6}>
-                      <TextField select fullWidth label='Status'                      onChange={(event) => {
-      updateSearchCriteria('Status', event.target.value)
-    }}>
+                    <Grid item xs={12} sm={6}>
+                      <TextField 
+                        select 
+                        fullWidth 
+                        label='Status'
+                        value={searchCriteria.Data.Status || ''}
+                        onChange={(event) => {
+                          updateSearchCriteria('Status', event.target.value === '' ? null : Number(event.target.value))
+                        }}
+                      >
                         <MenuItem value=''>All</MenuItem>
                         {StatusType.map(type => (
                           <MenuItem key={type.id} value={type.id}>
@@ -269,8 +275,8 @@ const ProductsPage = () => {
               </Accordion>
             </div>
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
-            <div className='flex items-center justify-between w-full  px-3 mt-4'>
-              <Grid item xs={4}>
+            <div className='flex flex-col md:flex-row items-start md:items-center justify-between w-full px-3 mt-4 gap-3'>
+              <Grid item xs={12} md={4} sx={{ width: '100%' }}>
                 <CustomSearchBar
                   placeholder="Search"
                   value={searchCriteria.Data.searchText}
@@ -279,17 +285,19 @@ const ProductsPage = () => {
                   size="small"
                 />
               </Grid>
-              <div className='flex items-center gap-2'>
+              <div className='flex items-center gap-2 flex-wrap w-full md:w-auto justify-start md:justify-end'>
                 <Link href='/products/create'>
                   <Button
                     variant='contained'
                     color='primary'
                     size='small'
                     sx={{
-                      fontSize: '18px',
-                      fontWeight: '400',
-                      borderRadius: '8px',
-                      padding: '6px 16px'
+                      fontSize: '0.875rem',
+                      fontWeight: '500',
+                      borderRadius: '6px',
+                      padding: '4px 12px',
+                      height: '32px',
+                      minWidth: 'auto'
                     }}
                   >
                     Create New Product
@@ -301,18 +309,17 @@ const ProductsPage = () => {
                   size='small'
                   onClick={handleExport}
                   sx={{
-                    fontSize: '18px',
-                    fontWeight: '400',
-                    borderRadius: '8px',
-                    padding: '6px 12px'
+                    fontSize: '0.875rem',
+                    fontWeight: '500',
+                    borderRadius: '6px',
+                    padding: '4px 12px',
+                    height: '32px',
+                    minWidth: 'auto'
                   }}
                 >
                   Export
                 </Button>
-
-                {/* {isAuthorizedTo(SystemPermissions.UsersCreate) && ( */}
               </div>
-              {/* )} */}
             </div>
           </div>
         }

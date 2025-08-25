@@ -187,8 +187,8 @@ const CategoriesPage = () => {
               </Accordion>
             </div>
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
-            <div className='flex items-center justify-between w-full  px-3 mt-4'>
-              <Grid item xs={4}>
+            <div className='flex flex-col md:flex-row items-start md:items-center justify-between w-full px-3 mt-4 gap-3'>
+              <Grid item xs={12} md={4} sx={{ width: '100%' }}>
                 <CustomSearchBar
                   placeholder="Search"
                   value={searchCriteria.Data.searchText}
@@ -197,17 +197,19 @@ const CategoriesPage = () => {
                   size="small"
                 />
               </Grid>
-              <div className='flex items-center gap-2'>
+              <div className='flex items-center gap-2 flex-wrap w-full md:w-auto justify-start md:justify-end'>
                 <Link href='/categories/create'>
                   <Button
                     variant='contained'
                     color='primary'
                     size='small'
                     sx={{
-                      fontSize: '18px',
-                      fontWeight: '400',
-                      borderRadius: '8px',
-                      padding: '6px 16px'
+                      fontSize: '0.875rem',
+                      fontWeight: '500',
+                      borderRadius: '6px',
+                      padding: '4px 12px',
+                      height: '32px',
+                      minWidth: 'auto'
                     }}
                   >
                     Create Category
@@ -219,18 +221,17 @@ const CategoriesPage = () => {
                   size='small'
                   onClick={handleExport}
                   sx={{
-                    fontSize: '18px',
-                    fontWeight: '400',
-                    borderRadius: '8px',
-                    padding: '6px 12px'
+                    fontSize: '0.875rem',
+                    fontWeight: '500',
+                    borderRadius: '6px',
+                    padding: '4px 12px',
+                    height: '32px',
+                    minWidth: 'auto'
                   }}
                 >
                   Export
                 </Button>
-
-                {/* {isAuthorizedTo(SystemPermissions.UsersCreate) && ( */}
               </div>
-              {/* )} */}
             </div>
           </div>
         }

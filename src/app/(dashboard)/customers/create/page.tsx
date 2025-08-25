@@ -23,10 +23,10 @@ const CreateCustomerPage = () => {
     <Grid container spacing={2}>
       <Grid item xs={12}>
         <div className='mb-4'>
-          <div className='text-sm text-gray-600 mb-2'>
+          <div className='text-sm text-gray-600 mb-2 flex flex-wrap items-center gap-1'>
             <Link href='/customers' className='hover:text-blue-600 cursor-pointer'>Customers List</Link>
-            <span className='mx-2'>/</span>
-            <span>Add New Customer</span>
+            <span className='mx-1 md:mx-2'>/</span>
+            <span className='break-words'>Add New Customer</span>
           </div>
         </div>
       </Grid>

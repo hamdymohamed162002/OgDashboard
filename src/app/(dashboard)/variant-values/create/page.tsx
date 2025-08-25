@@ -24,10 +24,10 @@ const CreateVariantValuePage = () => {
     <Grid container spacing={2}>
       <Grid item xs={12}>
         <div className='mb-4'>
-          <div className='text-sm text-gray-600 mb-2'>
+          <div className='text-sm text-gray-600 mb-2 flex flex-wrap items-center gap-1'>
             <Link href='/variant-values' className='hover:text-blue-600 cursor-pointer'>Variant Values List</Link>
-            <span className='mx-2'>/</span>
-            <span>Create New Variant Value</span>
+            <span className='mx-1 md:mx-2'>/</span>
+            <span className='break-words'>Create New Variant Value</span>
           </div>
         </div>
       </Grid>

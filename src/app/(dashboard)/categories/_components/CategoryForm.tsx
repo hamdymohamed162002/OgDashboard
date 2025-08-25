@@ -162,10 +162,25 @@ console.log(errors)
 
   return (
     <>
+      <style jsx>{`
+        @media (max-width: 768px) {
+          .mobile-search-bar :global(.MuiInputBase-root) {
+            height: 32px !important;
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputLabel-root) {
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputBase-input) {
+            font-size: 0.75rem !important;
+            padding: 6px 8px !important;
+          }
+        }
+      `}</style>
       <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
-        <Grid container className='flex justify-between pb-2'>
-          <h3 className='text-2x  l font-semibold'>{initialData ? `Category ID #${initialData?.Id || ''}` : 'Create New Category'}</h3>
-          <div className='flex gap-2'>
+        <Grid container className='flex flex-col md:flex-row justify-between pb-2 gap-3'>
+          <h3 className='text-xl md:text-2xl font-semibold'>{initialData ? `Category ID #${initialData?.Id || ''}` : 'Create New Category'}</h3>
+          <div className='flex gap-2 flex-wrap'>
             <Button
               variant='outlined'
               color='secondary'
@@ -174,10 +189,35 @@ console.log(errors)
                 reset()
                 router.push('/categories')
               }}
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
             >
               Discard
             </Button>
-            <Button variant='contained' type='submit'>
+            <Button 
+              variant='contained' 
+              type='submit'
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
+            >
               {initialData ? 'Save' : 'Create'}
             </Button>
           </div>
@@ -185,8 +225,8 @@ console.log(errors)
         <CardContentContainer
           title='Company Information'
           headerContent={
-            <div className=' w-full  '>
-              <div className='flex items-center justify-between w-full  px-3 text-[#303336] text-lg font-medium'>
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
                 Category information
               </div>
             </div>
@@ -196,14 +236,14 @@ console.log(errors)
           mainContent={
             <>
               <Grid container spacing={3}>
-                <Grid item xs={6}>
+                <Grid item xs={12} md={6}>
                   <CustomTextField control={control} name='Name' label='Category Name (EN)' />
                 </Grid>
-                <Grid item xs={6}>
+                <Grid item xs={12} md={6}>
                   <CustomTextField control={control} name='NameForeign' label='Category Name (AR)' />
                 </Grid>
 
-                <Grid item xs={6}>
+                <Grid item xs={12} md={6}>
                   <CustomSwitch control={control} label='Category Activation Status' name='Status' color="success" />
                 </Grid>
               </Grid>
@@ -214,38 +254,45 @@ console.log(errors)
         <CardContentContainer
           title='Company Image'
           headerContent={
-            <div className=' w-full  '>
-              <div className='flex items-center justify-between w-full  px-3 text-[#303336] text-lg font-medium'>
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
                 Containers List
               </div>
 
-              <div className='flex items-center justify-between w-full  px-3 mt-4'>
-                <Grid item xs={4}>
+              <div className='flex flex-col md:flex-row items-start md:items-center justify-between w-full pl-6 mt-4 gap-3'>
+                <Grid item xs={12} md={6} sx={{ width: 'auto', minWidth: '200px' }}>
                   <CustomSearchBar
                     placeholder="Search"
                     value={searchCriteria.Data.searchText}
                     onChange={updateSearchText}
-                    fullWidth
                     size="small"
+                    className="mobile-search-bar"
                   />
                 </Grid>
-                <div className='flex items-center gap-2'>
+                <div className='flex items-center gap-2 flex-wrap w-full md:w-auto justify-start md:justify-end'>
                   {
-                    initialData?(
-                                             <Button
-                         variant='contained'
-                         color='primary'
-                         size='small'
-                         onClick={() => router.push('/containers/create')}
-                         sx={{
-                           fontSize: '18px',
-                           fontWeight: '400',
-                           borderRadius: '8px',
-                           padding: '6px 12px'
-                         }}
-                       >
-                         Add Container
-                       </Button>
+                    initialData ? (
+                      <Button
+                        variant='contained'
+                        color='primary'
+                        size='small'
+                        onClick={() => router.push('/containers/create')}
+                        sx={{
+                          fontSize: '0.875rem',
+                          fontWeight: '500',
+                          borderRadius: '6px',
+                          padding: '4px 12px',
+                          height: '32px',
+                          minWidth: 'auto',
+                          '@media (max-width: 768px)': {
+                            fontSize: '0.75rem',
+                            padding: '2px 8px',
+                            height: '28px'
+                          }
+                        }}
+                      >
+                        Add Container
+                      </Button>
                     ) : null
                   }
 
@@ -253,20 +300,23 @@ console.log(errors)
                     variant='outlined'
                     color='warning'
                     size='small'
-                    // onClick={handleExport}
                     sx={{
-                      fontSize: '18px',
-                      fontWeight: '400',
-                      borderRadius: '8px',
-                      padding: '6px 12px'
+                      fontSize: '0.875rem',
+                      fontWeight: '500',
+                      borderRadius: '6px',
+                      padding: '4px 12px',
+                      height: '32px',
+                      minWidth: 'auto',
+                      '@media (max-width: 768px)': {
+                        fontSize: '0.75rem',
+                        padding: '2px 8px',
+                        height: '28px'
+                      }
                     }}
                   >
                     Export
                   </Button>
-
-                  {/* {isAuthorizedTo(SystemPermissions.UsersCreate) && ( */}
                 </div>
-                {/* )} */}
               </div>
             </div>
           }
@@ -277,7 +327,7 @@ console.log(errors)
               columns={columns}
               checkboxSelection={initialData? false :true}
               pagination={true}
-              keepNonExistentRowsSelected={true} // ✅ This keeps selected rows across pages
+              keepNonExistentRowsSelected={true}
               rowSelectionModel={selectedContainers.map(container => container.Id)}
               onRowSelectionModelChange={rowSelectionModel => {
                 console.log('Row selection model changed:', rowSelectionModel)

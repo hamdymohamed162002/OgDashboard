@@ -174,54 +174,53 @@ const ContainersPage = () => {
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <Typography>Filter</Typography>
                 </AccordionSummary>
-                                 <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                   <Grid container spacing={2}>
-                     <Grid item xs={6}>
-                       <Autocomplete
-                         multiple
-                         options={categoriesResponse?.Data || []}
-                         getOptionLabel={option => option.Name}
-                         onChange={(event, value) =>
-                           updateSearchCriteria(
-                             'CategoryIds',
-                             value.map(item => item.Id)
-                           )
-                         }
-                         renderInput={params => <TextField {...params} label='Category' variant='outlined' fullWidth />}
-                         isOptionEqualToValue={(option, value) => option.Id === value.Id}
-                         value={
-                           searchCriteria.Data.CategoryIds.map(
-                             id => categoriesResponse?.Data.find((item: any) => item.Id === id)
-                           ) || []
-                         }
-                       />
-                     </Grid>
-                   </Grid>
-                   <Grid container spacing={2}>
-                     <Grid item xs={6}>
-                       <TextField
-                         select
-                         fullWidth
-                         label='Status'
-                         onChange={(event) => {
-                           updateSearchCriteria('Status', event.target.value)
-                         }}
-                       >
-                         <MenuItem value=''>All</MenuItem>
-                         {StatusType.map(type => (
-                           <MenuItem key={type.id} value={type.id}>
-                             {type.name}
-                           </MenuItem>
-                         ))}
-                       </TextField>
-                     </Grid>
-                   </Grid>
-                 </AccordionDetails>
+                <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <Grid container spacing={1.5}>
+                    <Grid item xs={12} sm={6}>
+                      <Autocomplete
+                        multiple
+                        options={categoriesResponse?.Data || []}
+                        getOptionLabel={option => option.Name}
+                        onChange={(event, value) =>
+                          updateSearchCriteria(
+                            'CategoryIds',
+                            value.map(item => item.Id)
+                          )
+                        }
+                        renderInput={params => <TextField {...params} label='Category' variant='outlined' fullWidth />}
+                        isOptionEqualToValue={(option, value) => option.Id === value.Id}
+                        value={
+                          searchCriteria.Data.CategoryIds.map(
+                            id => categoriesResponse?.Data.find((item: any) => item.Id === id)
+                          ) || []
+                        }
+                      />
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <TextField
+                        select
+                        fullWidth
+                        label='Status'
+                        value={searchCriteria.Data.Status || ''}
+                        onChange={(event) => {
+                          updateSearchCriteria('Status', event.target.value === '' ? null : Number(event.target.value))
+                        }}
+                      >
+                        <MenuItem value=''>All</MenuItem>
+                        {StatusType.map(type => (
+                          <MenuItem key={type.id} value={type.id}>
+                            {type.name}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    </Grid>
+                  </Grid>
+                </AccordionDetails>
               </Accordion>
             </div>
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
-            <div className='flex items-center justify-between w-full  px-3 mt-4'>
-              <Grid item xs={4}>
+            <div className='flex flex-col md:flex-row items-start md:items-center justify-between w-full px-3 mt-4 gap-3'>
+              <Grid item xs={12} md={4} sx={{ width: '100%' }}>
                 <CustomSearchBar
                   placeholder="Search"
                   value={searchCriteria.Data.searchText}
@@ -230,17 +229,19 @@ const ContainersPage = () => {
                   size="small"
                 />
               </Grid>
-              <div className='flex items-center gap-2'>
+              <div className='flex items-center gap-2 flex-wrap w-full md:w-auto justify-start md:justify-end'>
                 <Link href='/containers/create'>
                   <Button
                     variant='contained'
                     color='primary'
                     size='small'
                     sx={{
-                      fontSize: '18px',
-                      fontWeight: '400',
-                      borderRadius: '8px',
-                      padding: '6px 16px'
+                      fontSize: '0.875rem',
+                      fontWeight: '500',
+                      borderRadius: '6px',
+                      padding: '4px 12px',
+                      height: '32px',
+                      minWidth: 'auto'
                     }}
                   >
                     Create New Container
@@ -252,18 +253,17 @@ const ContainersPage = () => {
                   size='small'
                   onClick={handleExport}
                   sx={{
-                    fontSize: '18px',
-                    fontWeight: '400',
-                    borderRadius: '8px',
-                    padding: '6px 12px'
+                    fontSize: '0.875rem',
+                    fontWeight: '500',
+                    borderRadius: '6px',
+                    padding: '4px 12px',
+                    height: '32px',
+                    minWidth: 'auto'
                   }}
                 >
                   Export
                 </Button>
-
-                {/* {isAuthorizedTo(SystemPermissions.UsersCreate) && ( */}
               </div>
-              {/* )} */}
             </div>
           </div>
         }

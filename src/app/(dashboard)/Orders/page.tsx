@@ -304,129 +304,95 @@ const OrdersPage = () => {
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <Typography>Filter</Typography>
                 </AccordionSummary>
-                <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <Grid container spacing={2}>
-
-
-                       <Grid item xs={4}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Payment Method '
-                      // value={searchCriteria.data.paymentMethodId}
-                      onChange={e => {}}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
+                <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <Grid container spacing={1.5}>
+                    <Grid item xs={12} sm={4}>
+                      <TextField
+                        select
+                        fullWidth
+                        label='Payment Method '
+                        // value={searchCriteria.data.paymentMethodId}
+                        onChange={e => {}}
+                      >
+                        <MenuItem value=''>All</MenuItem>
+                        {PaymentTypes.map(type => (
+                          <MenuItem key={type.id} value={type.id}>
+                            {type.name}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    </Grid>
+                    <Grid item xs={12} sm={4}>
+                      <TextField
+                        select
+                        fullWidth
+                        label='Amount Range '
+                        // value={searchCriteria.data.paymentMethodId}
+                        onChange={e => {}}
+                      >
+                        <MenuItem value=''>All</MenuItem>
+                        {PaymentTypes.map(type => (
+                          <MenuItem key={type.id} value={type.id}>
+                            {type.name}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    </Grid>
+                    <Grid item xs={12} sm={4}>
+                      <TextField
+                        select
+                        fullWidth
+                        label='Date Range '
+                        // value={searchCriteria.data.paymentMethodId}
+                        onChange={e => {}}
+                      >
+                        <MenuItem value=''>All</MenuItem>
+                        {PaymentTypes.map(type => (
+                          <MenuItem key={type.id} value={type.id}>
+                            {type.name}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    </Grid>
+                    <Grid item xs={12} sm={4}>
+                      <TextField
+                        select
+                        fullWidth
+                        label='Status'
+                        // value={searchCriteria.data.paymentMethodId}
+                        onChange={e => {}}
+                      >
+                        <MenuItem value=''>All</MenuItem>
+                        {PaymentTypes.map(type => (
+                          <MenuItem key={type.id} value={type.id}>
+                            {type.name}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    </Grid>
+                    <Grid item xs={12} sm={4}>
+                      <TextField
+                        select
+                        fullWidth
+                        label='Block'
+                        // value={searchCriteria.data.paymentMethodId}
+                        onChange={e => {}}
+                      >
+                        <MenuItem value=''>All</MenuItem>
+                        {PaymentTypes.map(type => (
+                          <MenuItem key={type.id} value={type.id}>
+                            {type.name}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    </Grid>
                   </Grid>
-                    <Grid item xs={4}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Amount Range '
-                      // value={searchCriteria.data.paymentMethodId}
-                      onChange={e => {}}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  </Grid>
-                         <Grid item xs={4}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Date Range '
-                      // value={searchCriteria.data.paymentMethodId}
-                      onChange={e => {}}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  </Grid>
-                    <Grid item xs={4}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Status'
-                      // value={searchCriteria.data.paymentMethodId}
-                      onChange={e => {}}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  </Grid>
-                         <Grid item xs={4}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Governorate '
-                      // value={searchCriteria.data.paymentMethodId}
-                      onChange={e => {}}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  </Grid>
-                    <Grid item xs={4}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Area'
-                      // value={searchCriteria.data.paymentMethodId}
-                      onChange={e => {}}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  </Grid>
-                      <Grid item xs={12}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Block'
-                      // value={searchCriteria.data.paymentMethodId}
-                      onChange={e => {}}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  </Grid>
-            </Grid>
                 </AccordionDetails>
               </Accordion>
             </div>
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
-            <div className='flex items-center justify-between w-full  px-3 mt-4'>
-              <Grid item xs={4}>
+            <div className='flex flex-col md:flex-row items-start md:items-center justify-between w-full px-3 mt-4 gap-3'>
+              <Grid item xs={12} md={4} sx={{ width: '100%' }}>
                 <CustomSearchBar
                   placeholder="Search"
                   value={searchCriteria.data.searchText}
@@ -435,26 +401,24 @@ const OrdersPage = () => {
                   size="small"
                 />
               </Grid>
-              <div className='flex items-center gap-2'>
-
+              <div className='flex items-center gap-2 flex-wrap w-full md:w-auto justify-start md:justify-end'>
                 <Button
                   variant='outlined'
                   color='warning'
                   size='small'
                   onClick={handleExport}
                   sx={{
-                    fontSize: '18px',
-                    fontWeight: '400',
-                    borderRadius: '8px',
-                    padding: '6px 12px'
+                    fontSize: '0.875rem',
+                    fontWeight: '500',
+                    borderRadius: '6px',
+                    padding: '4px 12px',
+                    height: '32px',
+                    minWidth: 'auto'
                   }}
                 >
                   Export
                 </Button>
-
-                {/* {isAuthorizedTo(SystemPermissions.UsersCreate) && ( */}
               </div>
-              {/* )} */}
             </div>
           </div>
         }
