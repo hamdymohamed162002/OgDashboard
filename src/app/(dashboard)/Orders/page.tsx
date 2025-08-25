@@ -244,28 +244,24 @@ const OrdersPage = () => {
         />
       )
     },
-    // {
-    //   field: 'actions',
-    //   headerName: 'ACTION',
-    //   flex: 1,
-    //   renderCell: (params: any) => (
-    //     <Stack direction={'row'} gap={2}>
-    //       {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
+     {
+       field: 'actions',
+       headerName: 'ACTION',
+       flex: 1,
+       renderCell: (params: any) => (
+         <Stack direction={'row'} gap={2}>
+           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
 
-    //       {/* )} */}
-    //       <Link href={`/Orders/${params.row?.id}/show`}>
-    //         <Tooltip title='Show'>
-    //           <VisibilityOutlinedIcon color='info' className='cursor-pointer' />
-    //         </Tooltip>
-    //       </Link>
-    //       <Link href={`/Orders/${params.row?.id}`}>
-    //         <Tooltip title='Edit'>
-    //           <EditIcon className='cursor-pointer' color='warning' />
-    //         </Tooltip>
-    //       </Link>
-    //     </Stack>
-    //   )
-    // }
+           {/* )} */}
+           <Link href={`/orders/${params.row?.Id}`}>
+             <Tooltip title='Show'>
+               <VisibilityOutlinedIcon color='info' className='cursor-pointer' />
+             </Tooltip>
+           </Link>
+
+         </Stack>
+       )
+     }
   ]
 
   const handleExport = async () => {
