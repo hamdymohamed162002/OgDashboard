@@ -36,13 +36,8 @@ import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
 import CustomSearchBar from '@/@core/components/CustomInputs/CustomSearchBar'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 const StatusType = [
-  { name: 'Inactive', id: 0 },
+  { name: 'inActive', id: 0 },
   { name: 'Active', id: 1 }
-]
-
-const VariantTypes = [
-  { name: 'Dropdown List', id: 4 },
-  { name: 'Color Swatch', id: 5 }
 ]
 const VariantValuesPage = () => {
   const { isAuthorizedTo } = useAuthorization()
@@ -76,6 +71,9 @@ const VariantValuesPage = () => {
         if (!variantType) return 'N/A';
         
         switch (variantType) {
+          case 1: return 'Radio Buttons';
+          case 2: return 'Button With Icon';
+          case 3: return 'Button';
           case 4: return 'Dropdown List';
           case 5: return 'Color Swatch';
           default: return `Unknown (${variantType})`;
@@ -109,9 +107,6 @@ const VariantValuesPage = () => {
   const [searchCriteria, setSearchCriteria] = useState({
     Data: {
       searchText: '',
-      Variant: {
-        Type: null
-      },
       Status: null
     },
     pageIndex: 0,
@@ -120,55 +115,28 @@ const VariantValuesPage = () => {
   const {
     data: response,
     isLoading,
-    mutate,
-    error
+    mutate
   } = useSWR(apiConfigs.routes.VariantValues.filter, url => fetcher.post(url, searchCriteria))
-
-  useEffect(() => {
-    if (error) {
-      console.error('API Error:', error)
-    }
-    if (response) {
-      console.log('API Response:', response)
-    }
-  }, [response, error])
 
     const updateSearchText = (text: string) => {
     if (text === searchCriteria.Data.searchText) return
     setSearchCriteria(prev => ({ ...prev, Data: { ...prev.Data, searchText: text }, pageIndex: 0 }))
   }
  const updateSearchCriteria = (field: string, value: any) => {
-    setSearchCriteria(prev => {
-      if (field === 'Variant.Type') {
-        return {
-          ...prev,
-          Data: {
-            ...prev.Data,
-            Variant: {
-              ...prev.Data.Variant,
-              Type: value
-            }
-          },
-          pageIndex: 0
-        }
-      }
-      
-      return {
-        ...prev,
-        Data: {
-          ...prev.Data,
-          [field]: value
-        },
-        pageIndex: 0
-      }
-    })
+    setSearchCriteria(prev => ({
+      ...prev,
+      Data: {
+        ...prev.Data,
+        [field]: value
+      },
+      pageIndex: 0
+    }))
   }
   const tableData = useMemo(() => {
     return response?.Data || []
   }, [response, isAuthorizedTo])
 
   useEffect(() => {
-    console.log('Search criteria changed:', searchCriteria)
     mutate()
   }, [searchCriteria])
 
@@ -224,51 +192,33 @@ const VariantValuesPage = () => {
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <Typography>Filter</Typography>
                 </AccordionSummary>
-                <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-               <Grid container spacing={2}>
-                 <Grid item xs={6}>
-                   <TextField
-                     select
-                     fullWidth
-                     label='Type'
-                     value={searchCriteria.Data.Variant.Type || ''}
-                     onChange={(event) => {
-                       updateSearchCriteria('Variant.Type', event.target.value === '' ? null : Number(event.target.value))
-                     }}
-                   >
-                     <MenuItem value=''>All</MenuItem>
-                     {VariantTypes.map(type => (
-                       <MenuItem key={type.id} value={type.id}>
-                         {type.name}
-                       </MenuItem>
-                     ))}
-                   </TextField>
-                 </Grid>
-                 <Grid item xs={6}>
-                   <TextField
-                     select
-                     fullWidth
-                     label='Status'
-                     value={searchCriteria.Data.Status || ''}
-                     onChange={(event) => {
-                       updateSearchCriteria('Status', event.target.value === '' ? null : Number(event.target.value))
-                     }}
-                   >
-                     <MenuItem value=''>All</MenuItem>
-                     {StatusType.map(type => (
-                       <MenuItem key={type.id} value={type.id}>
-                         {type.name}
-                       </MenuItem>
-                     ))}
-                   </TextField>
-                 </Grid>
-               </Grid>
+                <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <Grid container spacing={1.5}>
+                    <Grid item xs={12} sm={6}>
+                      <TextField
+                        select
+                        fullWidth
+                        label='Status'
+                        value={searchCriteria.Data.Status || ''}
+                        onChange={(event) => {
+                          updateSearchCriteria('Status', event.target.value === '' ? null : Number(event.target.value))
+                        }}
+                      >
+                        <MenuItem value=''>All</MenuItem>
+                        {StatusType.map(type => (
+                          <MenuItem key={type.id} value={type.id}>
+                            {type.name}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    </Grid>
+                  </Grid>
                 </AccordionDetails>
               </Accordion>
             </div>
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
-            <div className='flex items-center justify-between w-full  px-3 mt-4'>
-              <Grid item xs={4}>
+            <div className='flex flex-col md:flex-row items-start md:items-center justify-between w-full px-3 mt-4 gap-3'>
+              <Grid item xs={12} md={4} sx={{ width: '100%' }}>
                 <CustomSearchBar
                   placeholder="Search"
                   value={searchCriteria.Data.searchText}
@@ -277,17 +227,19 @@ const VariantValuesPage = () => {
                   size="small"
                 />
               </Grid>
-              <div className='flex items-center gap-2'>
+              <div className='flex items-center gap-2 flex-wrap w-full md:w-auto justify-start md:justify-end'>
                 <Link href='/variant-values/create'>
                   <Button
                     variant='contained'
                     color='primary'
                     size='small'
                     sx={{
-                      fontSize: '18px',
-                      fontWeight: '400',
-                      borderRadius: '8px',
-                      padding: '6px 16px'
+                      fontSize: '0.875rem',
+                      fontWeight: '500',
+                      borderRadius: '6px',
+                      padding: '4px 12px',
+                      height: '32px',
+                      minWidth: 'auto'
                     }}
                   >
              Create Variant Value
@@ -299,18 +251,17 @@ const VariantValuesPage = () => {
                   size='small'
                   onClick={handleExport}
                   sx={{
-                    fontSize: '18px',
-                    fontWeight: '400',
-                    borderRadius: '8px',
-                    padding: '6px 12px'
+                    fontSize: '0.875rem',
+                    fontWeight: '500',
+                    borderRadius: '6px',
+                    padding: '4px 12px',
+                    height: '32px',
+                    minWidth: 'auto'
                   }}
                 >
                   Export
                 </Button>
-
-                {/* {isAuthorizedTo(SystemPermissions.UsersCreate) && ( */}
               </div>
-              {/* )} */}
             </div>
           </div>
         }

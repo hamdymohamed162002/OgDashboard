@@ -169,10 +169,25 @@ const VariantTypeForm = ({ initialData, onSubmit }: { initialData?: any; onSubmi
   ]
   return (
     <>
+      <style jsx>{`
+        @media (max-width: 768px) {
+          .mobile-search-bar :global(.MuiInputBase-root) {
+            height: 32px !important;
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputLabel-root) {
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputBase-input) {
+            font-size: 0.75rem !important;
+            padding: 6px 8px !important;
+          }
+        }
+      `}</style>
       <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
-        <Grid container className='flex justify-between pb-2'>
-          <h3 className='text-2x  l font-semibold'>{initialData ? `Variant Type ID #${initialData?.Id || ''}` : 'Create New Variant Type'}</h3>
-          <div className='flex gap-2'>
+        <Grid container className='flex flex-col md:flex-row justify-between pb-2 gap-3'>
+          <h3 className='text-xl md:text-2xl font-semibold'>{initialData ? `Variant Type ID #${initialData?.Id || ''}` : 'Create New Variant Type'}</h3>
+          <div className='flex gap-2 flex-wrap'>
             <Button
               variant='outlined'
               color='secondary'
@@ -181,19 +196,44 @@ const VariantTypeForm = ({ initialData, onSubmit }: { initialData?: any; onSubmi
                 reset()
                 router.push('/variant-types')
               }}
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
             >
               Discard
             </Button>
-            <Button variant='contained' type='submit'>
-            {initialData ? 'Save' : 'Create'}
+            <Button 
+              variant='contained' 
+              type='submit'
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
+            >
+              {initialData ? 'Save' : 'Create'}
             </Button>
           </div>
         </Grid>
         <CardContentContainer
           title='Company Information'
           headerContent={
-            <div className=' w-full  '>
-              <div className='flex items-center justify-between w-full  px-3 text-[#303336] text-lg font-medium'>
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
                 Variant Type Information
               </div>
             </div>
@@ -203,10 +243,10 @@ const VariantTypeForm = ({ initialData, onSubmit }: { initialData?: any; onSubmi
           mainContent={
             <>
               <Grid container spacing={3}>
-                <Grid item xs={6}>
+                <Grid item xs={12} md={6}>
                   <CustomTextField control={control} name='Name' label='Variant Name (En)' />
                 </Grid>
-                <Grid item xs={6}>
+                <Grid item xs={12} md={6}>
                   <CustomTextField control={control} name='NameForeign' label='Variant Name (AR)' />
                 </Grid>
                 <Grid item xs={12}>
@@ -219,31 +259,38 @@ const VariantTypeForm = ({ initialData, onSubmit }: { initialData?: any; onSubmi
 
         <CardContentContainer
           title='Category Image'
+          headerContent={
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Variant Type Selection
+              </div>
+            </div>
+          }
           mainContent={
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4   mt-6'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6'>
               {uiOptions.map(option => (
                 <div
                   key={option.id}
-                  className={`relative border rounded-md p-4 cursor-pointer transition-all  ${
+                  className={`relative border rounded-md p-4 cursor-pointer transition-all ${
                     selectedId === option.type ? 'border-[#0071BA]' : 'border-[#C9CCCF]'
                   }`}
                   onClick={() => setSelectedId(option.type)}
                 >
                   <div className='flex items-start'>
-                                         <div className='mt-3 mr-3 w-9 h-9 flex items-center justify-center'>
-                       <div className='w-6 h-6 rounded-full border-2 border-[rgba(46,38,61,0.7)] flex items-center justify-center'>
-                         {selectedId === option.type && (
-                           <div className='w-3 h-3 rounded-full bg-[#0071BA]'></div>
-                         )}
-                       </div>
-                     </div>
+                    <div className='mt-3 mr-3 w-9 h-9 flex items-center justify-center'>
+                      <div className='w-6 h-6 rounded-full border-2 border-[rgba(46,38,61,0.7)] flex items-center justify-center'>
+                        {selectedId === option.type && (
+                          <div className='w-3 h-3 rounded-full bg-[#0071BA]'></div>
+                        )}
+                      </div>
+                    </div>
                     <div>
                       <div className='font-medium text-base text-[#303336]'>{option.title}</div>
                       <div className='text-sm text-[#60656C]'>{option.description}</div>
                       {option.content}
                     </div>
                   </div>
-                                 </div>
+                </div>
               ))}
             </div>
           }

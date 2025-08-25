@@ -98,32 +98,72 @@ const VariantValueForm = ({ initialData, onSubmit }: { initialData?: any; onSubm
 
   return (
     <>
+      <style jsx>{`
+        @media (max-width: 768px) {
+          .mobile-search-bar :global(.MuiInputBase-root) {
+            height: 32px !important;
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputLabel-root) {
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputBase-input) {
+            font-size: 0.75rem !important;
+            padding: 6px 8px !important;
+          }
+        }
+      `}</style>
       <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
-                 <Grid container className='flex justify-between pb-2'>
-           <h3 className='text-2x  l font-semibold'>{initialData ? `Variant Value ID #${initialData?.Id || ''}` : 'Create New Variant Value'}</h3>
-           <div className='flex gap-2'>
-             <Button 
-               variant='outlined' 
-               color='secondary' 
-               type='button'
-               onClick={() => {
-                 reset()
-                 router.push('/variant-values')
-               }}
-             >
-               Discard
-             </Button>
-             <Button variant='contained' type='submit'>
-               {initialData ? 'Save' : 'Create'}
-             </Button>
-           </div>
-         </Grid>
+        <Grid container className='flex flex-col md:flex-row justify-between pb-2 gap-3'>
+          <h3 className='text-xl md:text-2xl font-semibold'>{initialData ? `Variant Value ID #${initialData?.Id || ''}` : 'Create New Variant Value'}</h3>
+          <div className='flex gap-2 flex-wrap'>
+            <Button 
+              variant='outlined' 
+              color='secondary' 
+              type='button'
+              onClick={() => {
+                reset()
+                router.push('/variant-values')
+              }}
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
+            >
+              Discard
+            </Button>
+            <Button 
+              variant='contained' 
+              type='submit'
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
+            >
+              {initialData ? 'Save' : 'Create'}
+            </Button>
+          </div>
+        </Grid>
         <CardContentContainer
           title='Company Information'
           headerContent={
-            <div className=' w-full  '>
-              <div className='flex items-center justify-between w-full  px-3 text-[#303336] text-lg font-medium'>
-                Variant information
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Variant Information
               </div>
             </div>
           }
@@ -132,58 +172,55 @@ const VariantValueForm = ({ initialData, onSubmit }: { initialData?: any; onSubm
           mainContent={
             <>
               <Grid container spacing={3}>
-
                 <Grid item xs={12}>
                   <TextField
                     select
                     fullWidth
                     label='Variants Type'
-                    // value={searchCriteria.data.paymentMethodId}
                     value={watch('VariantId')}
                     onChange={e => {
-                      setValue('VariantId',e.target.value)
+                      setValue('VariantId', e.target.value)
                     }}
                   >
-
-                                         <MenuItem value=''>Select Variant Type</MenuItem>
-                     {response?.Data?.map((type: any) => {
-                       // Map the Type enum to readable names
-                       let typeDisplayName = type.Name;
-                       if (type.Type) {
-                         switch (type.Type) {
-                           case 1: typeDisplayName = `${type.Name} (Radio Buttons)`; break;
-                           case 2: typeDisplayName = `${type.Name} (Button With Icon)`; break;
-                           case 3: typeDisplayName = `${type.Name} (Button)`; break;
-                           case 4: typeDisplayName = `${type.Name} (Dropdown List)`; break;
-                           case 5: typeDisplayName = `${type.Name} (Color Swatch)`; break;
-                           default: typeDisplayName = `${type.Name} (Type ${type.Type})`;
-                         }
-                       }
-                       return (
-                         <MenuItem key={type.Id} value={type.Id}>
-                           {typeDisplayName}
-                         </MenuItem>
-                       );
-                     })}
+                    <MenuItem value=''>Select Variant Type</MenuItem>
+                    {response?.Data?.map((type: any) => {
+                      // Map the Type enum to readable names
+                      let typeDisplayName = type.Name;
+                      if (type.Type) {
+                        switch (type.Type) {
+                          case 1: typeDisplayName = `${type.Name} (Radio Buttons)`; break;
+                          case 2: typeDisplayName = `${type.Name} (Button With Icon)`; break;
+                          case 3: typeDisplayName = `${type.Name} (Button)`; break;
+                          case 4: typeDisplayName = `${type.Name} (Dropdown List)`; break;
+                          case 5: typeDisplayName = `${type.Name} (Color Swatch)`; break;
+                          default: typeDisplayName = `${type.Name} (Type ${type.Type})`;
+                        }
+                      }
+                      return (
+                        <MenuItem key={type.Id} value={type.Id}>
+                          {typeDisplayName}
+                        </MenuItem>
+                      );
+                    })}
                   </TextField>
                 </Grid>
 
-                <Grid item xs={6}>
+                <Grid item xs={12} md={6}>
                   <CustomTextField control={control} name='Name' label='Variant Value Name (EN)' />
                 </Grid>
-  <Grid item xs={6}>
-                  <CustomTextField control={control} name='NameForeign' label='Variant Value Name (Ar)' />
+                <Grid item xs={12} md={6}>
+                  <CustomTextField control={control} name='NameForeign' label='Variant Value Name (AR)' />
                 </Grid>
-                    <Grid item xs={12}>
-                           <CustomTextField
-                                  control={control}
-                                  label='EN Description'
-                                  name='descriptionForeign'
-                                  multiline
-                                  rows={5}
-                                />
-                                </Grid>
-                                                 <Grid item xs={6}>
+                <Grid item xs={12}>
+                  <CustomTextField
+                    control={control}
+                    label='EN Description'
+                    name='descriptionForeign'
+                    multiline
+                    rows={5}
+                  />
+                </Grid>
+                <Grid item xs={12} md={6}>
                   <FormControlLabel
                     control={
                       <Checkbox
@@ -203,12 +240,17 @@ const VariantValueForm = ({ initialData, onSubmit }: { initialData?: any; onSubm
           }
         />
 
-
-
-                     <CardContentContainer
-                   title='Variant Value Image'
-                   mainContent={<CustomFileInput control={control} name='Image' initialValue={initialData?.Image} />}
-                 />
+        <CardContentContainer
+          title='Variant Value Image'
+          headerContent={
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Variant Value Image
+              </div>
+            </div>
+          }
+          mainContent={<CustomFileInput control={control} name='Image' initialValue={initialData?.Image} />}
+        />
       </form>
     </>
   )

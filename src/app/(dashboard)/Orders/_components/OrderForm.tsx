@@ -284,10 +284,25 @@ const uiOptions = [
 ]
   return (
     <>
+      <style jsx>{`
+        @media (max-width: 768px) {
+          .mobile-search-bar :global(.MuiInputBase-root) {
+            height: 32px !important;
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputLabel-root) {
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputBase-input) {
+            font-size: 0.75rem !important;
+            padding: 6px 8px !important;
+          }
+        }
+      `}</style>
       <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
-        <Grid container className='flex justify-between pb-2'>
-          <h3 className='text-2x  l font-semibold'>Create New Product</h3>
-          <div className='flex gap-2'>
+        <Grid container className='flex flex-col md:flex-row justify-between pb-2 gap-3'>
+          <h3 className='text-xl md:text-2xl font-semibold'>Create New Order</h3>
+          <div className='flex gap-2 flex-wrap'>
             <Button 
               variant='outlined' 
               color='secondary' 
@@ -296,10 +311,35 @@ const uiOptions = [
                 reset()
                 router.push('/orders')
               }}
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
             >
               Discard
             </Button>
-            <Button variant='contained' type='submit'>
+            <Button 
+              variant='contained' 
+              type='submit'
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
+            >
               Create
             </Button>
           </div>
@@ -307,9 +347,9 @@ const uiOptions = [
         <CardContentContainer
           title='Company Information'
           headerContent={
-            <div className=' w-full  '>
-              <div className='flex items-center justify-between w-full  px-3 text-[#303336] text-lg font-medium'>
-      Variant Type Information
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Order Information
               </div>
             </div>
           }
@@ -318,53 +358,58 @@ const uiOptions = [
           mainContent={
             <>
               <Grid container spacing={3}>
-
-
-
-                <Grid item xs={6}>
-                  <CustomTextField control={control} name='nameForeign' label='Variant Name (AR)' />
+                <Grid item xs={12} md={6}>
+                  <CustomTextField control={control} name='name' label='Order Name (EN)' />
                 </Grid>
- <Grid item xs={6}>
-                  <CustomTextField control={control} name='nameForeign' label='Variant Name (AR)' />
+                <Grid item xs={12} md={6}>
+                  <CustomTextField control={control} name='nameForeign' label='Order Name (AR)' />
                 </Grid>
                 <Grid item xs={12}>
-                  <CustomSwitch control={control} label='Variant Activation Status' name='status' color="success" />
+                  <CustomSwitch control={control} label='Order Activation Status' name='status' color="success" />
                 </Grid>
               </Grid>
             </>
           }
         />
 
-
-          <CardContentContainer
-                  title='Category Image'
-                  mainContent={ <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4   mt-6">
-      {uiOptions.map(option => (
-        <label
-          key={option.id}
-          className={`relative border rounded-md p-4 cursor-pointer transition-all  ${
-            selectedId === option.id ? 'border-[#0071BA]' : 'border-[#C9CCCF]'
-          }`}
-          onClick={() => setSelectedId(option.id)}
-        >
-          <div className="flex items-start">
-            <input
-              type="radio"
-              name="uiOption"
-              checked={selectedId === option.id}
-              onChange={() => setSelectedId(option.id)}
-              className="mt-3 mr-3 w-6 h-6 accent-[#0071BA]"
-            />
-            <div>
-              <div className="font-medium text-base text-[#303336]">{option.title}</div>
-              <div className="text-sm text-[#60656C]">{option.description}</div>
-              {option.content}
+        <CardContentContainer
+          title='Category Image'
+          headerContent={
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Order Type Selection
+              </div>
             </div>
-          </div>
-        </label>
-      ))}
-    </div>}
-                />
+          }
+          mainContent={
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+              {uiOptions.map(option => (
+                <label
+                  key={option.id}
+                  className={`relative border rounded-md p-4 cursor-pointer transition-all ${
+                    selectedId === option.id ? 'border-[#0071BA]' : 'border-[#C9CCCF]'
+                  }`}
+                  onClick={() => setSelectedId(option.id)}
+                >
+                  <div className="flex items-start">
+                    <input
+                      type="radio"
+                      name="uiOption"
+                      checked={selectedId === option.id}
+                      onChange={() => setSelectedId(option.id)}
+                      className="mt-3 mr-3 w-6 h-6 accent-[#0071BA]"
+                    />
+                    <div>
+                      <div className="font-medium text-base text-[#303336]">{option.title}</div>
+                      <div className="text-sm text-[#60656C]">{option.description}</div>
+                      {option.content}
+                    </div>
+                  </div>
+                </label>
+              ))}
+            </div>
+          }
+        />
       </form>
     </>
   )

@@ -2,6 +2,7 @@
 
 import CustomTextField from '@/@core/components/CustomInputs/CustomTextField'
 import CustomFileInput from '@/@core/components/CustomInputs/CustomFileInput'
+import CardContentContainer from '@/@core/components/mui/CardContentContainer'
 import { Button, Grid, MenuItem, TextField } from '@mui/material'
 import Link from 'next/link'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -212,266 +213,376 @@ const StoreForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (da
   }
 
   return (
-    <form onSubmit={handleSubmit(submit)} className='space-y-6' autoComplete='off'>
-      {/* Title and Buttons */}
-      <Grid container className='flex justify-between items-center pb-6'>
-        <h3 className='text-2xl font-semibold text-[#303336]'>
-          {initialData ? `Store ID #${initialData?.Id || ''}` : 'Add New Store'}
-        </h3>
-        <div className='flex gap-3'>
-          <Button 
-            variant='outlined' 
-            color='secondary' 
-            type='button' 
-            size='large'
-            onClick={() => {
-              reset()
-              router.push('/stores')
-            }}
-          >
-            Discard
-          </Button>
-          <Button variant='contained' type='submit' size='large'>
-            {initialData ? 'Save' : 'Create'}
-          </Button>
-        </div>
-      </Grid>
+    <>
+      <style jsx>{`
+        @media (max-width: 768px) {
+          .mobile-search-bar :global(.MuiInputBase-root) {
+            height: 32px !important;
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputLabel-root) {
+            font-size: 0.75rem !important;
+          }
+          .mobile-search-bar :global(.MuiInputBase-input) {
+            font-size: 0.75rem !important;
+            padding: 6px 8px !important;
+          }
+        }
+      `}</style>
+      <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
+        {/* Title and Buttons */}
+        <Grid container className='flex flex-col md:flex-row justify-between items-start md:items-center pb-2 gap-3'>
+          <h3 className='text-xl md:text-2xl font-semibold text-[#303336]'>
+            {initialData ? `Store ID #${initialData?.Id || ''}` : 'Add New Store'}
+          </h3>
+          <div className='flex gap-3 flex-wrap'>
+            <Button 
+              variant='outlined' 
+              color='secondary' 
+              type='button' 
+              size='small'
+              onClick={() => {
+                reset()
+                router.push('/stores')
+              }}
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
+            >
+              Discard
+            </Button>
+            <Button 
+              variant='contained' 
+              type='submit' 
+              size='small'
+              sx={{
+                fontSize: '0.875rem',
+                padding: '4px 12px',
+                height: '32px',
+                '@media (max-width: 768px)': {
+                  fontSize: '0.75rem',
+                  padding: '2px 8px',
+                  height: '28px'
+                }
+              }}
+            >
+              {initialData ? 'Save' : 'Create'}
+            </Button>
+          </div>
+        </Grid>
 
-      <div className='bg-white border border-gray-200 rounded-lg p-6'>
-        <div className='mb-6'>
-          <h3 className='text-lg font-medium text-[#303336] mb-4'>Store Information</h3>
-          <Grid container spacing={4}>
-            <Grid item xs={6}>
-              <CustomTextField control={control} name='Name' label='Store Name (En)' />
+        <CardContentContainer
+          title='Store Information'
+          headerContent={
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Store Information
+              </div>
+            </div>
+          }
+          mainContent={
+            <Grid container spacing={3}>
+              <Grid item xs={12} md={6}>
+                <CustomTextField control={control} name='Name' label='Store Name (En)' />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <CustomTextField control={control} name='NameForeign' label='Store Name (AR)' />
+              </Grid>
+              <Grid item xs={12}>
+                <CustomTextField control={control} name='StoreLink' label='Store Link' />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <CustomSwitch control={control} label='Store Status' name='Status' color="success" />
+              </Grid>
             </Grid>
-            <Grid item xs={6}>
-              <CustomTextField control={control} name='NameForeign' label='Store Name (AR)' />
-            </Grid>
-            <Grid item xs={12}>
-              <CustomTextField control={control} name='StoreLink' label='Store Link' />
-            </Grid>
-            <Grid item xs={6}>
-              <CustomSwitch control={control} label='Store Status' name='Status' color="success" />
-            </Grid>
-          </Grid>
-        </div>
-      </div>
+          }
+        />
 
-      <div className='bg-white border border-gray-200 rounded-lg p-6'>
-        <div className='mb-6'>
-          <h3 className='text-lg font-medium text-[#303336] mb-4'>Contact Details</h3>
-          <Grid container spacing={4}>
-            <Grid item xs={6}>
-              <CustomTextField control={control} name='FirstName' label='First Name' />
+        <CardContentContainer
+          title='Contact Details'
+          headerContent={
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Contact Details
+              </div>
+            </div>
+          }
+          mainContent={
+            <Grid container spacing={3}>
+              <Grid item xs={12} md={6}>
+                <CustomTextField control={control} name='FirstName' label='First Name' />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <CustomTextField control={control} name='LastName' label='Last Name' />
+              </Grid>
+              <Grid item xs={12} md={3}>
+                <CustomCountrySelect
+                  defaultValue={(watch('PhoneExt') as any) || null}
+                  value={(watch('PhoneExt') as any) || null}
+                  options={countries as any}
+                  control={control}
+                  label='Country Code'
+                  name='PhoneExt'
+                />
+              </Grid>
+              <Grid item xs={12} md={3}>
+                <CustomTextField control={control} name='PhoneNumber' label='Phone Number' />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <CustomTextField control={control} name='Email' label='Email' />
+              </Grid>
             </Grid>
-            <Grid item xs={6}>
-              <CustomTextField control={control} name='LastName' label='Last Name' />
-            </Grid>
-            <Grid item xs={3}>
-              <CustomCountrySelect
-                defaultValue={(watch('PhoneExt') as any) || null}
-                value={(watch('PhoneExt') as any) || null}
-                options={countries as any}
-                control={control}
-                label='Country Code'
-                name='PhoneExt'
-              />
-            </Grid>
-            <Grid item xs={3}>
-              <CustomTextField control={control} name='PhoneNumber' label='Phone Number' />
-            </Grid>
-            <Grid item xs={6}>
-              <CustomTextField control={control} name='Email' label='Email' />
-            </Grid>
-          </Grid>
-        </div>
-      </div>
+          }
+        />
 
-      <div className='bg-white border border-gray-200 rounded-lg p-6'>
-        <div className='mb-6'>
-          <h3 className='text-lg font-medium text-[#303336] mb-4'>Commission Type</h3>
-          <Grid container spacing={4}>
-            <Grid item xs={12}>
-              <TextField
-                fullWidth
-                label='Payout Frequency'
-                value='Monthly'
-                disabled
-                InputProps={{
-                  style: { backgroundColor: '#f5f5f5' }
-                }}
-              />
+        <CardContentContainer
+          title='Commission Type'
+          headerContent={
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Commission Type
+              </div>
+            </div>
+          }
+          mainContent={
+            <Grid container spacing={3}>
+              <Grid item xs={12}>
+                <TextField
+                  fullWidth
+                  label='Payout Frequency'
+                  value='Monthly'
+                  disabled
+                  InputProps={{
+                    style: { backgroundColor: '#f5f5f5' }
+                  }}
+                />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  select
+                  fullWidth
+                  label='Commission Type'
+                  value={watch('CommissionType') || 1}
+                  onChange={e => {
+                    const value = Number(e.target.value)
+                    setValue('CommissionType', value)
+                  }}
+                >
+                  {PaymentTypes.map(type => (
+                    <MenuItem key={type.id} value={type.id}>
+                      {type.name}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <CustomTextField 
+                  control={control} 
+                  name='CommissionValue' 
+                  label='Commission Value' 
+                  type="number"
+                  valueType="number"
+                  defaultValue={0}
+                />
+              </Grid>
             </Grid>
-            <Grid item xs={6}>
-              <TextField
-                select
-                fullWidth
-                label='Commission Type'
-                value={watch('CommissionType') || 1}
-                onChange={e => {
-                  const value = Number(e.target.value)
-                  setValue('CommissionType', value)
+          }
+        />
+
+        <CardContentContainer
+          title='Bank Information'
+          headerContent={
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Bank Information
+              </div>
+            </div>
+          }
+          mainContent={
+            <Grid container spacing={3}>
+              <Grid item xs={12} md={6}>
+                <CustomTextField control={control} name='BankName' label='Bank Name' />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <CustomTextField control={control} name='AccountNumber' label='Account Number' />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <CustomTextField control={control} name='Iban' label='IBAN' />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <CustomTextField control={control} name='AccountHolderName' label='Account Holder Name' />
+              </Grid>
+              <Grid item xs={12}>
+                <CustomTextField control={control} name='SwiftCode' label='Swift Code' />
+              </Grid>
+            </Grid>
+          }
+        />
+
+        <CardContentContainer
+          title='Orders & Shipping'
+          headerContent={
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Orders & Shipping
+              </div>
+            </div>
+          }
+          mainContent={
+            <div>
+              {(AreaShippingFees || []).map((row: any, index: any) => (
+                <Grid container spacing={3} key={index} className='mb-4' alignItems='center'>
+                  <Grid item xs={12} md={6}>
+                    <AreasMultiSelect
+                      value={(row?.AreasIds) || []}
+                      onChange={newIds => {
+                        const updated = [...(AreaShippingFees || [])]
+                        if (updated[index]) {
+                          updated[index].AreasIds = newIds || []
+                          setAreaShippingFees(updated)
+                        }
+                      }}
+                      label={`Areas for Fee #${index + 1}`}
+                      isMultiSelect={true}
+                    />
+                  </Grid>
+                  <Grid item xs={12} md={4}>
+                    <TextField
+                      type='number'
+                      label='Delivery Fee'
+                      fullWidth
+                      value={row?.DeliveryFee || 0}
+                      onChange={e => {
+                        const updated = [...(AreaShippingFees || [])]
+                        if (updated[index]) {
+                          updated[index].DeliveryFee = parseFloat(e.target.value) || 0
+                          setAreaShippingFees(updated)
+                        }
+                      }}
+                    />
+                  </Grid>
+                  <Grid item xs={12} md={2}>
+                    <Button
+                      color='error'
+                      variant='text'
+                      size='small'
+                      onClick={() => {
+                        const updated = (AreaShippingFees || []).filter((_: any, i: any) => i !== index)
+                        setAreaShippingFees(updated)
+                      }}
+                      sx={{
+                        fontSize: '14px',
+                        fontWeight: '400',
+                        borderRadius: '6px',
+                        padding: '6px 12px'
+                      }}
+                    >
+                      Remove
+                    </Button>
+                  </Grid>
+                </Grid>
+              ))}
+              <Button 
+                variant='contained' 
+                color='primary' 
+                className='mt-2' 
+                size='small' 
+                onClick={handleAddVariant}
+                sx={{
+                  fontSize: '14px',
+                  fontWeight: '400',
+                  borderRadius: '8px',
+                  padding: '8px 16px'
                 }}
               >
-                {PaymentTypes.map(type => (
-                  <MenuItem key={type.id} value={type.id}>
-                    {type.name}
-                  </MenuItem>
-                ))}
-              </TextField>
-            </Grid>
-            <Grid item xs={6}>
-              <CustomTextField 
-                control={control} 
-                name='CommissionValue' 
-                label='Commission Value' 
-                type="number"
-                valueType="number"
-                defaultValue={0}
-              />
-            </Grid>
-          </Grid>
-        </div>
-      </div>
+                Area Delivery Fees
+              </Button>
+            </div>
+          }
+        />
 
-      <div className='bg-white border border-gray-200 rounded-lg p-6'>
-        <div className='mb-6'>
-          <h3 className='text-lg font-medium text-[#303336] mb-4'>Bank Information</h3>
-          <Grid container spacing={4}>
-            <Grid item xs={6}>
-              <CustomTextField control={control} name='BankName' label='Bank Name' />
-            </Grid>
-            <Grid item xs={6}>
-              <CustomTextField control={control} name='AccountNumber' label='Account Number' />
-            </Grid>
-            <Grid item xs={6}>
-              <CustomTextField control={control} name='Iban' label='IBAN' />
-            </Grid>
-            <Grid item xs={6}>
-              <CustomTextField control={control} name='AccountHolderName' label='Account Holder Name' />
-            </Grid>
-            <Grid item xs={12}>
-              <CustomTextField control={control} name='SwiftCode' label='Swift Code' />
-            </Grid>
-          </Grid>
-        </div>
-      </div>
+        <CardContentContainer
+          title='Store Logo'
+          headerContent={
+            <div className='w-full'>
+              <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                Store Logo
+              </div>
+            </div>
+          }
+          mainContent={
+            <CustomFileInput control={control} name='Image' initialValue={initialData?.Image} />
+          }
+        />
 
-      <div className='bg-white border border-gray-200 rounded-lg p-6'>
-        <div className='mb-6'>
-          <h3 className='text-lg font-medium text-[#303336] mb-4'>Orders & Shipping</h3>
-          <div>
-            {(AreaShippingFees || []).map((row: any, index: any) => (
-              <Grid container spacing={4} key={index} className='mb-4' alignItems='center'>
-                <Grid item xs={6}>
-                  <AreasMultiSelect
-                    value={(row?.AreasIds) || []}
-                    onChange={newIds => {
-                      const updated = [...(AreaShippingFees || [])]
-                      if (updated[index]) {
-                        updated[index].AreasIds = newIds || []
-                        setAreaShippingFees(updated)
-                      }
-                    }}
-                    label={`Areas for Fee #${index + 1}`}
-                    isMultiSelect={true}
-                  />
-                </Grid>
-                <Grid item xs={4}>
-                  <TextField
-                    type='number'
-                    label='Delivery Fee'
-                    fullWidth
-                    value={row?.DeliveryFee || 0}
-                    onChange={e => {
-                      const updated = [...(AreaShippingFees || [])]
-                      if (updated[index]) {
-                        updated[index].DeliveryFee = parseFloat(e.target.value) || 0
-                        setAreaShippingFees(updated)
-                      }
+        {imageBase64Array.map((img, index) => (
+          <CardContentContainer
+            key={index}
+            title={`Store Banner ${index + 1}`}
+            headerContent={
+              <div className='w-full'>
+                <div className='flex items-center justify-between w-full pl-6 text-[#303336] text-base md:text-lg font-medium'>
+                  Store Banner {index + 1}
+                </div>
+              </div>
+            }
+            mainContent={
+              <Grid container spacing={3}>
+                <Grid item xs={12}>
+                  <CustomFileInput
+                    control={control}
+                    name={`imageBase64_${index}`}
+                    initialValue={img}
+                    label={`Store Banner ${index + 1}`}
+                    rules={{
+                      validate: (val: any) => !!val || 'Image is required'
                     }}
                   />
-                </Grid>
-                <Grid item xs={2}>
                   <Button
                     color='error'
                     variant='text'
                     size='small'
-                    onClick={() => {
-                      const updated = (AreaShippingFees || []).filter((_: any, i: any) => i !== index)
-                      setAreaShippingFees(updated)
+                    onClick={() => handleImageRemove(index)}
+                    sx={{
+                      fontSize: '14px',
+                      fontWeight: '400',
+                      borderRadius: '6px',
+                      padding: '6px 12px',
+                      marginTop: '8px'
                     }}
                   >
-                    Remove
+                    Remove Image
                   </Button>
                 </Grid>
               </Grid>
-            ))}
-            <Button 
-              variant='contained' 
-              color='primary' 
-              className='mt-2' 
-              size='small' 
-              onClick={handleAddVariant}
-              sx={{
-                fontSize: '16px'
-              }}
-            >
-              Area Delivery Fees
-            </Button>
-          </div>
-        </div>
-      </div>
+            }
+          />
+        ))}
 
-      <div className='bg-white border border-gray-200 rounded-lg p-6'>
-        <div className='mb-6'>
-          <h3 className='text-lg font-medium text-[#303336] mb-4'>Store Logo</h3>
-          <CustomFileInput control={control} name='Image' initialValue={initialData?.Image} />
-        </div>
-      </div>
-
-      {imageBase64Array.map((img, index) => (
-        <div key={index} className='bg-white border border-gray-200 rounded-lg p-6'>
-          <div className='mb-6'>
-            <h3 className='text-lg font-medium text-[#303336] mb-4'>Store Banner {index + 1}</h3>
-            <Grid container spacing={4}>
-              <Grid item xs={12}>
-                <CustomFileInput
-                  control={control}
-                  name={`imageBase64_${index}`}
-                  initialValue={img}
-                  label={`Store Banner ${index + 1}`}
-                  rules={{
-                    validate: (val: any) => !!val || 'Image is required'
-                  }}
-                />
-                <Button
-                  color='error'
-                  variant='text'
-                  size='small'
-                  onClick={() => handleImageRemove(index)}
-                  style={{ marginTop: '8px' }}
-                >
-                  Remove Image
-                </Button>
-              </Grid>
-            </Grid>
-          </div>
-        </div>
-      ))}
-
-      <Grid item xs={12}>
-        <Button 
-          variant='contained' 
-          onClick={handleAddImage}
-          sx={{
-            fontSize: '16px'
-          }}
-        >
-          Add Store Banner
-        </Button>
-      </Grid>
-    </form>
+        <Grid item xs={12}>
+          <Button 
+            variant='contained' 
+            onClick={handleAddImage}
+            size='small'
+            sx={{
+              fontSize: '14px',
+              fontWeight: '400',
+              borderRadius: '8px',
+              padding: '8px 16px'
+            }}
+          >
+            Add Store Banner
+          </Button>
+        </Grid>
+      </form>
+    </>
   )
 }
 

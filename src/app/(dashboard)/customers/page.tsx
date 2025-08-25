@@ -272,54 +272,54 @@ const CustomersPage = () => {
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <Typography>Filter</Typography>
                 </AccordionSummary>
-                                 <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                   <Grid container spacing={2}>
-                     {/* Joining Date (first) */}
-                     <Grid item xs={6}>
-                       <CustomDatePickerWithNoControll
-                         label='Joining Date'
-                         onChange={val => updateSearchCriteria('JoiningDate', val ? val.toISOString() : null)}
-                       />
-                     </Grid>
+                <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <Grid container spacing={1.5}>
+                    {/* Joining Date (first) */}
+                    <Grid item xs={12} sm={6}>
+                      <CustomDatePickerWithNoControll
+                        label='Joining Date'
+                        onChange={val => updateSearchCriteria('JoiningDate', val ? val.toISOString() : null)}
+                      />
+                    </Grid>
 
-                                          {/* Governorate (second) */}
-                     <Grid item xs={6}>
-                       <GovernoratesMultiSelect
-                         isMultiSelect={false}
-                         value={searchCriteria.Data.GovernorateId ? [searchCriteria.Data.GovernorateId] : []}
-                         onChange={ids => updateSearchCriteria('GovernorateId', ids[0] || null)}
-                       />
-                     </Grid>
+                    {/* Governorate (second) */}
+                    <Grid item xs={12} sm={6}>
+                      <GovernoratesMultiSelect
+                        isMultiSelect={false}
+                        value={searchCriteria.Data.GovernorateId ? [searchCriteria.Data.GovernorateId] : []}
+                        onChange={ids => updateSearchCriteria('GovernorateId', ids[0] || null)}
+                      />
+                    </Grid>
 
-                     {/* Area (third) */}
-                     <Grid item xs={6}>
-                       <AreasAutoComplete
-                         value={searchCriteria.Data.AreaId ? [searchCriteria.Data.AreaId] : []}
-                         onChange={ids => updateSearchCriteria('AreaId', ids[0] || null)}
-                         governorateId={searchCriteria.Data.GovernorateId}
-                         isMultiSelect={false}
-                         disabled={!searchCriteria.Data.GovernorateId}
-                       />
-                     </Grid>
+                    {/* Area (third) */}
+                    <Grid item xs={12} sm={6}>
+                      <AreasAutoComplete
+                        value={searchCriteria.Data.AreaId ? [searchCriteria.Data.AreaId] : []}
+                        onChange={ids => updateSearchCriteria('AreaId', ids[0] || null)}
+                        governorateId={searchCriteria.Data.GovernorateId}
+                        isMultiSelect={false}
+                        disabled={!searchCriteria.Data.GovernorateId}
+                      />
+                    </Grid>
 
-                     {/* Block (fourth) */}
-                     <Grid item xs={6}>
-                       <BlockAutoComplete
-                         isMultiSelect={false}
-                         value={searchCriteria.Data.BlockId ? [searchCriteria.Data.BlockId] : []}
-                         onChange={ids => updateSearchCriteria('BlockId', ids[0] || null)}
-                         areaId={searchCriteria.Data.AreaId}
-                       />
-                     </Grid>
-                   </Grid>
-                                   </AccordionDetails>
+                    {/* Block (fourth) */}
+                    <Grid item xs={12} sm={6}>
+                      <BlockAutoComplete
+                        isMultiSelect={false}
+                        value={searchCriteria.Data.BlockId ? [searchCriteria.Data.BlockId] : []}
+                        onChange={ids => updateSearchCriteria('BlockId', ids[0] || null)}
+                        areaId={searchCriteria.Data.AreaId}
+                      />
+                    </Grid>
+                  </Grid>
+                </AccordionDetails>
                </Accordion>
                                <div className='mt-2 text-xs text-gray-500 px-3'>
                 </div>
              </div>
             <Divider sx={{ my: 2, background: '#0071BA14' }} />
-            <div className='flex items-center justify-between w-full  px-3 mt-4'>
-              <Grid item xs={4}>
+            <div className='flex flex-col md:flex-row items-start md:items-center justify-between w-full px-3 mt-4 gap-3'>
+              <Grid item xs={12} md={4} sx={{ width: '100%' }}>
                 <CustomSearchBar
                   placeholder="Search"
                   value={searchCriteria.Data.SearchText}
@@ -328,25 +328,41 @@ const CustomersPage = () => {
                   size="small"
                 />
               </Grid>
-              <div className='flex items-center gap-2'>
+              <div className='flex items-center gap-2 flex-wrap w-full md:w-auto justify-start md:justify-end'>
+                <Link href='/customers/create'>
+                  <Button
+                    variant='contained'
+                    color='primary'
+                    size='small'
+                    sx={{
+                      fontSize: '0.875rem',
+                      fontWeight: '500',
+                      borderRadius: '6px',
+                      padding: '4px 12px',
+                      height: '32px',
+                      minWidth: 'auto'
+                    }}
+                  >
+                    Create New Customer
+                  </Button>
+                </Link>
                 <Button
                   variant='outlined'
                   color='warning'
                   size='small'
                   onClick={handleExport}
                   sx={{
-                    fontSize: '18px',
-                    fontWeight: '400',
-                    borderRadius: '8px',
-                    padding: '6px 12px'
+                    fontSize: '0.875rem',
+                    fontWeight: '500',
+                    borderRadius: '6px',
+                    padding: '4px 12px',
+                    height: '32px',
+                    minWidth: 'auto'
                   }}
                 >
                   Export
                 </Button>
-
-                {/* {isAuthorizedTo(SystemPermissions.UsersCreate) && ( */}
               </div>
-              {/* )} */}
             </div>
           </div>
         }
