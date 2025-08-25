@@ -91,7 +91,7 @@ const MobileResponsiveTable: React.FC<MobileResponsiveTableProps> = ({
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       {rows.map((row, index) => {
         const rowId = getRowId ? getRowId(row) : row.id || index
-        
+
         return (
           <Card
             key={rowId}
@@ -106,7 +106,7 @@ const MobileResponsiveTable: React.FC<MobileResponsiveTableProps> = ({
             <CardContent sx={{ p: 2 }}>
               <Stack spacing={1.5}>
                 {columns
-                  .filter(col => col.field !== 'actions' && !col.hideInMobile)
+                  .filter((col:any) => col.field !== 'actions' && !col.hideInMobile)
                   .map((column) => (
                     <Box key={column.field} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <Typography
@@ -126,7 +126,7 @@ const MobileResponsiveTable: React.FC<MobileResponsiveTableProps> = ({
                       </Box>
                     </Box>
                   ))}
-                
+
                 {/* Action buttons row */}
                 {(onView || onEdit || onDelete) && (
                   <Box sx={{ display: 'flex', justifyContent: 'flex-end', pt: 1, borderTop: '1px solid', borderColor: 'divider' }}>
