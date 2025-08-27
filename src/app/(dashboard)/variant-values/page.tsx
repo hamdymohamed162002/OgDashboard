@@ -39,12 +39,50 @@ const StatusType = [
   { name: 'inActive', id: 0 },
   { name: 'Active', id: 1 }
 ]
+
+  const uiOptions = [
+    {
+      id: 'radio',
+      title: 'Radio Buttons',
+      description: 'Select one option from a list of choices',
+
+      type: 1
+    },
+    {
+      id: 'icon',
+      title: 'Button With Icon',
+      description: 'Buttons with icon or Photo',
+
+      type: 2
+    },
+    {
+      id: 'button',
+      title: 'Button',
+      description: 'Buttons',
+
+      type: 3
+    },
+    {
+      id: 'dropdown',
+      title: 'Dropdown List',
+      description: 'Compact dropdown menu for selection',
+
+      type: 4
+    },
+    {
+      id: 'swatch',
+      title: 'Color Swatch',
+      description: 'Visual color selection',
+
+      type: 5
+    }
+  ]
 const VariantValuesPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
-    { 
-      field: 'Id', 
-      headerName: 'VARIANT VALUE ID', 
+    {
+      field: 'Id',
+      headerName: 'VARIANT VALUE ID',
       flex: 1,
       filterable: true
     },
@@ -69,7 +107,7 @@ const VariantValuesPage = () => {
       renderCell: params => {
         const variantType = params.row.Variant?.Type;
         if (!variantType) return 'N/A';
-        
+
         switch (variantType) {
           case 1: return 'Radio Buttons';
           case 2: return 'Button With Icon';
@@ -81,10 +119,10 @@ const VariantValuesPage = () => {
       },
       filterable: true
     },
-    { 
-      field: 'Status', 
-      headerName: 'STATUS', 
-      flex: 1, 
+    {
+      field: 'Status',
+      headerName: 'Status',
+      flex: 1,
       renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-full text-[#56CA00] '>Active</div> : <div className='bg-[#E0E0E0] py-1 px-3 rounded-full text-[#8a8d93]'>Inactive</div>,
       filterable: true
     },
@@ -107,7 +145,8 @@ const VariantValuesPage = () => {
   const [searchCriteria, setSearchCriteria] = useState({
     Data: {
       searchText: '',
-      Status: null
+      Status: null,
+      VariantId: null
     },
     pageIndex: 0,
     pageSize: 10
@@ -194,7 +233,25 @@ const VariantValuesPage = () => {
                 </AccordionSummary>
                 <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   <Grid container spacing={1.5}>
-                    <Grid item xs={12} sm={6}>
+                      <Grid item xs={6} sm={6}>
+                      <TextField
+                        select
+                        fullWidth
+                        label='Type'
+                        value={searchCriteria.Data.VariantId || ''}
+                        onChange={(event) => {
+                          updateSearchCriteria('VariantId', event.target.value === '' ? null : Number(event.target.value))
+                        }}
+                      >
+                        <MenuItem value=''>All</MenuItem>
+                        {uiOptions.map(type => (
+                          <MenuItem key={type.type} value={type.type}>
+                            {type.title}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    </Grid>
+                    <Grid item xs={6} sm={6}>
                       <TextField
                         select
                         fullWidth

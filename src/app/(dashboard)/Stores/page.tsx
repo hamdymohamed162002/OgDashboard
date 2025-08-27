@@ -54,7 +54,7 @@ const StoresPage = () => {
         return date ? formatDate(date) : 'N/A'
       }
     },
-   { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-full text-[#56CA00] '>Active</div> : <div className='bg-[#E0E0E0] py-1 px-3 rounded-full text-[#8a8d93]'>Inactive</div> },
+   { field: 'Status', headerName: 'Status', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-full text-[#56CA00] '>Active</div> : <div className='bg-[#E0E0E0] py-1 px-3 rounded-full text-[#8a8d93]'>Inactive</div> },
 
     {
       field: 'actions',

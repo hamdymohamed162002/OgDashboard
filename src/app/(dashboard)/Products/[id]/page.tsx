@@ -19,7 +19,7 @@ const EditProductPage = () => {
     try {
       await fetcher.put(apiConfigs.routes.Products.put(id as string), data)
       toast.success('Product updated successfully')
-      router.replace('/products')
+      router.replace('/Products')
     } catch (error) {
       if (error instanceof Error) {
         toast.error(error.message)
@@ -33,9 +33,9 @@ const EditProductPage = () => {
       <Grid item xs={12}>
         <div className='mb-4'>
           <div className='text-sm text-gray-600 mb-2 flex flex-wrap items-center gap-1'>
-            <Link href='/products' className='hover:text-blue-600 cursor-pointer'>Products List</Link>
+            <Link href='/Products' className='hover:text-blue-600 cursor-pointer'>Products List</Link>
             <span className='mx-1 md:mx-2'>/</span>
-            <span className='break-words'>{response?.Data?.Name || 'Edit Product'}</span>
+            <span className='break-words text-[#303336]'>{response?.Data?.Name || 'Edit Product'}</span>
           </div>
         </div>
       </Grid>

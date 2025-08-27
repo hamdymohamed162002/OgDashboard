@@ -44,9 +44,9 @@ const StatusType = [
 const ProductsPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
-    { 
-      field: 'Id', 
-      headerName: 'PRODUCT ID', 
+    {
+      field: 'Id',
+      headerName: 'PRODUCT ID',
       flex: 1,
       filterable: true
     },
@@ -78,12 +78,12 @@ const ProductsPage = () => {
       renderCell: params => `${params.value} `,
       filterable: true
     },
-    { 
-      field: 'Status', 
-      headerName: 'STATUS', 
-      flex: 1, 
-      renderCell: params => params.value ? 
-        <div className='bg-[#56CA0029] py-1 px-3 rounded-full text-[#56CA00]'>Active</div> : 
+    {
+      field: 'Status',
+      headerName: 'Status',
+      flex: 1,
+      renderCell: params => params.value ?
+        <div className='bg-[#56CA0029] py-1 px-3 rounded-full text-[#56CA00]'>Active</div> :
         <div className='bg-[#E0E0E0] py-1 px-3 rounded-full text-[#8a8d93]'>Inactive</div>,
       filterable: true
     },
@@ -94,7 +94,7 @@ const ProductsPage = () => {
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
-          <Link href={`/products/${params.row?.Id}`}>
+          <Link href={`/Products/${params.row?.Id}`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
@@ -253,9 +253,9 @@ const ProductsPage = () => {
 
                     {/* ✅ Status (placeholder) */}
                     <Grid item xs={12} sm={6}>
-                      <TextField 
-                        select 
-                        fullWidth 
+                      <TextField
+                        select
+                        fullWidth
                         label='Status'
                         value={searchCriteria.Data.Status || ''}
                         onChange={(event) => {
@@ -286,7 +286,7 @@ const ProductsPage = () => {
                 />
               </Grid>
               <div className='flex items-center gap-2 flex-wrap w-full md:w-auto justify-start md:justify-end'>
-                <Link href='/products/create'>
+                <Link href='/Products/create'>
                   <Button
                     variant='contained'
                     color='primary'

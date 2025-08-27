@@ -75,7 +75,7 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     },
 
     { field: 'createDate', headerName: 'Category', flex: 1, renderCell: params => `- ` },
-    { field: 'sda', headerName: 'STATUS', flex: 1, renderCell: params => `${params.value} ` },
+    { field: 'sda', headerName: 'Status', flex: 1, renderCell: params => `${params.value} ` },
     { field: 'creadsadteDate', headerName: 'ACTION', flex: 1, renderCell: params => `${params.value} ` }
   ]
   const [selectedContainers, setSelectedContainers] = useState<any[]>([])
@@ -259,9 +259,9 @@ const ProvidersForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
         <Grid container className='flex justify-between pb-2'>
           <h3 className='text-2x  l font-semibold'>Create New Product</h3>
           <div className='flex gap-2'>
-            <Button 
-              variant='outlined' 
-              color='secondary' 
+            <Button
+              variant='outlined'
+              color='secondary'
               type='button'
               onClick={() => {
                 reset()

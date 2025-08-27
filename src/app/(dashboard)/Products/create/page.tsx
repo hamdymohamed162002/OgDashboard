@@ -14,7 +14,7 @@ const CreateProductPage = () => {
     try {
       await fetcher.post(apiConfigs.routes.Products.post, data)
       toast.success('Product created successfully')
-      router.replace('/products')
+      router.replace('/Products')
     } catch (err: any) {
 
       toast.error(err?.message || 'Error creating product')
@@ -25,7 +25,7 @@ const CreateProductPage = () => {
       <Grid item xs={12}>
         <div className='mb-4'>
           <div className='text-sm text-gray-600 mb-2 flex flex-wrap items-center gap-1'>
-            <Link href='/products' className='hover:text-blue-600 cursor-pointer'>Products List</Link>
+            <Link href='/Products' className='hover:text-blue-600 cursor-pointer'>Products List</Link>
             <span className='mx-1 md:mx-2'>/</span>
             <span className='break-words'>Add New Product</span>
           </div>

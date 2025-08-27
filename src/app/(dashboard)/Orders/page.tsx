@@ -35,6 +35,21 @@ enum OrderStatus {
   Canceled = 20,
   Rejected = 30
 }
+const StatsCard = ({ title, amount, icon } :any) => {
+  return (
+    <div className="flex  items-center justify-between bg-white  rounded-xl p-4 ">
+      <div>
+        <p className="text-gray-500 text-sm">{title}</p>
+        <h2 className="text-2xl font-semibold">
+          {amount}
+        </h2>
+      </div>
+
+        <img src={icon} alt="icon" className="w-11 h-11" />
+
+    </div>
+  );
+};
 const PaymentTypes = [
   { name: 'Visa / Master', id: 46 },
   { name: 'Kent', id: 55 },
@@ -155,6 +170,11 @@ const OrdersPage = () => {
     isLoading,
     mutate
   } = useSWR(apiConfigs.routes.assignments.filter, url => fetcher.post(url, searchCriteria))
+  const {
+    data: responsee,
+    // isLoading,
+    // mutate
+  } = useSWR(apiConfigs.routes.assignments.Summary, url => fetcher.get(url))
 
   const updateSearchText = (text: string) => {
     if (text === searchCriteria.data.searchText) return
@@ -234,7 +254,7 @@ const OrdersPage = () => {
     { field: 'CreateDate', headerName: 'CREATE DATE', flex: 1, renderCell: (params: any) => formatDate(params.value) },
     {
       field: 'Status',
-      headerName: 'STATUS',
+      headerName: 'Status',
       flex: 1,
       renderCell: (params: any) => (
         <Chip
@@ -290,6 +310,27 @@ const OrdersPage = () => {
   }
 
   return (
+<>
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-3  mb-7 ">
+      <StatsCard
+        title="Total Sales"
+        amount={`KWD ${responsee?.Data?.TotalOrdersValue} `}
+        percentage="3"
+            icon="/images/main/Icon (1).png"
+      />
+      <StatsCard
+        title="Total Sales This Month"
+     amount={`KWD ${responsee?.Data?.TotalAmountCurrentMonth} `}
+        percentage="3"
+        icon="/images/main/Icon.png"
+      />
+      <StatsCard
+        title="Total Sales Last Month"
+          amount={`KWD ${responsee?.Data?.TotalAmountLastMonth} `}
+        percentage="3"
+        icon="/images/main/Icon.png"
+      />
+    </div>
     <Grid container spacing={2}>
       <CardContentContainer
         title='Assignments'
@@ -486,7 +527,7 @@ const OrdersPage = () => {
 
         }
       />
-    </Grid>
+    </Grid></>
   )
 }
 

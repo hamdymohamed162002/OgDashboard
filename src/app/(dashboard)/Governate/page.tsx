@@ -50,7 +50,7 @@ const CategoriesPage = () => {
       renderCell: params => `${params.value} `
     },
 
-    { field: 'Status', headerName: 'STATUS', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
+    { field: 'Status', headerName: 'Status', flex: 1, renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div> },
 
     {
       field: 'actions',

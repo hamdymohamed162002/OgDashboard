@@ -66,21 +66,21 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       renderCell: params => (
         <div className="flex items-center gap-3">
           {params.row.Images && params.row.Images.length > 0 ? (
-            <img 
-              src={params.row.Images[0]} 
-              alt="Product" 
-              style={{ 
-                width: '40px', 
-                height: '40px', 
-                objectFit: 'cover', 
-                borderRadius: '4px' 
-              }} 
+            <img
+              src={params.row.Images[0]}
+              alt="Product"
+              style={{
+                width: '40px',
+                height: '40px',
+                objectFit: 'cover',
+                borderRadius: '4px'
+              }}
             />
           ) : (
-            <div 
-              style={{ 
-                width: '40px', 
-                height: '40px', 
+            <div
+              style={{
+                width: '40px',
+                height: '40px',
                 backgroundColor: '#f5f5f5',
                 borderRadius: '4px',
                 display: 'flex',
@@ -111,15 +111,15 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
       flex: 1,
       renderCell: params => `${params.value?.Name || 'N/A'}`
     },
-    { 
-      field: 'SellingPrice', 
-      headerName: 'PRICE', 
-      flex: 1, 
-      renderCell: params => `${params.value || 'N/A'}` 
+    {
+      field: 'SellingPrice',
+      headerName: 'PRICE',
+      flex: 1,
+      renderCell: params => `${params.value || 'N/A'}`
     },
     {
       field: 'Status',
-      headerName: 'STATUS',
+      headerName: 'Status',
       flex: 1,
       renderCell: params =>
         params.value ? (
@@ -261,8 +261,8 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
             >
               Discard
             </Button>
-            <Button 
-              variant='contained' 
+            <Button
+              variant='contained'
               type='submit'
               size='small'
               sx={{

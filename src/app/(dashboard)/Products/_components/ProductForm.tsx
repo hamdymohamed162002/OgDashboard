@@ -246,10 +246,10 @@ const ProductForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (
                       select
                       fullWidth
                       label='Variant Type'
-                      value={variant.VariantId}
+                      value={variant.VariantId || null}
                       onChange={e => handleVariantChange(index, 'VariantId', Number(e.target.value))}
                     >
-                      <MenuItem value={0}>Select</MenuItem>
+
                       {VariantsTypesresponse?.Data.map((type: any) => (
                         <MenuItem key={type.Id} value={type.Id}>
                           {type.Name}
@@ -263,7 +263,7 @@ const ProductForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (
                       select
                       fullWidth
                       label='Variant Value'
-                      value={variant.VariantValueId}
+                      value={variant.VariantValueId || null}
                       onChange={e => handleVariantChange(index, 'VariantValueId', Number(e.target.value))}
                       disabled={!VariantsTypesresponse?.Data.find((t: any) => t.Id === variant.VariantId)?.VariantValues?.length}
                     >

@@ -3,7 +3,7 @@
 import CustomTextField from '@/@core/components/CustomInputs/CustomTextField'
 import CustomFileInput from '@/@core/components/CustomInputs/CustomFileInput'
 import CardContentContainer from '@/@core/components/mui/CardContentContainer'
-import { Autocomplete, Button, Grid, MenuItem, TextField } from '@mui/material'
+import { Autocomplete, Box, Button, Grid, MenuItem, TextField, Typography } from '@mui/material'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useState } from 'react'
 import { FieldValues, useFieldArray, useForm } from 'react-hook-form'
@@ -203,7 +203,7 @@ const UserForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (dat
     try {
       const formattedData = {
         ...data,
-        phoneExt: data?.phoneExt?.countryCallingCode || data?.phoneExt || '965',
+        PhoneExt: '+965',
         GovernorateId:GovernateId,
         AreaId:AreaId,
         BlockId:BlockId
@@ -232,7 +232,7 @@ const UserForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (dat
             padding: 6px 8px !important;
           }
         }
-        
+
 
       `}</style>
       <form onSubmit={handleSubmit(submit)} className='space-y-2' autoComplete='off'>
@@ -299,12 +299,30 @@ const UserForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (dat
                 <CustomTextField control={control} name='Name' label='Customer Name' />
               </Grid>
               <Grid item xs={12} md={3}>
-                <CustomCountrySelect
-                  value={watch('phoneExt') || null}
+              <Autocomplete
                   options={countries as any}
-                  control={control}
-                  label='Country code'
-                  name='phoneExt'
+                 value={  {
+    name: 'Kuwait',
+    flags: {
+      png: 'https://flagcdn.com/w320/kw.png',
+      svg: 'https://flagcdn.com/kw.svg',
+    },
+    countryCallingCode: '+965',
+  }}
+                  disabled
+                  getOptionLabel={(option: any) => `${option.countryCallingCode} - ${option.name}`}
+
+                  renderOption={(props, option: any) => (
+                    <Box component='li' {...props} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                      <img
+                        src={option.flags.png}
+                        alt={`${option.name} flag`}
+                        style={{ width: 20, height: 15, borderRadius: '2px' }}
+                      />
+                      <Typography>{option.name}</Typography>
+                    </Box>
+                  )}
+                  renderInput={params => <TextField {...params} label={'Phone Ext'}  fullWidth />}
                 />
               </Grid>
               <Grid item xs={12} md={3}>

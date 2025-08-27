@@ -42,9 +42,9 @@ const StatusType = [
 const CategoriesPage = () => {
   const { isAuthorizedTo } = useAuthorization()
   const columns: GridColDef[] = [
-    { 
-      field: 'Id', 
-      headerName: 'VARIANT VALUE ID', 
+    {
+      field: 'Id',
+      headerName: 'VARIANT VALUE ID',
       flex: 1,
       filterable: true
     },
@@ -69,7 +69,7 @@ const CategoriesPage = () => {
       renderCell: params => {
         const variantType = params.row.Variant?.Type;
         if (!variantType) return 'N/A';
-        
+
         switch (variantType) {
           case 1: return 'Radio Buttons';
           case 2: return 'Button With Icon';
@@ -81,10 +81,10 @@ const CategoriesPage = () => {
       },
       filterable: true
     },
-    { 
-      field: 'Status', 
-      headerName: 'STATUS', 
-      flex: 1, 
+    {
+      field: 'Status',
+      headerName: 'Status',
+      flex: 1,
       renderCell: params => params.value ? <div className='bg-[#56CA0029] py-1 px-3 rounded-4xl text-[#56CA00] '>Active</div> : <div>Inactive</div>,
       filterable: true
     },

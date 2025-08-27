@@ -75,7 +75,7 @@ const OrderForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (da
     },
 
     { field: 'createDate', headerName: 'Category', flex: 1, renderCell: params => `- ` },
-    { field: 'sda', headerName: 'STATUS', flex: 1, renderCell: params => `${params.value} ` },
+    { field: 'sda', headerName: 'Status', flex: 1, renderCell: params => `${params.value} ` },
     { field: 'creadsadteDate', headerName: 'ACTION', flex: 1, renderCell: params => `${params.value} ` }
   ]
   const [selectedContainers, setSelectedContainers] = useState<any[]>([])
@@ -303,9 +303,9 @@ const uiOptions = [
         <Grid container className='flex flex-col md:flex-row justify-between pb-2 gap-3'>
           <h3 className='text-xl md:text-2xl font-semibold'>Create New Order</h3>
           <div className='flex gap-2 flex-wrap'>
-            <Button 
-              variant='outlined' 
-              color='secondary' 
+            <Button
+              variant='outlined'
+              color='secondary'
               type='button'
               onClick={() => {
                 reset()
@@ -325,8 +325,8 @@ const uiOptions = [
             >
               Discard
             </Button>
-            <Button 
-              variant='contained' 
+            <Button
+              variant='contained'
               type='submit'
               size='small'
               sx={{

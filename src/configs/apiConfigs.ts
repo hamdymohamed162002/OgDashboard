@@ -191,6 +191,8 @@ Governorates: {
       updateStatus: (id: string) => new URL(`api/orders/${id}/status`, baseUrl).toString(),
       evaluate: (id: string) => new URL(`api/orders/${id}/evaluate`, baseUrl).toString(),
       filter: new URL('api/orders/filter', baseUrl).toString(),
+      Summary: new URL('api/orders/Summary', baseUrl).toString(),
+
       list: new URL('api/orders/list', baseUrl).toString(),
       export: new URL('api/orders/export', baseUrl).toString(),
       providers: (id: string) => new URL(`api/orders/${id}/providers`, baseUrl).toString()

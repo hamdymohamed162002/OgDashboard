@@ -47,8 +47,8 @@ const handler = NextAuth({
               }
             }
           )
-
-          const user = response?.data.Data
+          console.log(response.data)
+          const user = response?.data
 
           if (response.status === 200 && user?.Token) {
             return user
