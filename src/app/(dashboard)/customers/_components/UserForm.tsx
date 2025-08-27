@@ -203,7 +203,10 @@ const UserForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (dat
     try {
       const formattedData = {
         ...data,
-        phoneExt: data?.phoneExt?.countryCallingCode || data?.phoneExt || '965'
+        phoneExt: data?.phoneExt?.countryCallingCode || data?.phoneExt || '965',
+        GovernorateId:GovernateId,
+        AreaId:AreaId,
+        BlockId:BlockId
       }
       onSubmit(formattedData)
     } catch (error) {
@@ -258,9 +261,9 @@ const UserForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (dat
             >
               Discard
             </Button>
-            <Button 
-              variant='contained' 
-              type='submit' 
+            <Button
+              variant='contained'
+              type='submit'
               size='small'
               sx={{
                 fontSize: '0.875rem',
@@ -340,7 +343,7 @@ const UserForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (dat
                       getOptionLabel={(option: any) => option?.Name || ''}
                       isOptionEqualToValue={(option, value) => option?.Id === value?.Id}
                       renderInput={params => <TextField {...params} variant='outlined' label='Area' />}
-                      value={watch('area') || null}
+                      value={initialData?.Area || watch('area') || null}
                       onChange={(_, selected) => {
                         setValue('area', selected)
                         handleAreaChange(selected)
@@ -366,7 +369,7 @@ const UserForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (dat
                       getOptionLabel={(option: any) => option?.Name || ''}
                       isOptionEqualToValue={(option, value) => option?.Id === value?.Id}
                       renderInput={params => <TextField {...params} variant='outlined' label='Block' />}
-                      value={watch('BlockId') || null}
+                      value={initialData?.Block || watch('BlockId') || null}
                       onChange={(_, selected) => {
                         setValue('BlockId', selected)
                         setBlockId(selected?.Id || null)

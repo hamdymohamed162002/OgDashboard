@@ -63,7 +63,7 @@ const StoresPage = () => {
       renderCell: params => (
         <Stack direction={'row'} gap={2}>
           {/* {isAuthorizedTo(SystemPermissions.UsersUpdate) && ( */}
-          <Link href={`/stores/${params.row?.Id}`}>
+          <Link href={`/Stores/${params.row?.Id}`}>
             <Tooltip title='Show'>
               <VisibilityOutlinedIcon className='cursor-pointer' color='info' />
             </Tooltip>
@@ -187,10 +187,10 @@ const StoresPage = () => {
 
                     {/* Status (second) */}
                     <Grid item xs={6}>
-                      <TextField 
-                        select 
-                        fullWidth 
-                        label='Status' 
+                      <TextField
+                        select
+                        fullWidth
+                        label='Status'
                         value={searchCriteria.Data.Status !== null ? searchCriteria.Data.Status.toString() : ''}
                         onChange={(e) => updateSearchCriteria('Status', e.target.value === '' ? null : e.target.value)}
                       >
@@ -218,7 +218,7 @@ const StoresPage = () => {
                 />
               </Grid>
               <div className='flex items-center gap-2 flex-wrap w-full md:w-auto justify-start md:justify-end'>
-                <Link href='/stores/create'>
+                <Link href='/Stores/create'>
                   <Button
                     variant='contained'
                     color='primary'

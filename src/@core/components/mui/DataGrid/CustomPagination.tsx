@@ -32,9 +32,10 @@ import { gridColumnVisibilityModelSelector } from '@mui/x-data-grid'
 const CustomPagination = () => {
   const apiRef = useGridApiContext()
   const page = useGridSelector(apiRef, gridPageSelector)
-  const pageCount = useGridSelector(apiRef, gridPageCountSelector)
+  const pageCount = useGridSelector(apiRef, gridPageCountSelector) || (Math.ceil(apiRef.current?.getAllRowIds().length / 10) || 0)
   const [goToPage, setGoToPage] = useState(page + 1)
-
+console.log(apiRef, gridPageCountSelector)
+// .current?.getAllRowIds()
   const handlePageChange = (newPage: number) => {
     apiRef.current.setPage(newPage)
     setGoToPage(newPage + 1)
