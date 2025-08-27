@@ -22,18 +22,22 @@ import { useSession } from 'next-auth/react'
 import CustomDataGrid from '@/@core/components/mui/DataGrid/DataGrid'
 import CustomSearchBar from '@/@core/components/CustomInputs/CustomSearchBar'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import GovernoratesMultiSelect from '@/@core/components/CustomInputs/GovernorateAutoComplete'
+import AreasAutoComplete from '@/@core/components/CustomInputs/AreasAutoComplete'
+import BlockAutoComplete from '@/@core/components/CustomInputs/BlockAutoComplete'
 enum OrderStatus {
   New = 1,
-  WaitingVisitPayment = 2,
-  Pending = 3,
-  AssingedToProvider = 4,
+  UnderProcessing = 2,
+  OutForDelevry = 3,
+  Completed = 4,
   OnGoing = 5,
   InProcess = 6,
-  WaitingTransactionPayment = 7,
-  Completed = 8,
+  PaymentFaild = 7,
+  Canceled = 8,
 
-  Canceled = 20,
-  Rejected = 30
+
+  Refunded = 9,
+
 }
 const StatsCard = ({ title, amount, icon } :any) => {
   return (
@@ -60,17 +64,14 @@ const OrderOptionStatus = [
     id: 1
   },
   {
-    name: 'Waiting for Visit Payment',
+    name: 'Under Processing',
     id: 2
   },
   {
-    name: 'Pending',
+    name: 'Out For Delivery',
     id: 3
   },
-  {
-    name: 'Assigned to Provider',
-    id: 4
-  },
+
   {
     name: 'On Going',
     id: 5
@@ -80,44 +81,43 @@ const OrderOptionStatus = [
     id: 6
   },
   {
-    name: 'Waiting for Transaction Payment',
+    name: 'Payment Failed',
     id: 7
   },
   {
     name: 'Completed',
-    id: 8
+    id: 4
   },
   {
     name: 'Canceled',
-    id: 20
+    id: 8
   },
   {
-    name: 'Rejected',
-    id: 30
+    name: 'Refunded',
+    id: 9
   }
 ]
 const getStatusLabel = (status: number): string => {
   switch (status) {
     case OrderStatus.New:
       return 'New'
-    case OrderStatus.WaitingVisitPayment:
-      return 'Waiting for Visit Payment'
-    case OrderStatus.Pending:
-      return 'Pending'
-    case OrderStatus.AssingedToProvider:
-      return 'Assigned to Provider'
+    case OrderStatus.UnderProcessing:
+      return 'Under Processing'
+    case OrderStatus.OutForDelevry:
+      return 'Out For Delivery'
+    case OrderStatus.Completed:
+      return 'Completed'
     case OrderStatus.OnGoing:
       return 'On Going'
-    case OrderStatus.WaitingTransactionPayment:
-      return 'Waiting for Transaction Payment'
+
     case OrderStatus.InProcess:
       return 'In Process'
     case OrderStatus.Completed:
       return 'Completed'
     case OrderStatus.Canceled:
       return 'Canceled'
-    case OrderStatus.Rejected:
-      return 'Rejected'
+    case OrderStatus.Refunded:
+      return 'Refunded'
     default:
       return 'Not Activated'
   }
@@ -127,12 +127,12 @@ const getStatusColor = (status: number): string => {
   switch (status) {
     case OrderStatus.New:
       return '#1976d2' // primary.main
-    case OrderStatus.WaitingVisitPayment:
-    case OrderStatus.WaitingTransactionPayment:
+    case OrderStatus.UnderProcessing:
+    case OrderStatus.PaymentFaild:
       return '#ed6c02' // warning.main
-    case OrderStatus.Pending:
+    case OrderStatus.OutForDelevry:
       return '#0288d1' // info.main
-    case OrderStatus.AssingedToProvider:
+    case OrderStatus.Completed:
       return '#2e7d32' // success.main
     case OrderStatus.OnGoing:
       return '#9c27b0' // secondary.main
@@ -141,7 +141,7 @@ const getStatusColor = (status: number): string => {
     case OrderStatus.Completed:
       return '#1b5e20' // success.dark
     case OrderStatus.Canceled:
-    case OrderStatus.Rejected:
+    case OrderStatus.Refunded:
       return '#b71c1c' // error.dark
     default:
       return '#bdbdbd' // fallback/defaultColor (e.g., grey)
@@ -153,13 +153,17 @@ const OrdersPage = () => {
   const { data: session } = useSession()
     let IsNotAdmin = session?.user?.StoreId as any
   const [searchCriteria, setSearchCriteria] = useState({
-    data: {
+    Data: {
       searchText: '',
       fromDate: null,
       toDate: null,
       paymentMethodId: null,
-
-      // status:[1,2,3,4,5,6,7,8,20,30] ,
+      AmountFrom: null,
+      AmountTo: null,
+      GovernorateId: null,
+      AreaId: null,
+      BlockId: null,
+     Status:[1,2,3,4,5,6,7,8,20,30] ,
     },
     pageIndex: 0,
     pageSize: 10
@@ -177,15 +181,24 @@ const OrdersPage = () => {
   } = useSWR(apiConfigs.routes.assignments.Summary, url => fetcher.get(url))
 
   const updateSearchText = (text: string) => {
-    if (text === searchCriteria.data.searchText) return
+    if (text === searchCriteria.Data.searchText) return
     setSearchCriteria(prev => ({
       ...prev,
-      data: { ...prev.data, searchText: text },
+      Data: { ...prev.Data, searchText: text },
       pageIndex: prev.pageIndex,
       pageSize: prev.pageSize
     }))
   }
-
+  const updateSearchCriteria = (field: string, value: any) => {
+    setSearchCriteria(prev => ({
+      ...prev,
+      Data: {
+        ...prev.Data,
+        [field]: value
+      },
+      pageIndex: 0
+    }))
+  }
   const handleUpdateAssignmentStatus = async (data: any, status: number) => {
     try {
       await fetcher.put(apiConfigs.routes.assignments.updateStatus(data.id), { status })
@@ -204,7 +217,7 @@ const OrdersPage = () => {
     if(field=="paymentMethodId" && value==''){
       setSearchCriteria((prev) => ({
         ...prev,
-        data: { ...prev.data, paymentMethodId: null },
+        Data: { ...prev.Data, paymentMethodId: null },
       }));
       return;
 
@@ -218,7 +231,7 @@ const OrdersPage = () => {
     ) {
       setSearchCriteria((prev) => ({
         ...prev,
-        data: { ...prev.data, status:[1,2,3,4,5,6,7,8,20,30] },
+        Data: { ...prev.Data, status:[1,2,3,4,5,6,7,8,20,30] },
       }));
       return;
     }
@@ -226,7 +239,7 @@ const OrdersPage = () => {
 
     setSearchCriteria((prev) => ({
       ...prev,
-      data: { ...prev.data, [field]: value },
+      Data: { ...prev.Data, [field]: value },
     }));
   };
 
@@ -292,7 +305,7 @@ const OrdersPage = () => {
           accept: '*/*',
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ searchText: searchCriteria.data.searchText })
+        body: JSON.stringify({ searchText: searchCriteria.Data.searchText })
       })
       const blob = await csvResponse.blob()
 
@@ -342,7 +355,7 @@ const OrdersPage = () => {
                   <Typography>Filter</Typography>
                 </AccordionSummary>
                 <AccordionDetails className='px-3' sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            {/* <Grid container spacing={2}>
+             <Grid container spacing={2}>
 
 
                         <Grid item xs={4}>
@@ -361,23 +374,36 @@ const OrdersPage = () => {
                       ))}
                     </TextField>
                   </Grid>
-                     <Grid item xs={4}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Amount Range '
-                      // value={searchCriteria.data.paymentMethodId}
-                      onChange={e => {}}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-                  </Grid>
-                          <Grid item xs={4}>
+                  <Grid item xs={12} sm={3}>
+                      <TextField
+                        type='number'
+                        label='Selling Price From'
+                        fullWidth
+                        value={searchCriteria.Data.AmountFrom ?? ''}
+                        onChange={e => {
+                          const from = Number(e.target.value)
+                          const to = searchCriteria.Data.AmountTo ?? Infinity
+                          if (from <= to) updateSearchCriteria('AmountFrom', from)
+                          else toast.error('Selling Price From cannot exceed To')
+                        }}
+                      />
+                    </Grid>
+
+                    <Grid item xs={12} sm={3}>
+                      <TextField
+                        type='number'
+                        label='Selling Price To'
+                        fullWidth
+                        value={searchCriteria.Data.AmountTo ?? ''}
+                        onChange={e => {
+                          const to = Number(e.target.value)
+                          const from = searchCriteria.Data.AmountFrom ?? -Infinity
+                          if (from <= to) updateSearchCriteria('AmountTo', to)
+                          else toast.error('Selling Price To must be greater than From')
+                        }}
+                      />
+                    </Grid>
+                          {/* <Grid item xs={4}>
                     <TextField
                       select
                       fullWidth
@@ -392,7 +418,7 @@ const OrdersPage = () => {
                         </MenuItem>
                       ))}
                     </TextField>
-                  </Grid>
+                  </Grid> */}
                      <Grid item xs={4}>
                     <TextField
                       select
@@ -402,7 +428,7 @@ const OrdersPage = () => {
                       onChange={e => {}}
                     >
                       <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
+                      {OrderOptionStatus.map(type => (
                         <MenuItem key={type.id} value={type.id}>
                           {type.name}
                         </MenuItem>
@@ -410,54 +436,30 @@ const OrdersPage = () => {
                     </TextField>
                   </Grid>
                          <Grid item xs={4}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Governorate '
-                      // value={searchCriteria.data.paymentMethodId}
-                      onChange={e => {}}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
+                    <GovernoratesMultiSelect
+                                         isMultiSelect={false}
+                                         value={searchCriteria.Data.GovernorateId ? [searchCriteria.Data.GovernorateId] : []}
+                                         onChange={ids => updateSearchCriteria('GovernorateId', ids[0] || null)}
+                                       />
                   </Grid>
                     <Grid item xs={4}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Area'
-                      // value={searchCriteria.data.paymentMethodId}
-                      onChange={e => {}}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
+                  <AreasAutoComplete
+                                        value={searchCriteria.Data.AreaId ? [searchCriteria.Data.AreaId] : []}
+                                        onChange={ids => updateSearchCriteria('AreaId', ids[0] || null)}
+                                        governorateId={searchCriteria.Data.GovernorateId}
+                                        isMultiSelect={false}
+                                        disabled={!searchCriteria.Data.GovernorateId}
+                                      />
                   </Grid>
                       <Grid item xs={12}>
-                    <TextField
-                      select
-                      fullWidth
-                      label='Block'
-                      // value={searchCriteria.data.paymentMethodId}
-                      onChange={e => {}}
-                    >
-                      <MenuItem value=''>All</MenuItem>
-                      {PaymentTypes.map(type => (
-                        <MenuItem key={type.id} value={type.id}>
-                          {type.name}
-                        </MenuItem>
-                      ))}
-                    </TextField>
+                      <BlockAutoComplete
+                                         isMultiSelect={false}
+                                         value={searchCriteria.Data.BlockId ? [searchCriteria.Data.BlockId] : []}
+                                         onChange={ids => updateSearchCriteria('BlockId', ids[0] || null)}
+                                         areaId={searchCriteria.Data.AreaId}
+                                       />
                   </Grid>
-            </Grid> */}
+            </Grid>
                 </AccordionDetails>
               </Accordion>
             </div>
@@ -466,7 +468,7 @@ const OrdersPage = () => {
               <Grid item xs={12} md={4} sx={{ width: '100%' }}>
                 <CustomSearchBar
                   placeholder="Search"
-                  value={searchCriteria.data.searchText}
+                  value={searchCriteria.Data.searchText}
                   onChange={updateSearchText}
                   fullWidth
                   size="small"
