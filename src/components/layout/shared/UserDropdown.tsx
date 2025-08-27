@@ -1,13 +1,7 @@
 'use client'
 
-// React Imports
-import { useRef, useState } from 'react'
-import type { MouseEvent } from 'react'
-
-// Next Imports
+import { useRef, useState, MouseEvent } from 'react'
 import { useRouter } from 'next/navigation'
-
-// MUI Imports
 import { styled } from '@mui/material/styles'
 import Badge from '@mui/material/Badge'
 import Avatar from '@mui/material/Avatar'
@@ -16,19 +10,19 @@ import Fade from '@mui/material/Fade'
 import Paper from '@mui/material/Paper'
 import ClickAwayListener from '@mui/material/ClickAwayListener'
 import MenuList from '@mui/material/MenuList'
-import Typography from '@mui/material/Typography'
-import Divider from '@mui/material/Divider'
 import MenuItem from '@mui/material/MenuItem'
+import Divider from '@mui/material/Divider'
+import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
-
-// Hook Imports
-import { useSettings } from '@core/hooks/useSettings'
+import Modal from '@mui/material/Modal'
+import Box from '@mui/material/Box'
+import TextField from '@mui/material/TextField'
+import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import { signOut, useSession } from 'next-auth/react'
-import { Modal, Box, TextField } from '@mui/material'
-import axiosInstance from '@/@core/utils/axiosInstance'
 import { toast } from 'react-toastify'
+import axiosInstance from '@/@core/utils/axiosInstance'
+import { useSettings } from '@core/hooks/useSettings'
 
-// Styled component for badge content
 const BadgeContentSpan = styled('span')({
   width: 8,
   height: 8,
@@ -40,93 +34,68 @@ const BadgeContentSpan = styled('span')({
 
 const UserDropdown = () => {
   const { data } = useSession() as any
-  // States
+  const router = useRouter()
+  const { settings } = useSettings()
+
+  // Dropdown State
   const [open, setOpen] = useState(false)
+  const [switchAccountOpen, setSwitchAccountOpen] = useState(false)
+
+  // Password Modal State
+  const [changePassOpen, setChangePassOpen] = useState(false)
   const [oldPassword, setOldPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
-  const [changePassOpen, setChangePassOpen] = useState(false)
 
-  // Refs
   const anchorRef = useRef<HTMLDivElement>(null)
 
-  // Hooks
-  const router = useRouter()
+  // Mock account list (Replace with API)
+  const accounts = [
+    { name: 'Wasim Abdallah', email: 'wasim@og.dev', avatar: '/avatar1.png', isActive: true },
+    { name: 'Wasim Abdallah_mogahwi', email: 'wasimabdallah@mogahwi.com', avatar: '/avatar2.png' },
+    { name: 'Wasim Abdallah_mogahwi', email: 'wasimabdallah@mogahwi.com', avatar: '/avatar2.png' },
+    { name: 'Wasim Abdallah_mogahwi', email: 'wasimabdallah@mogahwi.com', avatar: '/avatar2.png' }
+  ]
 
-  const { settings } = useSettings()
-
-  const handleDropdownOpen = () => {
-    !open ? setOpen(true) : setOpen(false)
-  }
-
-  const handleDropdownClose = (event?: MouseEvent<HTMLLIElement> | (MouseEvent | TouchEvent), url?: string) => {
-    if (url) {
-      router.push(url)
-    }
-
-    if (anchorRef.current && anchorRef.current.contains(event?.target as HTMLElement)) {
-      return
-    }
-
+  const handleDropdownOpen = () => setOpen(!open)
+  const handleDropdownClose = (event?: MouseEvent<HTMLLIElement> | (MouseEvent | TouchEvent)) => {
+    if (anchorRef.current && anchorRef.current.contains(event?.target as HTMLElement)) return
     setOpen(false)
   }
 
   const handleUserLogout = async () => {
-    // Redirect to login page
     await signOut({ redirect: true, callbackUrl: '/login' })
   }
 
-  const handleChangePassword = async (e: any) => {
-
-
-
+  const handleSwitchAccount = (acc: any) => {
+    console.log('Switching to:', acc)
+    toast.success(`Switched to ${acc.name}`)
+    setSwitchAccountOpen(false)
+    // Add actual API logic for switching accounts here
   }
 
   const handleOtpSend = async (event: any) => {
-    if(newPassword!==confirmPassword){
+    if (newPassword !== confirmPassword) {
       toast.error('Passwords do not match')
       return
     }
-    if (event) {
-      event.preventDefault()
-    }
-    console.log(data)
-    // Old server: http://141.98.153.90:8091
-    axiosInstance.put(`https://gkrsnbng-55219.euw.devtunnels.ms/User/ChangePassword/${data?.user?.id}`,{
-      oldPassword: oldPassword,
-      newPassword: newPassword,
+    if (event) event.preventDefault()
 
-    }).then((res=>{
-      console.log(res)
-      toast.success('Password changed successfully')
- 
-    }))
-    .catch((error)=>{
-
-      toast.error(error?.message||'Error changing password')
-    }).finally(()=>{
-      setChangePassOpen(false)
-handleClear({})
-    })
-    // if (!data) {
-    //   toast.error('Please login')
-    //   return
-    // }
-    // try {
-    //   const res = await fetcher.post(apiConfigs.routes.users.sendOtp, {
-    //     phone: data.user.phone,
-    //     phoneExtension: data.user.phoneExtension,
-    //     password: oldPassword
-    //   })
-    //   if (res.succeeded) {
-    //     setShowVerification(true)
-    //     toast.success('OTP sent successfully')
-    //   } else {
-    //     toast.error('OTP sending error')
-    //   }
-    // } catch (error) {
-    //   toast.error('OTP sending error')
-    // }
+    axiosInstance
+      .put(`https://your-api-url/User/ChangePassword/${data?.user?.id}`, {
+        oldPassword,
+        newPassword
+      })
+      .then(res => {
+        toast.success('Password changed successfully')
+      })
+      .catch(error => {
+        toast.error(error?.message || 'Error changing password')
+      })
+      .finally(() => {
+        setChangePassOpen(false)
+        handleClear({})
+      })
   }
 
   const handleClear = ({ isDropdownClose = false }: { isDropdownClose?: boolean }) => {
@@ -134,150 +103,126 @@ handleClear({})
     setNewPassword('')
     setConfirmPassword('')
     setChangePassOpen(false)
-    if (isDropdownClose) {
-      handleDropdownOpen()
-    }
+    if (isDropdownClose) handleDropdownOpen()
   }
+
   return (
     <>
+      {/* Avatar with Badge */}
       <Badge
         ref={anchorRef}
-        overlap='circular'
+        overlap="circular"
         badgeContent={<BadgeContentSpan onClick={handleDropdownOpen} />}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-        className='mis-2'
+        className="mis-2"
       >
         <Avatar
-          ref={anchorRef}
-          alt='John Doe'
+          alt="User"
           src={data?.user?.profileImageUrl}
           onClick={handleDropdownOpen}
-          className='cursor-pointer bs-[38px] is-[38px]'
+          className="cursor-pointer bs-[38px] is-[38px]"
         />
       </Badge>
-      <Popper
-        open={open}
-        transition
-        disablePortal
-        placement='bottom-end'
-        anchorEl={anchorRef.current}
-        className='min-is-[240px] !mbs-4 z-[1]'
-      >
+
+      {/* Dropdown Menu */}
+      <Popper open={open} transition disablePortal placement="bottom-end" anchorEl={anchorRef.current} className="min-is-[240px] !mbs-4 z-[1]">
         {({ TransitionProps, placement }) => (
-          <Fade
-            {...TransitionProps}
-            style={{
-              transformOrigin: placement === 'bottom-end' ? 'right top' : 'left top'
-            }}
-          >
+          <Fade {...TransitionProps} style={{ transformOrigin: placement === 'bottom-end' ? 'right top' : 'left top' }}>
             <Paper className={settings.skin === 'bordered' ? 'border shadow-none' : 'shadow-lg'}>
               <ClickAwayListener onClickAway={e => handleDropdownClose(e as MouseEvent | TouchEvent)}>
                 <MenuList>
-                  <div className='flex items-center plb-2 pli-4 gap-2' tabIndex={-1}>
-                    <Avatar alt='Profile Picture' src={data?.user?.profileImageUrl} />
-                    <div className='flex items-start flex-col'>
-                      <Typography className='font-medium' color='text.primary'>
-                        {data?.user?.FirstName} {data?.user?.LastName}
-                      </Typography>
-                      <Typography variant='caption'>{data?.user?.Email}</Typography>
-                    </div>
-                  </div>
-                  <Divider className='mlb-1' />
-                  <Button onClick={() => setChangePassOpen(true)} fullWidth className='p-0 justify-start rounded-none'>
-                    <MenuItem className='gap-3 hover:bg-transparent' onClick={e => e.preventDefault()}>
-                      <i className='ri-lock-2-line text-[22px]' />
-                      <Typography color='text.primary'>Change Password</Typography>
-                    </MenuItem>
-                  </Button>
-                  <Divider className='mlb-1' />
-                  {/* <MenuItem className='gap-3' onClick={e => e.preventDefault()}>
-                    <i className='ri-user-3-line text-[22px]' />
-                    <Typography color='text.primary'>My Profile</Typography>
-                  </MenuItem> */}
-                  <div className='flex items-center plb-2 pli-4'>
-                    <Button
-                      fullWidth
-                      variant='contained'
-                      color='error'
-                      size='small'
-                      endIcon={<i className='ri-logout-box-r-line' />}
-                      onClick={handleUserLogout}
-                      sx={{ '& .MuiButton-endIcon': { marginInlineStart: 1.5 } }}
-                    >
-                      Logout
-                    </Button>
-                  </div>
+                  <MenuItem onClick={() => router.push('/profile')} className="gap-3">
+                    <i className="ri-user-3-line text-[22px]" />
+                    <Typography color="text.primary">My Profile</Typography>
+                  </MenuItem>
+                  <MenuItem onClick={() => setSwitchAccountOpen(true)} className="gap-3">
+                    <i className="ri-switch-line text-[22px]" />
+                    <Typography color="text.primary">Switch Account</Typography>
+                  </MenuItem>
+                  <Divider />
+                  <MenuItem onClick={handleUserLogout} className="gap-3">
+                    <i className="ri-logout-box-r-line text-[22px]" />
+                    <Typography color="text.primary">Log Out</Typography>
+                  </MenuItem>
                 </MenuList>
               </ClickAwayListener>
             </Paper>
           </Fade>
         )}
       </Popper>
-      <Modal
-        open={changePassOpen}
-        onClose={() => setChangePassOpen(false)}
-        aria-labelledby='modal-modal-title'
-        aria-describedby='modal-modal-description'
-      >
-        <Box
-          className='absolute top-1/2 left-1/2 bg-white transform -translate-x-1/2 -translate-y-1/2 w-96
-                      px-8 py-6 rounded-xl shadow-2xl border border-gray-200'
-        >
-          <Box>
-            <Typography className='text-2xl mb-3 font-semibold text-gray-800' id='modal-modal-title' variant='h6' component='h2'>
-              Reset Password 🔒
-            </Typography>
-            <Typography className='mb-6 text-gray-600 text-sm leading-relaxed'>
-              Your new password must be different from previously used passwords
-            </Typography>
-            <form onSubmit={e=>handleOtpSend(e)}>
-              <TextField
-                placeholder='Old Password'
-                type='password'
-                value={oldPassword}
-                onChange={e => setOldPassword(e.target.value)}
-                fullWidth
-                className='mb-4'
-                variant='outlined'
-              />
-              <TextField
-                placeholder='New Password'
-                type='password'
-                value={newPassword}
-                onChange={e => setNewPassword(e.target.value)}
-                fullWidth
-                className='mb-4'
-                variant='outlined'
-              />
-              <TextField
-                placeholder='Repeat New Password'
-                type='password'
-                value={confirmPassword}
-                onChange={e => setConfirmPassword(e.target.value)}
-                fullWidth
-                className='mb-6'
-                variant='outlined'
-              />
-              <Button
-                type='submit'
-                className='w-full mb-3'
-                variant='contained'
-                color='primary'
-                disabled={!oldPassword || !newPassword || !confirmPassword}
+
+      {/* Switch Account Modal */}
+      <Modal open={switchAccountOpen} onClose={() => setSwitchAccountOpen(false)}>
+        <Box className="absolute top-1/2 left-1/2 bg-white transform -translate-x-1/2 -translate-y-1/2 w-[400px] p-6 rounded-xl shadow-2xl">
+          <Typography variant="h6" className="mb-4 text-center font-semibold">
+            Switch Accounts
+          </Typography>
+          <Box className="flex flex-col gap-3">
+            {accounts.map((acc, index) => (
+              <Box
+                key={index}
+                className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-100 cursor-pointer"
+                onClick={() => handleSwitchAccount(acc)}
               >
-                Set new password
-              </Button>
-              <Button
-                type='button'
-                variant='outlined'
-                className='w-full'
-                color='error'
-                onClick={() => handleClear({})}
-              >
-                Cancel
-              </Button>
-            </form>
+                <Box className="flex items-center gap-3">
+                  <Avatar src={acc.avatar} alt={acc.name} />
+                  <Box>
+                    <Typography className="font-medium">{acc.name}</Typography>
+                    <Typography variant="caption">{acc.email}</Typography>
+                  </Box>
+                </Box>
+                {acc.isActive ? (
+                  <span className="w-3 h-3 bg-green-500 rounded-full"></span>
+                ) : (
+                  <ChevronRightIcon />
+                )}
+              </Box>
+            ))}
           </Box>
+        </Box>
+      </Modal>
+
+      {/* Reset Password Modal */}
+      <Modal open={changePassOpen} onClose={() => setChangePassOpen(false)}>
+        <Box className="absolute top-1/2 left-1/2 bg-white transform -translate-x-1/2 -translate-y-1/2 w-96 px-8 py-6 rounded-xl shadow-2xl border border-gray-200">
+          <Typography className="text-2xl mb-3 font-semibold text-gray-800" variant="h6" component="h2">
+            Reset Password 🔒
+          </Typography>
+          <Typography className="mb-6 text-gray-600 text-sm leading-relaxed">
+            Your new password must be different from previously used passwords
+          </Typography>
+          <form onSubmit={e => handleOtpSend(e)}>
+            <TextField
+              placeholder="Old Password"
+              type="password"
+              value={oldPassword}
+              onChange={e => setOldPassword(e.target.value)}
+              fullWidth
+              className="mb-4"
+            />
+            <TextField
+              placeholder="New Password"
+              type="password"
+              value={newPassword}
+              onChange={e => setNewPassword(e.target.value)}
+              fullWidth
+              className="mb-4"
+            />
+            <TextField
+              placeholder="Repeat New Password"
+              type="password"
+              value={confirmPassword}
+              onChange={e => setConfirmPassword(e.target.value)}
+              fullWidth
+              className="mb-6"
+            />
+            <Button type="submit" className="w-full mb-3" variant="contained" color="primary" disabled={!oldPassword || !newPassword || !confirmPassword}>
+              Set new password
+            </Button>
+            <Button type="button" variant="outlined" className="w-full" color="error" onClick={() => handleClear({})}>
+              Cancel
+            </Button>
+          </form>
         </Box>
       </Modal>
     </>
