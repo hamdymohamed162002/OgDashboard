@@ -104,8 +104,10 @@ const VariantTypeForm = ({ initialData, onSubmit }: { initialData?: any; onSubmi
       description: 'Buttons with icon or Photo',
       content: (
         <div className='mt-2 flex items-center space-x-2'>
-          <div className='w-6 h-6 rounded-full bg-gray-400' />
-          <span>Value</span>
+          <button className='flex items-center space-x-2 bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg transition-colors'>
+            <div className='w-5 h-5 rounded-full bg-gray-600'></div>
+            <span className='text-gray-800 font-medium'>Value</span>
+          </button>
         </div>
       ),
       type: 2
@@ -114,7 +116,13 @@ const VariantTypeForm = ({ initialData, onSubmit }: { initialData?: any; onSubmi
       id: 'button',
       title: 'Button',
       description: 'Buttons',
-      content: <div className='mt-2 bg-gray-100 px-4 py-1 rounded-full w-max text-sm'>Value</div>,
+      content: (
+        <div className='mt-2'>
+          <button className='bg-white border border-gray-300 hover:border-gray-400 px-4 py-2 rounded-lg text-gray-800 font-medium transition-colors'>
+            Value
+          </button>
+        </div>
+      ),
       type: 3
     },
     {

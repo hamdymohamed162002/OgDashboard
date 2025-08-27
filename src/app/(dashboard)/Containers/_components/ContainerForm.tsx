@@ -62,24 +62,12 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
     {
       field: 'Name',
       headerName: 'PRODUCT NAME (EN)',
-      flex: 1,
-      renderCell: params => `${params.value || 'N/A'}`
-    },
-    {
-      field: 'Container',
-      headerName: 'CONTAINER NAME',
-      flex: 1,
-      renderCell: params => `${params.value?.Name || 'N/A'}`
-    },
-    {
-      field: 'Images',
-      headerName: 'PRODUCT IMAGE',
-      flex: 1,
-      renderCell: params => {
-        if (params.value && params.value.length > 0) {
-          return (
+      flex: 1.5,
+      renderCell: params => (
+        <div className="flex items-center gap-3">
+          {params.row.Images && params.row.Images.length > 0 ? (
             <img 
-              src={params.value[0]} 
+              src={params.row.Images[0]} 
               alt="Product" 
               style={{ 
                 width: '40px', 
@@ -88,10 +76,40 @@ const ContainerForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit:
                 borderRadius: '4px' 
               }} 
             />
-          )
-        }
-        return 'No Image'
-      }
+          ) : (
+            <div 
+              style={{ 
+                width: '40px', 
+                height: '40px', 
+                backgroundColor: '#f5f5f5',
+                borderRadius: '4px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#999',
+                fontSize: '12px'
+              }}
+            >
+              No Img
+            </div>
+          )}
+          <div className="flex flex-col">
+            <span className="font-medium">{params.value || 'N/A'}</span>
+          </div>
+        </div>
+      )
+    },
+    {
+      field: 'NameForeign',
+      headerName: 'PRODUCT NAME (AR)',
+      flex: 1,
+      renderCell: params => params.value || 'N/A'
+    },
+    {
+      field: 'Container',
+      headerName: 'CONTAINER NAME',
+      flex: 1,
+      renderCell: params => `${params.value?.Name || 'N/A'}`
     },
     { 
       field: 'SellingPrice', 

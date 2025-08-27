@@ -290,7 +290,7 @@ const StoreForm = ({ initialData, onSubmit }: { initialData?: any; onSubmit: (da
           mainContent={
             <Grid container spacing={3}>
               <Grid item xs={12} md={6}>
-                <CustomTextField control={control} name='Name' label='Store Name (En)' />
+                <CustomTextField control={control} name='Name' label='Store Name (EN)' />
               </Grid>
               <Grid item xs={12} md={6}>
                 <CustomTextField control={control} name='NameForeign' label='Store Name (AR)' />
