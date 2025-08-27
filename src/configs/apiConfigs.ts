@@ -190,7 +190,7 @@ Governorates: {
       post: new URL('order', baseUrl).toString(),
       updateStatus: (id: string) => new URL(`order/${id}/status`, baseUrl).toString(),
       evaluate: (id: string) => new URL(`order/${id}/evaluate`, baseUrl).toString(),
-      // filter: new URL('order/filter', baseUrl).toString(),
+      filter: new URL('order/filter', baseUrl).toString(),
       list: new URL('order/list', baseUrl).toString(),
       export: new URL('order/export', baseUrl).toString(),
       providers: (id: string) => new URL(`order/${id}/providers`, baseUrl).toString()

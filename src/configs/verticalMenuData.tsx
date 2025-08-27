@@ -68,7 +68,7 @@ const verticalMenuData = (): VerticalMenuItem[] => {
           id: 3004,
           label: 'Orders List',
           href: '/orders',
-          icon: '/images/icons/fluent-mdl2_product.png',
+          icon: '/images/icons/image.png',
           active: ['/orders', '/orders/*']
         }
       ]
@@ -124,7 +124,7 @@ const verticalMenuData = (): VerticalMenuItem[] => {
       label: 'Orders List ',
       href: '/orders',
       active: ['/orders', '/orders/*'],
-      icon: '/images/icons/fluent-mdl2_product.png',
+      icon: '/images/icons/image.png',
     },
 
   ]
