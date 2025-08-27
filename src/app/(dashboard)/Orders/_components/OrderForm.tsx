@@ -309,7 +309,7 @@ const uiOptions = [
               type='button'
               onClick={() => {
                 reset()
-                router.push('/orders')
+                router.push('/Orders')
               }}
               size='small'
               sx={{
